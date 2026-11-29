@@ -1,0 +1,49 @@
+name: 报告失效链接
+description: 清单里的某个链接打不开、跳错页或已经下线
+title: "[失效] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        外链巡检每半月自动跑一次（每月 1 日和 15 日），自动巡检抓不到的（需要登录、地域限制、跳转正常但内容已变）就靠这条 issue。
+
+  - type: input
+    id: entry
+    attributes:
+      label: 条目名称
+      description: 清单里显示的名称，例如「Claude Code」。
+      placeholder: Claude Code
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: 出问题的链接
+      description: 原样粘贴清单里那条链接。
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: problem
+    attributes:
+      label: 问题类型
+      options:
+        - 404 / 410，页面已不存在
+        - 打不开或超时
+        - 跳到无关页面
+        - 需要登录、付费或被地域限制
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: detail
+    attributes:
+      label: 补充说明（可选）
+      description: 有替代链接的话贴在这里，维护者会优先替换而不是删除。
+      placeholder: 换成了 https://...
+    validations:
+      required: false

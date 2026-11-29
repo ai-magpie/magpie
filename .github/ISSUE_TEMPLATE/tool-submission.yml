@@ -1,0 +1,86 @@
+name: 提交工具
+description: 推荐一个值得收录的 AI 工具，维护者会据此在 data/sections/ 里加一条
+title: "[工具] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先在[站点](https://ai-magpie.github.io/magpie/)的搜索框里查一下，避免重复。
+
+        收录标准：官方入口、https 链接可访问、能用一句话说清用途（不超过 160 字）。维护者会把这条 issue 转成 `data/sections/<分类>.json` 里的一个条目。
+
+  - type: input
+    id: name
+    attributes:
+      label: 工具名称
+      description: 用官方名称，不要加营销修饰，不超过 60 个字符。
+      placeholder: Claude Code
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: 官网或仓库链接
+      description: 必须是可公开访问的 https 链接，优先官方入口。
+      placeholder: https://claude.com/product/claude-code
+    validations:
+      required: true
+
+  - type: dropdown
+    id: section
+    attributes:
+      label: 分类
+      description: 选一个最贴切的；不确定就选最后一项。
+      options:
+        - 大模型（llm）
+        - 视频生成模型（video-models）
+        - 图像生成模型（image-models）
+        - 语音与音乐（audio-models）
+        - 3D 与数字人（3d-models）
+        - 模型平台（model-platforms）
+        - 本地模型与推理（local-inference）
+        - 编程 Agent（coding-agents）
+        - AI 编辑器（ai-ide）
+        - Agent 开发框架（agent-frameworks）
+        - Agent Skills（skills）
+        - MCP 生态（mcp）
+        - AI 搜索（ai-search）
+        - 知识库与 RAG（knowledge-base）
+        - 办公与通用 Agent（productivity）
+        - 学习资源（learning）
+        - 模型目录与榜单（model-catalogs）
+        - 不确定，请维护者判断
+    validations:
+      required: true
+
+  - type: input
+    id: summary
+    attributes:
+      label: 一句话说明
+      description: 它解决什么问题，不超过 160 字，不要整段摘抄官网文案。
+      placeholder: 终端里的自主编程代理，可读取仓库、执行命令并修改代码。
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: 补充说明（可选）
+      description: 为什么值得收录、和现有条目有什么不同、有没有同类替代品。
+      placeholder: 与已有条目 X 的区别是……
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已确认这个工具还没有出现在清单里
+          required: true
+        - label: 链接可公开访问，且指向官方入口
+          required: true
+        - label: 说明是我自己写的一句话，没有整段复制
+          required: true

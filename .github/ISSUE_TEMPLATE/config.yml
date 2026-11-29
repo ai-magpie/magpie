@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题
+    url: https://github.com/ai-magpie/magpie/security/advisories/new
+    about: 请走私密漏洞上报，不要开公开 issue，详见仓库的 SECURITY.md
+  - name: 在线站点
+    url: https://ai-magpie.github.io/magpie/
+    about: 先在站点的搜索框里确认条目是否已存在
