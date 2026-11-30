@@ -219,5 +219,14 @@ export function checkCspHashes(html: string, rel: string, requireCsp: boolean): 
       }
     }
   }
+
+  /* 元标签 CSP 只对文档中它之后的节点生效：排在首个脚本/样式之后就等于没保护它们，
+     而哈希齐全仍会通过上面的检查，所以顺序必须单独断言。 */
+  const firstProtected = Math.min(
+    ...[html.indexOf("<script"), html.indexOf("<style")].filter((index) => index >= 0)
+  );
+  if (Number.isFinite(firstProtected) && html.indexOf(tag) > firstProtected) {
+    errors.push(`${rel}: CSP meta 必须位于首个内联脚本/样式之前`);
+  }
   return errors;
 }

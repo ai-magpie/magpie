@@ -46,3 +46,28 @@ test("没有命中时返回空数组", () => {
   assert.deepEqual(highlightRanges("abc", ["x"]), []);
   assert.deepEqual(highlightRanges("abc", []), []);
 });
+
+test("大小写折叠改变长度时高亮区间仍落在原串内", () => {
+  const text = "AİB";
+  const ranges = highlightRanges(text, tokenize("b"));
+
+  /* toLowerCase() 会把 İ 变成 i + combining dot（长度 +1）；区间必须基于原串 */
+  assert.deepEqual(ranges, [[2, 3]]);
+  assert.equal(text.slice(2, 3), "B");
+  assert.equal(matches(text.toLowerCase(), tokenize("b")), true);
+});
+
+test("matches 与 highlightRanges 共用字面匹配规则", () => {
+  assert.equal(matches("c++ 与 c#".toLowerCase(), tokenize("c++")), true);
+  assert.equal(matches("a.b(c)".toLowerCase(), tokenize("(c)")), true);
+  assert.equal(matches("abc", tokenize("a.c")), false);
+
+  for (const text of ["OpenAI GPT", "AİB", "本地模型", "c++ 与 c#"]) {
+    for (const token of tokenize("openai b 模型 c++")) {
+      if (!matches(text.toLowerCase(), [token])) continue;
+      for (const [start, end] of highlightRanges(text, [token])) {
+        assert.ok(start >= 0 && end <= text.length && end > start, `${text} / ${token} 越界`);
+      }
+    }
+  }
+});

@@ -7,7 +7,6 @@ import SectionCard from "../components/SectionCard.astro";
 import Footer from "../components/Footer.astro";
 import BackTop from "../components/BackTop.astro";
 import { loadSite } from "../lib/data.ts";
-import { validateData } from "../../scripts/lib/schema.ts";
 import { orderedSections } from "../../scripts/lib/order.ts";
 import { siteUrl } from "../../scripts/lib/site.ts";
 
@@ -15,12 +14,8 @@ import { siteUrl } from "../../scripts/lib/site.ts";
 const EMPTY_SUGGESTIONS = 6;
 
 /* 数据单一来源不变：Vite 在构建期静态解析 data/，不依赖 cwd 或文件系统。
-   校验与 validate.ts 共用同一份纯函数，坏数据在渲染前就以可读错误失败。 */
+   校验已在 loadSite 内完成（schema.ts 是唯一规则源），坏数据在渲染前就以可读错误失败。 */
 const project = loadSite();
-const report = validateData(project);
-if (report.errors.length > 0) {
-  throw new Error(`data/ 校验失败：\n${report.errors.map((error) => `  - ${error}`).join("\n")}`);
-}
 const entries = orderedSections({ index: project.index, sections: project.sections });
 const total = entries.reduce(
   (sum, section) => sum + (Array.isArray(section.items) ? section.items.length : 0),

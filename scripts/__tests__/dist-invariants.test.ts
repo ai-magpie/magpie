@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -98,6 +99,20 @@ test("CSP 缺少内联脚本哈希会失败", async (t) => {
   t.after(() => rm(dir, { recursive: true, force: true }));
   const { errors } = await checkDist(dir, { requireCsp: true });
   assert.ok(errors.some((e) => e.includes("CSP 缺少内联脚本的 sha256")));
+});
+
+test("CSP meta 排在脚本之后会失败（哈希再全也保护不到前面的节点）", async (t) => {
+  const inline = "inlineGuard()";
+  const hash = `'sha256-${createHash("sha256").update(inline).digest("base64")}'`;
+  const files = validFiles();
+  files["index.html"] =
+    `<!doctype html><html><head><script>${inline}</script>` +
+    `<meta http-equiv="Content-Security-Policy" content="script-src 'self' ${hash}">` +
+    `</head><body></body></html>`;
+  const dir = await fixture(files);
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const { errors } = await checkDist(dir);
+  assert.ok(errors.some((e) => e.includes("必须位于首个内联脚本/样式之前")));
 });
 
 test("index 超出灾难上限会失败", async (t) => {

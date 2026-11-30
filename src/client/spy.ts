@@ -1,4 +1,5 @@
-import { $, $$, rafThrottle, scrollPadding, setState } from "./dom.ts";
+import { siteCatalog } from "./catalog.ts";
+import { $, rafThrottle, scrollPadding, setState } from "./dom.ts";
 
 /** 滚动高亮的对外接口：搜索模块用它接管头部标签与重测。 */
 export interface Spy {
@@ -15,12 +16,7 @@ export interface Spy {
 export function initSpy(): Spy {
   const hdr = $<HTMLElement>("[data-hdr]");
   const live = $<HTMLElement>("[data-live]");
-  const railNav = $<HTMLElement>("[data-rail] nav");
-  const railLinks = $$<HTMLAnchorElement>("[data-rail] a");
-  const sections = $$<HTMLElement>("section[data-sec]");
-  const titles = new Map<HTMLElement, HTMLHeadingElement | null>(
-    sections.map((sec) => [sec, sec.querySelector("h2")])
-  );
+  const { sections, h2ById, railLinks, railNav } = siteCatalog();
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   let info = "";
@@ -106,7 +102,7 @@ export function initSpy(): Spy {
       requestAnimationFrame(() => scrollActiveIntoView(false));
     }
 
-    const title = info || (real && hit ? (titles.get(hit)?.textContent ?? "") : "");
+    const title = info || (real && hit ? (h2ById.get(id)?.textContent ?? "") : "");
     if (title !== lastTitle) {
       if (live) live.textContent = title;
       lastTitle = title;

@@ -22,14 +22,38 @@ test("到达高亮：脚本写入的 data-arrived 与 CSS 选择器同名", asyn
   );
 });
 
-test("rail 计数：search.ts 与 Rail.astro 共用 data-rail-sr", async () => {
-  const [script, rail] = await Promise.all([
-    read("src/client/search.ts"),
-    read("src/components/Rail.astro")
+test("rail 计数：catalog 读取 data-rail-sr，search 同步 railSr", async () => {
+  const [catalog, rail, search] = await Promise.all([
+    read("src/client/catalog.ts"),
+    read("src/components/Rail.astro"),
+    read("src/client/search.ts")
   ]);
 
-  assert.ok(script.includes('"[data-rail-sr]"'), "search.ts 应同步 data-rail-sr");
+  assert.ok(catalog.includes('"[data-rail-sr]"'), "catalog.ts 应读取 data-rail-sr");
   assert.ok(rail.includes("data-rail-sr"), "Rail.astro 应输出 data-rail-sr");
+  assert.ok(search.includes("railSr"), "search.ts 应同步 railSr");
+});
+
+test("窗口滚动：anchor-scroll 与 backtop 共用 scroll.ts", async () => {
+  for (const file of ["anchor-scroll.ts", "backtop.ts"]) {
+    const source = await read(`src/client/${file}`);
+    assert.match(
+      source,
+      /import \{[^}]*scrollWindowTo[^}]*\} from "\.\/scroll\.ts"/,
+      `${file} 应使用 scrollWindowTo`
+    );
+  }
+});
+
+test("站点索引：search 与 spy 共用 catalog.ts", async () => {
+  for (const file of ["search.ts", "spy.ts"]) {
+    const source = await read(`src/client/${file}`);
+    assert.match(
+      source,
+      /import \{[^}]*siteCatalog[^}]*\} from "\.\/catalog\.ts"/,
+      `${file} 应使用 siteCatalog`
+    );
+  }
 });
 
 test("搜索索引包含站点列的完整 owner/repo", async () => {

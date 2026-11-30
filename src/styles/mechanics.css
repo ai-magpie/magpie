@@ -381,8 +381,8 @@ html {
 }
 
 /* 锚点到达：先亮 accent 边框 + 光环，再回落到普通边框，避免永久“选中态”。
-   :target 只覆盖原生片段导航；脚本 pushState 改 hash 时 :target 不会更新，
-   由 anchor-scroll 的 data-arrived 补同一段动画。 */
+   无 JS 时 :target 是唯一机制；有 JS 时统一走 data-arrived——pushState 不更新 :target，
+   而 :target 常驻会让同一节的动画无法重播（首屏带 hash 的那一节尤为明显）。 */
 @keyframes target-in {
   0% {
     border-color: var(--color-accent);
@@ -394,13 +394,13 @@ html {
   }
 }
 
-section[data-sec]:target,
+html:not(.js) section[data-sec]:target,
 section[data-sec][data-arrived="true"] {
   animation: target-in 1.6s var(--ease-out-cjk) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  section[data-sec]:target,
+  html:not(.js) section[data-sec]:target,
   section[data-sec][data-arrived="true"] {
     animation: none;
     border-color: var(--color-line);

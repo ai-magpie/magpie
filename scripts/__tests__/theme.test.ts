@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import { MODES, STORAGE_KEY, THEMES, isThemeId, nextMode, themeById } from "../../src/lib/theme.ts";
 import { themeBootScript } from "../../src/lib/theme-boot.ts";
 import { injectCspHashes } from "../../src/integrations/lib/html-assets.ts";
@@ -10,6 +12,17 @@ test("注册表：只有浅色与深色两套", () => {
     THEMES.map((theme) => theme.id),
     ["light", "dark"]
   );
+});
+
+test("metaColor 与 tokens.css 的 --color-bg 一一对应", async () => {
+  /* 浏览器 UI 色与页面背景色必须同源：只改一侧会让地址栏/状态栏和页面脱节。 */
+  const css = await readFile(resolve(import.meta.dirname, "../../src/styles/tokens.css"), "utf8");
+  for (const theme of THEMES) {
+    assert.ok(
+      css.includes(`--color-bg: ${theme.metaColor}`),
+      `tokens.css 的 --color-bg 没有与 ${theme.id} 的 ${theme.metaColor} 对齐`
+    );
+  }
 });
 
 test("循环顺序：跟随系统 → 浅色 → 深色 → 跟随系统", () => {

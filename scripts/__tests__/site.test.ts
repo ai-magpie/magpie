@@ -9,6 +9,7 @@ import {
   hueOf,
   initialOf,
   labelOf,
+  repoPathFromGlob,
   siteOf,
   siteUrl
 } from "../lib/site.ts";
@@ -33,6 +34,11 @@ const skipWithoutDist: false | string = (await hasDist())
 
 test("escapeHtml 覆盖五个特殊字符", () => {
   assert.equal(escapeHtml("&<>\"'"), "&amp;&lt;&gt;&quot;&#39;");
+});
+
+test("glob key 统一成仓库相对路径", () => {
+  assert.equal(repoPathFromGlob("../../data/sections/ai.json"), "data/sections/ai.json");
+  assert.throws(() => repoPathFromGlob("data/sections/ai.json"), /src\/lib/);
 });
 
 test("无 site 时按仓库推导 Pages 地址", () => {
