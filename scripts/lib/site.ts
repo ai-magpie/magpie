@@ -15,7 +15,7 @@ export function escapeHtml(value: unknown): string {
 /**
  * 站点地址：优先 meta.site，否则按 GitHub Pages 项目站点推导。
  * site 一律规范化成“带尾斜杠、无 query/hash”：否则子路径站点上
- * `new URL("og.png", site)` 会解析到域名根，canonical/sitemap 也会与实际地址不一致。
+ * `new URL("sitemap.xml", site)` 会解析到域名根，canonical/sitemap 也会与实际地址不一致。
  */
 export function siteUrl(meta: { site?: string; repo: string }): string {
   const raw = meta.site?.trim();

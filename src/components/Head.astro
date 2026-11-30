@@ -19,8 +19,6 @@ interface Props {
   csp?: string | null;
   noindex?: boolean;
   iconHref: string;
-  /** 绝对地址的社交分享图 */
-  ogImage?: string;
   /** JSON-LD（由页面按数据生成，字符串形式便于内联） */
   jsonLd?: string;
 }
@@ -33,7 +31,6 @@ const {
   csp = null,
   noindex = false,
   iconHref,
-  ogImage,
   jsonLd
 } = Astro.props;
 
@@ -61,20 +58,6 @@ const themeColor = (id: string): string => THEMES.find((theme) => theme.id === i
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:locale" content="zh_CN" />
-      {/* twitter 卡片的标题/描述显式给出，别让抓取器自行猜测 */}
-      <meta name="twitter:title" content={title} />
-      {description && <meta name="twitter:description" content={description} />}
-      {ogImage && (
-        <>
-          <meta property="og:image" content={ogImage} />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta property="og:image:alt" content={`${siteName} · 人工挑选的 AI 工具清单`} />
-          <meta name="twitter:image" content={ogImage} />
-          <meta name="twitter:image:alt" content={`${siteName} · 人工挑选的 AI 工具清单`} />
-        </>
-      )}
-      <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
     </>
   )}
   <meta name="theme-color" content={themeColor("light")} />
