@@ -46,6 +46,38 @@ test("根相对资源会失败", async (t) => {
   assert.ok(errors.some((e) => e.includes("根相对资源")));
 });
 
+test("单引号属性里的根相对资源同样会失败", async (t) => {
+  const dir = await fixture(validFiles("<img src='/_astro/a.png'>"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const { errors } = await checkDist(dir);
+  assert.ok(errors.some((e) => e.includes("根相对资源")));
+});
+
+test("srcset 里的根相对资源会失败", async (t) => {
+  const dir = await fixture(validFiles('<img srcset="./_astro/a.png 1x, /_astro/b.png 2x">'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const { errors } = await checkDist(dir);
+  assert.ok(errors.some((e) => e.includes("根相对资源")));
+});
+
+test("内联样式里的根相对 url() 会失败", async (t) => {
+  const dir = await fixture(validFiles("<style>.a{background:url(/_astro/a.png)}</style>"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const { errors } = await checkDist(dir);
+  assert.ok(errors.some((e) => e.includes("根相对资源")));
+});
+
+test("404 的站内导航绝对路径不算根相对资产", async (t) => {
+  /* 404 停在任意丢失路径上，导航必须写成部署绝对路径；它不是资产，不该被误判 */
+  const files = validFiles();
+  files["404.html"] =
+    '<!doctype html><html><head><meta name="robots" content="noindex"><style>body{}</style></head><body><a href="/magpie/">回首页</a></body></html>';
+  const dir = await fixture(files);
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const { errors } = await checkDist(dir);
+  assert.deepEqual(errors, []);
+});
+
 test("引用不存在的文件会失败", async (t) => {
   const dir = await fixture(validFiles('<img src="./_astro/missing.png">'));
   t.after(() => rm(dir, { recursive: true, force: true }));

@@ -84,6 +84,11 @@ export default function sitePostprocess(): AstroIntegration {
           html404 = inlineStylesheet(html404, tag, css);
           inlined.push(href);
         }
+        /* 内联必须真的替换掉所有外链样式：下面会删除不再被其他页面引用的 chunk，
+           一旦有残留，就会产出引用已删除文件的 404。 */
+        if (findStylesheetLinks(html404).length > 0) {
+          throw new Error(`${name}: 404 内联后仍残留外链样式表`);
+        }
 
         /* 只有确认没有别的页面引用时才删 chunk。注意这里只在 HTML 之间查引用；
            若未来 JS 侧也会引用这些 CSS（例如 import 一段样式），需要同步覆盖，

@@ -51,6 +51,11 @@ export function inlineStylesheet(html: string, tag: string, css: string): string
   if (/<\/style/i.test(css)) {
     throw new Error("CSS 含 </style，无法安全内联");
   }
+  /* replace 找不到 tag 时静默返回原串：调用方会误以为内联成功并删掉对应 CSS，
+     留下一个引用已删除文件的页面。宁可在构建期失败。 */
+  if (!html.includes(tag)) {
+    throw new Error(`inlineStylesheet: 找不到要内联的 link 标签（${tag}）`);
+  }
   return html.replace(tag, () => `<style>\n${css}</style>`);
 }
 
@@ -60,13 +65,11 @@ const CSP_TAG = /<meta[^>]*http-equiv="Content-Security-Policy"[^>]*>/;
 /**
  * 把页面里的内联 <script> / <style> 的 sha256 注入 CSP。
  * 必须在所有内联改写（例如 404 样式内联）完成之后调用。
+ *
+ * 页面有内联内容却没有可注入的 CSP meta 时直接失败：静默返回 0 会让浏览器
+ * 拦掉这些脚本/样式，而构建看起来仍然成功。
  */
 export function injectCspHashes(html: string): { html: string; injected: number } {
-  const tag = html.match(CSP_TAG)?.[0];
-  if (!tag) return { html, injected: 0 };
-  const content = tag.match(/content="([^"]*)"/);
-  if (!content) return { html, injected: 0 };
-
   /* 注意：这里按「无 src 的 script」提取，JSON-LD 数据块（type="application/ld+json"）
      也会计入哈希——这是刻意行为：CSP 对所有无 src 的 script 一视同仁，单独过滤反而
      会让数据块被拦。不要在这里实现过滤。 */
@@ -77,6 +80,15 @@ export function injectCspHashes(html: string): { html: string; injected: number 
     (match) => match[1]!
   );
 
+  const tag = html.match(CSP_TAG)?.[0];
+  const content = tag?.match(/content="([^"]*)"/);
+  if (!tag || !content) {
+    if (inlineScripts.length > 0 || inlineStyles.length > 0) {
+      throw new Error("页面含内联脚本/样式但没有可注入的 CSP meta，无法计算哈希");
+    }
+    return { html, injected: 0 };
+  }
+
   const hashesOf = (texts: string[]): string[] => [
     ...new Set(
       texts.map((text) => `'sha256-${createHash("sha256").update(text, "utf8").digest("base64")}'`)
@@ -84,10 +96,20 @@ export function injectCspHashes(html: string): { html: string; injected: number 
   ];
 
   let csp = content[1]!;
-  /* 过滤已存在的哈希：重复注入（如对同一页面二次处理）必须是无操作，
-     否则 CSP 会逐次膨胀、产物字节不稳定。 */
-  const scriptHashes = hashesOf(inlineScripts).filter((hash) => !csp.includes(hash));
-  const styleHashes = hashesOf(inlineStyles).filter((hash) => !csp.includes(hash));
+  /* 过滤已存在的哈希：重复注入（如对同一页面二次处理）必须是无操作，否则 CSP
+     会逐次膨胀、产物字节不稳定。判重按指令（directive）进行，而不是在整条 CSP
+     里 includes：同一段内容若同时作为脚本与样式出现，哈希完全相同，整串判重
+     会让后一个指令漏注入。 */
+  const directiveValue = (directive: string): string => {
+    const match = csp.match(new RegExp(`(?:^|;)\\s*${directive}\\s+([^;]*)`));
+    return match?.[1] ?? "";
+  };
+  const scriptHashes = hashesOf(inlineScripts).filter(
+    (hash) => !directiveValue("script-src").includes(hash)
+  );
+  const styleHashes = hashesOf(inlineStyles).filter(
+    (hash) => !directiveValue("style-src").includes(hash)
+  );
   /* 注入依赖策略里存在精确的 `<directive> 'self'`；缺了就直接失败，
      否则 replace 静默不生效，产物里脚本还会被拦掉。 */
   const inject = (directive: string, hashes: string[]): void => {
