@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { MODES, STORAGE_KEY, THEMES, nextMode, themeById } from "../../src/lib/theme.ts";
+import { MODES, STORAGE_KEY, THEMES, isThemeId, nextMode, themeById } from "../../src/lib/theme.ts";
 import { themeBootScript } from "../../src/lib/theme-boot.ts";
 import { injectCspHashes } from "../../src/integrations/lib/html-assets.ts";
 import { checkCspHashes } from "../lib/dist-invariants.ts";
@@ -28,6 +28,15 @@ test("三种模式：跟随系统 / 浅色 / 深色", () => {
     MODES.map((mode) => mode.label),
     ["跟随系统", "浅色", "深色"]
   );
+});
+
+test("主题 id 判定：只认注册表里仍在的两套", () => {
+  assert.equal(isThemeId("light"), true);
+  assert.equal(isThemeId("dark"), true);
+  assert.equal(isThemeId("paper"), false);
+  assert.equal(isThemeId(""), false);
+  assert.equal(isThemeId(null), false);
+  assert.equal(isThemeId(42), false);
 });
 
 test("已知主题按 id 取回", () => {

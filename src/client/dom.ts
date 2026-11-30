@@ -17,6 +17,18 @@ export function $$<E extends Element = Element>(
 }
 
 /**
+ * 读取 html 的 scroll-padding-top（px）。锚点落点、spy 判定线、过滤后回位都依赖它，
+ * 集中一处解析，避免三个模块各猜一个回退值；CSS 缺失时退回「头部高度 + 20」。
+ */
+export function scrollPadding(): number {
+  const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+  if (Number.isFinite(pad)) return pad;
+  const hdr = document.querySelector<HTMLElement>("[data-hdr]");
+  const height = hdr && hdr.offsetHeight > 0 ? hdr.offsetHeight : 56;
+  return height + 20;
+}
+
+/**
  * 用 data-* 表示布尔状态：有值即 "true"，无值即删除（配合 data-[x=true]）。
  */
 export function setState(el: HTMLElement | null | undefined, name: string, on: boolean): void {

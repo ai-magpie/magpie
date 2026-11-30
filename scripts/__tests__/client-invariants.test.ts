@@ -1,0 +1,72 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, readdir } from "node:fs/promises";
+import { resolve } from "node:path";
+
+/* 客户端脚本与 CSS/组件之间靠 data-* 属性耦合，这类跨文件契约没有类型系统保护：
+   只改一侧不会报错，只会静默失效（`:target` 动画那次回归就是如此）。
+   用源码断言钉住这几处约定，成本远低于引入 DOM 测试环境。 */
+const root = resolve(import.meta.dirname, "../..");
+const read = (path: string) => readFile(resolve(root, path), "utf8");
+
+test("到达高亮：脚本写入的 data-arrived 与 CSS 选择器同名", async () => {
+  const [script, css] = await Promise.all([
+    read("src/client/anchor-scroll.ts"),
+    read("src/styles/mechanics.css")
+  ]);
+
+  assert.ok(script.includes('"data-arrived"'), "anchor-scroll 应写入 data-arrived");
+  assert.ok(
+    css.includes('section[data-sec][data-arrived="true"]'),
+    "mechanics.css 应有 data-arrived 的动画选择器"
+  );
+});
+
+test("rail 计数：search.ts 与 Rail.astro 共用 data-rail-sr", async () => {
+  const [script, rail] = await Promise.all([
+    read("src/client/search.ts"),
+    read("src/components/Rail.astro")
+  ]);
+
+  assert.ok(script.includes('"[data-rail-sr]"'), "search.ts 应同步 data-rail-sr");
+  assert.ok(rail.includes("data-rail-sr"), "Rail.astro 应输出 data-rail-sr");
+});
+
+test("搜索索引包含站点列的完整 owner/repo", async () => {
+  const row = await read("src/components/Row.astro");
+
+  assert.ok(row.includes("${siteTitle}"), "data-search 应索引 siteTitle（可见文本必须可搜）");
+});
+
+test("scroll-padding 只在 dom.ts 解析，三个消费方都走同一个 helper", async () => {
+  const dir = resolve(root, "src/client");
+  const files = (await readdir(dir)).filter((file) => file.endsWith(".ts"));
+  const offenders: string[] = [];
+
+  for (const file of files) {
+    if (file === "dom.ts") continue;
+    const source = await readFile(resolve(dir, file), "utf8");
+    if (source.includes("scrollPaddingTop")) offenders.push(file);
+  }
+  assert.deepEqual(offenders, [], "除 dom.ts 外不应再各自解析 scroll-padding-top");
+
+  for (const file of ["anchor-scroll.ts", "spy.ts", "search.ts"]) {
+    const source = await readFile(resolve(dir, file), "utf8");
+    assert.match(
+      source,
+      /import \{[^}]*scrollPadding[^}]*\} from "\.\/dom\.ts"/,
+      `${file} 应使用 scrollPadding`
+    );
+  }
+});
+
+test("theme-color 同步：boot 与 client 使用同一条选择器", async () => {
+  const [boot, client] = await Promise.all([
+    read("src/lib/theme-boot.ts"),
+    read("src/client/theme.ts")
+  ]);
+  const selector = 'meta[name="theme-color"]';
+
+  assert.ok(boot.includes(selector), "theme-boot 应同步两条 theme-color");
+  assert.ok(client.includes(selector), "client/theme.ts 应同步两条 theme-color");
+});

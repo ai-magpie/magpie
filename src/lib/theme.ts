@@ -41,6 +41,11 @@ export function nextMode(id: string): ThemeMode {
 
 export const STORAGE_KEY = "magpie-theme";
 
+/** 是否是注册表里仍然存在的主题 id；用于清理历史版本遗留的存储值。 */
+export function isThemeId(value: unknown): value is ThemeId {
+  return typeof value === "string" && THEMES.some((theme) => theme.id === value);
+}
+
 /** 按 id 取主题；未知或已下线的主题回退到第一套（浅色）。 */
 export function themeById(id: string | null | undefined): Theme {
   return THEMES.find((theme) => theme.id === id) ?? THEMES[0]!;

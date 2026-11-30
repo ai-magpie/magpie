@@ -1,4 +1,4 @@
-import { $, $$, rafThrottle, setState } from "./dom.ts";
+import { $, $$, rafThrottle, scrollPadding, setState } from "./dom.ts";
 
 /** 滚动高亮的对外接口：搜索模块用它接管头部标签与重测。 */
 export interface Spy {
@@ -38,11 +38,10 @@ export function initSpy(): Spy {
   };
 
   const measure = (): void => {
-    /* 判定线与锚点补偿对齐：直接读 html 的 scroll-padding-top。
-       移动端头部下方还压着一行 rail chips，锚点停在 155px 而头部只有 90px，
+    /* 判定线与锚点补偿对齐：读 html 的 scroll-padding-top（解析与回退统一在 dom.ts）。
+       移动端头部下方还压着一行 rail chips，锚点停在 118px 而头部只有 58px，
        用固定偏移会让「跳转后的那一节」永远不成为当前分类。 */
-    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-    line = (Number.isFinite(pad) ? pad : (hdr?.offsetHeight || 56) + 20) + 8;
+    line = scrollPadding() + 8;
     syncRailMask();
   };
 

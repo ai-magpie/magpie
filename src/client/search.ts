@@ -1,4 +1,4 @@
-import { $, $$, setState } from "./dom.ts";
+import { $, $$, scrollPadding, setState } from "./dom.ts";
 
 /**
  * 搜索：分词 → 全命中 → 高亮 → 回写计数/空态/URL。
@@ -101,6 +101,9 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
   const railCount = new Map<HTMLAnchorElement, HTMLElement | null>(
     railLinks.map((link) => [link, link.querySelector<HTMLElement>("[data-rail-count]")])
   );
+  const railSr = new Map<HTMLAnchorElement, HTMLElement | null>(
+    railLinks.map((link) => [link, link.querySelector<HTMLElement>("[data-rail-sr]")])
+  );
   for (const badge of railCount.values()) {
     if (badge) badge.dataset.all = badge.textContent ?? "";
   }
@@ -161,11 +164,26 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
     state.marked = false;
   };
 
+  /** URL 反映状态：?q= 可分享、可刷新、可由页面级前进/后退恢复（replaceState 不建历史条目）。 */
+  const syncUrl = (raw: string): void => {
+    const url = new URL(location.href);
+    if (raw) url.searchParams.set("q", raw);
+    else url.searchParams.delete("q");
+    if (url.href !== location.href) history.replaceState(null, "", url);
+  };
+
   const apply = (): void => {
     frame = 0;
     const raw = input.value.trim();
     const query = raw.toLowerCase();
-    if (query === lastQuery) return;
+    /* 结果只由小写化后的 query 决定：大小写/首尾空格变化不必重跑 DOM，但 URL 与空态文案要跟上。 */
+    if (query === lastQuery) {
+      syncUrl(raw);
+      if (empty && emptyQuery && !empty.hidden && emptyQuery.textContent !== raw) {
+        emptyQuery.textContent = raw;
+      }
+      return;
+    }
     lastQuery = query;
     const tokens = tokenize(query);
 
@@ -230,6 +248,9 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
       }
       const badge = railCount.get(link);
       if (badge) badge.textContent = filtering ? String(count) : (badge.dataset.all ?? "");
+      /* 可见徽章 aria-hidden（窄屏还会 display:none）：读屏读的是这份 sr-only 计数，必须同步。 */
+      const sr = railSr.get(link);
+      if (sr) sr.textContent = ` ${count} 个工具`;
     }
 
     onInfo(raw ? `匹配 ${shownRows} 个工具 · ${shownSections} 个分类` : "");
@@ -247,11 +268,7 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
       emptyQuery.textContent = raw;
     }
 
-    /* URL 反映状态：?q= 可分享、可刷新、可后退 */
-    const url = new URL(location.href);
-    if (raw) url.searchParams.set("q", raw);
-    else url.searchParams.delete("q");
-    if (url.href !== location.href) history.replaceState(null, "", url);
+    syncUrl(raw);
 
     clearTimeout(announceTimer);
     announceTimer = setTimeout(() => {
@@ -270,7 +287,7 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
     if (collapsed) {
       const main = document.getElementById("main");
       if (main) {
-        const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 76;
+        const pad = scrollPadding();
         const top = main.getBoundingClientRect().top + scrollY - pad;
         if (scrollY > top + 2) scrollTo(0, Math.max(0, top));
       }
@@ -299,6 +316,11 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
   let composing = false;
   input.addEventListener("compositionstart", () => {
     composing = true;
+    /* 丢掉组合开始前排队的那一帧：apply 在帧内才读 input.value，否则会读到组合中的半成品。 */
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
   });
   input.addEventListener("compositionend", () => {
     composing = false;

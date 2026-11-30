@@ -24,5 +24,7 @@ export function initBackTop(): void {
   });
 
   addEventListener("scroll", update, { passive: true });
+  /* 视口高度变了阈值也跟着变（旋转/拉窗）：只监听 scroll 会让按钮停在上一次的状态。 */
+  addEventListener("resize", update, { passive: true });
   update();
 }

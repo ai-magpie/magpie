@@ -1,4 +1,11 @@
-import { MODES, STORAGE_KEY, nextMode, themeById, type ThemeMode } from "../lib/theme.ts";
+import {
+  MODES,
+  STORAGE_KEY,
+  isThemeId,
+  nextMode,
+  themeById,
+  type ThemeMode
+} from "../lib/theme.ts";
 
 function writeStored(value: string | null): void {
   try {
@@ -14,6 +21,14 @@ function writeStored(value: string | null): void {
  * 图标即当前档位，点击直接进下一档；选择只存 light / dark，回到跟随系统就清存储。
  */
 export function initTheme(): void {
+  /* 历史版本可能留下已下线的 id（如 paper）：boot 会忽略，这里顺手清掉，避免它永远躺在存储里。 */
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored !== null && !isThemeId(stored)) localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* 隐私模式：没有可清理的存储 */
+  }
+
   const root = document.documentElement;
   const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
   const icons = [...document.querySelectorAll<SVGElement>("[data-theme-icon]")];

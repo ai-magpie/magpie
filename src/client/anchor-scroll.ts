@@ -6,8 +6,16 @@
  * 跳 `#main`（skip link）保持瞬时，避免键盘用户等动画。
  */
 
+import { scrollPadding } from "./dom.ts";
+
 const MAX_DURATION = 650;
 const MIN_DURATION = 280;
+
+/** 到达反馈：pushState 不会更新 :target，由脚本补一次与 target-in 相同的动画。 */
+const ARRIVAL_ATTR = "data-arrived";
+/** 与 mechanics.css 的 target-in 时长（1.6s）对齐，略留余量后摘掉标记。 */
+const ARRIVAL_MS = 1700;
+const arrivalTimers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
 
 function easeOutCubic(t: number): number {
   return 1 - (1 - t) ** 3;
@@ -27,6 +35,24 @@ function moveFocusTo(target: HTMLElement): void {
   target.focus({ preventScroll: true });
 }
 
+/** 触发一次到达高亮；重复点同一节时先摘标记 + 强制布局，保证动画能重新开始。 */
+function flashArrival(target: HTMLElement): void {
+  /* 只有分类节（section[data-sec]）有到达高亮；#main 这类目标不必挂无用的标记。 */
+  if (!target.dataset.sec) return;
+  target.removeAttribute(ARRIVAL_ATTR);
+  void target.offsetWidth;
+  target.setAttribute(ARRIVAL_ATTR, "true");
+  const timer = arrivalTimers.get(target);
+  if (timer) clearTimeout(timer);
+  arrivalTimers.set(
+    target,
+    setTimeout(() => {
+      target.removeAttribute(ARRIVAL_ATTR);
+      arrivalTimers.delete(target);
+    }, ARRIVAL_MS)
+  );
+}
+
 /** 初始化一次即可；重复调用会重复绑定，调用方注意。 */
 export function initAnchorScroll(): void {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -39,17 +65,27 @@ export function initAnchorScroll(): void {
 
   addEventListener("wheel", cancel, { passive: true });
   addEventListener("touchstart", cancel, { passive: true });
+  /* 从半途改点别的锚点时不要两段动画叠加；pointerdown 也覆盖鼠标拖选/点按。 */
+  addEventListener("pointerdown", cancel, { passive: true });
   addEventListener("keydown", cancel);
 
-  /* 后退/前进时 hash 变了但浏览器不会滚动（pushState 不触发原生跳转） */
-  addEventListener("popstate", () => {
+  /**
+   * 按当前 hash 复位视口。后退/前进、地址栏改 hash 都走这里。
+   * 保持瞬移：浏览器在遍历历史时自己也会做滚动恢复，缓动会和它抢位置。
+   */
+  const jumpToHash = (): void => {
     const id = decodeHash(location.hash.slice(1));
     const target = id ? document.getElementById(id) : null;
     if (!target) return;
-    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    scrollTo(0, Math.max(0, target.getBoundingClientRect().top + scrollY - pad));
+    scrollTo(0, Math.max(0, target.getBoundingClientRect().top + scrollY - scrollPadding()));
     moveFocusTo(target);
-  });
+    flashArrival(target);
+  };
+
+  /* pushState 不触发 hashchange，点击路径在下面自己处理；这里兜住遍历与外部改 hash。
+     同一次遍历可能先 popstate 再 hashchange，重复执行是幂等的（同目标、同落点）。 */
+  addEventListener("popstate", jumpToHash);
+  addEventListener("hashchange", jumpToHash);
 
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.button !== 0) return;
@@ -71,11 +107,13 @@ export function initAnchorScroll(): void {
     cancel();
     history.pushState(null, "", url.hash);
 
-    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const pad = scrollPadding();
     const top = Math.max(0, target.getBoundingClientRect().top + scrollY - pad);
 
     /* preventScroll 不干扰接下来的滚动动画；#main（skip link）在上方已提前 return，不受影响。 */
     moveFocusTo(target);
+    /* pushState 不会让 :target 生效，到达高亮由 data-arrived 补上（见 mechanics.css）。 */
+    flashArrival(target);
 
     if (reduceMotion.matches) {
       scrollTo(0, top);
