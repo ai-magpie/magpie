@@ -25,6 +25,42 @@ test("metaColor 与 tokens.css 的 --color-bg 一一对应", async () => {
   }
 });
 
+/** 取 marker 之后第一对平衡大括号之间的内容（tokens.css 结构简单，够用）。 */
+function blockAfter(css: string, marker: string): string {
+  const start = css.indexOf(marker);
+  assert.ok(start >= 0, `tokens.css 缺少 ${marker}`);
+  let depth = 0;
+  let from = -1;
+  for (let at = start; at < css.length; at += 1) {
+    if (css[at] === "{") {
+      if (depth === 0) from = at + 1;
+      depth += 1;
+    } else if (css[at] === "}") {
+      depth -= 1;
+      if (depth === 0) return css.slice(from, at);
+    }
+  }
+  throw new Error(`${marker} 的声明块未闭合`);
+}
+
+function declarations(block: string): string[] {
+  return block
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .split(";")
+    .map((item) => item.trim().replace(/\s+/g, " "))
+    .filter(Boolean);
+}
+
+test("深色调色板：显式主题与系统偏好兜底逐条一致", async () => {
+  /* 同一个深色主题历史上有两份数据源（data-theme 与 prefers-color-scheme），
+     “改色必改两处”一直靠注释约束；这里把它变成可失败的断言。 */
+  const css = await readFile(resolve(import.meta.dirname, "../../src/styles/tokens.css"), "utf8");
+  const explicit = declarations(blockAfter(css, '[data-theme="dark"]'));
+  const fallback = declarations(blockAfter(css, ":root:not([data-theme])"));
+
+  assert.deepEqual(fallback, explicit, "系统偏好兜底的深色声明与 [data-theme=dark] 不一致");
+});
+
 test("循环顺序：跟随系统 → 浅色 → 深色 → 跟随系统", () => {
   assert.equal(nextMode("system"), "light");
   assert.equal(nextMode("light"), "dark");

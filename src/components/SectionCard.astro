@@ -27,6 +27,8 @@ const {
 } = Astro.props;
 
 const SEC = [
+  /* Tailwind 的 shadow-card 会把浅色值内联进 --tw-shadow，深色主题的
+     --shadow-card 覆盖就失效了；这里必须走任意属性引用运行时 token。 */
   "overflow-hidden rounded-card border border-line bg-surface [box-shadow:var(--shadow-card)]",
   /* tabindex=-1 供 anchor-scroll 跳转后移交键盘焦点；程序化聚焦不显示焦点环 */
   "focus-visible:outline-none",

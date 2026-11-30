@@ -22,7 +22,7 @@
      --color-line       结构分隔：卡片/行/分区/页脚的 1px
      --color-line-2     强调分隔与次级控件描边：顶栏竖线、页脚下划线、chip、胶囊、返回顶部
      --color-field-line 主控件边界：搜索框、主按钮、skip link（浅/深都 ≥3:1）
-     --color-grid-line  首屏方格纹理（见 hero.css） */
+     --color-grid-line  首屏方格纹理（见 home.css 的 .hero-field） */
   --color-line: #d2d5da;
   --color-line-2: #b6bac1;
   --color-field-line: #82888f;
@@ -65,7 +65,7 @@
   /* 间距（4px 基准，允许 2px 光学微调 0.5 步；组件里不再写任意值）：
      页面：gutter 20 / wrap 1180 / rail 224 / 卡片间距 32
      卡片：横向 20（≤640 16）；卡片头 上 8、下 8（与 rail 首项同时对齐顶边与标题）
-     行：纵向 12，横向 20（≤640 16）
+     行：纵向 10、横向 20（≤640 16；见 mechanics.css 的 row-link padding）
      顶栏：桌面 56，窄屏 58（py 9 + 搜索框 40）
      例外：safe-area 的 calc 与 1px 细节（pb-px / py-px） */
   /* 页面左右留白：容器宽度与移动端导航出血共用这一个值 */
@@ -92,21 +92,13 @@
 
   --ease-out-cjk: cubic-bezier(0.2, 0.6, 0.2, 1);
 
-  --animate-rise: rise 260ms cubic-bezier(0.2, 0.6, 0.2, 1);
-  --animate-pulse-ring: pulse-ring 260ms cubic-bezier(0.2, 0.6, 0.2, 1) 2;
+  /* 动画简写复用同一条缓动，避免两处 cubic-bezier 漂移 */
+  --animate-rise: rise 260ms var(--ease-out-cjk);
 
   @keyframes rise {
     from {
       opacity: 0;
       transform: translateY(10px);
-    }
-  }
-  @keyframes pulse-ring {
-    from {
-      box-shadow: 0 0 0 3px var(--color-accent-soft);
-    }
-    to {
-      box-shadow: 0 0 0 0 transparent;
     }
   }
 }

@@ -3,7 +3,7 @@
 @import "./tokens.css";
 @import "./mechanics.css";
 @import "./print.css";
-@import "./hero.css";
+@import "./home.css";
 /* mg-hN 由 `mg-h${hueOf()}` 拼出来，扫描器看不到，必须显式登记；
    清单必须恰好列满 mg-h0..mg-h(N-1)，数量与 scripts/lib/site.ts 的
    HUE_STEPS（=8）一一对应——改 HUE_STEPS 必同步改这里，反之亦然。

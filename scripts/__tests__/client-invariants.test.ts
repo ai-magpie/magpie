@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
+import { HUE_STEPS } from "../lib/site.ts";
 
 /* 客户端脚本与 CSS/组件之间靠 data-* 属性耦合，这类跨文件契约没有类型系统保护：
    只改一侧不会报错，只会静默失效（`:target` 动画那次回归就是如此）。
@@ -12,13 +13,36 @@ const read = (path: string) => readFile(resolve(root, path), "utf8");
 test("到达高亮：脚本写入的 data-arrived 与 CSS 选择器同名", async () => {
   const [script, css] = await Promise.all([
     read("src/client/anchor-scroll.ts"),
-    read("src/styles/mechanics.css")
+    read("src/styles/home.css")
   ]);
 
   assert.ok(script.includes('"data-arrived"'), "anchor-scroll 应写入 data-arrived");
   assert.ok(
     css.includes('section[data-sec][data-arrived="true"]'),
-    "mechanics.css 应有 data-arrived 的动画选择器"
+    "home.css 应有 data-arrived 的动画选择器"
+  );
+});
+
+test("色相档位：HUE_STEPS 与 global.css 清单、mechanics.css 的 mg-h 一致", async () => {
+  const [global, mechanics] = await Promise.all([
+    read("src/styles/global.css"),
+    read("src/styles/mechanics.css")
+  ]);
+  const inline = global.match(/@source inline\("([^"]*)"\)/)?.[1] ?? "";
+  const names = inline.split(/\s+/).filter(Boolean);
+  assert.deepEqual(
+    names,
+    Array.from({ length: HUE_STEPS }, (_, index) => `mg-h${index}`),
+    "global.css 的 @source inline 清单与 HUE_STEPS 不一致"
+  );
+
+  const utilities = [...mechanics.matchAll(/@utility mg-h(\d+)\s*\{/g)].map((match) =>
+    Number(match[1])
+  );
+  assert.deepEqual(
+    utilities,
+    Array.from({ length: HUE_STEPS }, (_, index) => index),
+    "mechanics.css 的 mg-hN 档位与 HUE_STEPS 不一致"
   );
 });
 

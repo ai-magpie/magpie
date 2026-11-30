@@ -22,12 +22,6 @@
   box-decoration-break: clone;
 }
 
-/* 过滤后第一条可见行不重复上边框：交给选择器，JS 不再逐行写 data-first。
-   不支持 :nth-child(… of S) 的浏览器只会多一条 1px 线，不影响功能。 */
-[data-sec] li:nth-child(1 of :not([hidden])) {
-  border-top-width: 0;
-}
-
 /* 统一焦点环：与原先三件套（outline-2 / outline-accent / offset-2）逐字节等价 */
 @utility focus-ring {
   &:focus-visible {
@@ -67,30 +61,25 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* 横向章节导航的两端渐隐（JS 依滚动位置切换 data-scrollable / data-left） */
+/* 横向章节导航的两端渐隐（JS 依滚动位置切换 data-scrollable / data-left）。
+   渐隐梯度只写一份；-webkit- 前缀由构建期 autoprefix 生成。 */
 @utility rail-mask-r {
-  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  --rail-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: var(--rail-mask);
 }
 @utility rail-mask-l {
-  mask-image: linear-gradient(to right, transparent, #000 24px);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 24px);
+  --rail-mask: linear-gradient(to right, transparent, #000 24px);
+  mask-image: var(--rail-mask);
 }
 @utility rail-mask-lr {
-  mask-image: linear-gradient(
+  --rail-mask: linear-gradient(
     to right,
     transparent,
     #000 24px,
     #000 calc(100% - 28px),
     transparent
   );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 24px,
-    #000 calc(100% - 28px),
-    transparent
-  );
+  mask-image: var(--rail-mask);
 }
 
 /* 单字块色相：色相数量与 site.ts 的 HUE_STEPS 一一对应（8 档） */
@@ -119,25 +108,13 @@
   --h: 266;
 }
 
-/* 无 JS：搜索框与主题控件都是死控件，藏掉（theme-boot 会给 <html> 加 .js） */
-html:not(.js) [data-search-box],
-html:not(.js) [data-theme-toggle] {
-  display: none;
-}
-
 /* ==========================================================================
    文档级机制：滚动行为、滚动条、iOS 字号膨胀、锚点补偿。
-   这些不属于任何组件，不该以工具类的形式挂在 <html> 的 class 上。
+   这些不属于任何组件，也不该以工具类的形式挂在 <html> 的 class 上。
    ========================================================================== */
-/* 添加到主屏（standalone）时，header 让出状态栏高度；JS 实测会把它计入 --spacing-hdr */
-@media (display-mode: standalone) {
-  [data-hdr] {
-    padding-block-start: env(safe-area-inset-top);
-  }
-}
-
 html {
-  /* 章节跳转要瞬到；返回顶部在 backtop.ts 里单独用 smooth */
+  /* 章节跳转与返回顶部由 scroll.ts 的 rAF 缓动接管，这里保持瞬移；
+     rail 的横向滚动仍用原生 smooth（见 spy.ts）。 */
   scroll-behavior: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--color-line-2) transparent;
@@ -150,7 +127,7 @@ html {
 }
 
 /* ==========================================================================
-   条目行（Row）：全站唯一被复制 165 次的元素。
+   条目行（Row）：全站被复制最多（每条工具一份）的元素。
    解剖结构写成组件类，标记里只留语义与 data-* 钩子——
    否则单条要背 1.9 KB 工具类，整页 HTML 三分之一是重复的 class。
    ========================================================================== */
@@ -167,9 +144,10 @@ html {
   /* 五列统一垂直居中：两行描述时名字/站点不会贴第一行 */
   align-items: center;
   align-content: center;
-  /* 行内列间距：显式 token（tokens.css 的 --row-gap），
-     不再借 Tailwind 内置 --spacing 做乘法，避免其随版本/覆写静默牵动行布局 */
-  gap: var(--row-gap);
+  /* 行内列间距用显式 token（tokens.css 的 --row-gap），不借 Tailwind 内置 --spacing；
+     行间距两个断点都是 2px，移动端只覆盖列间距。 */
+  column-gap: var(--row-gap);
+  row-gap: 2px;
   min-height: 3.5rem;
   padding: 0.625rem 1.25rem;
   color: inherit;
@@ -210,6 +188,7 @@ html {
   @media (width <= 640px) {
     padding-inline: 1rem;
   }
+  /* 窄屏：名称与域名共用左列，描述独占一行 */
   @media (width <= 860px) {
     grid-template-columns: 26px minmax(0, 1fr) 16px;
     grid-template-areas:
@@ -219,15 +198,29 @@ html {
     align-items: start;
     /* 原为 calc(var(--spacing) * 3)：同理断开对 Tailwind 内置 --spacing 的隐式耦合 */
     column-gap: 0.75rem;
-    row-gap: 2px;
     padding-block: 0.625rem;
   }
+  /* ≥861：名称 + 域名同列，描述占剩余宽度，箭头在行尾 */
+  @media (width >= 861px) {
+    grid-template-columns: 26px 12rem minmax(0, 1fr) 14px;
+    grid-template-areas:
+      "mg name desc arrow"
+      "mg url  desc arrow";
+  }
+  /* 打印：五列单行；箭头已隐藏，不再为它留空列 */
   @media print {
+    grid-template-columns: 26px 9rem minmax(0, 1fr) 7.5rem;
+    grid-template-areas: "mg name desc url";
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+    padding-block: 5px;
     padding-inline: 0;
   }
 }
 
 @utility row-mark {
+  grid-area: mg;
   display: grid;
   align-self: center;
   width: 26px;
@@ -242,13 +235,10 @@ html {
   font-weight: 500;
   line-height: 1;
   user-select: none;
-  @media (width <= 860px) {
-    grid-area: mg;
-    align-self: center;
-  }
 }
 
 @utility row-name {
+  grid-area: name;
   display: block;
   overflow: hidden;
   font-family: var(--font-sans);
@@ -261,13 +251,16 @@ html {
   white-space: nowrap;
   font-synthesis-weight: none;
   @media (width <= 860px) {
-    grid-area: name;
     /* 窄屏名称区更窄，同样保留省略号，完整名称在 title 里 */
     min-width: 0;
+  }
+  @media print {
+    font-size: 9pt;
   }
 }
 
 @utility row-desc {
+  grid-area: desc;
   font-size: var(--text-row);
   line-height: 1.25rem;
   color: var(--color-ink-2);
@@ -276,36 +269,38 @@ html {
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  @media (width >= 860px) {
+  @media (width >= 861px) {
     font-size: var(--text-note);
-  }
-  @media (width <= 860px) {
-    grid-area: desc;
   }
   @media print {
     display: block;
     overflow: visible;
     -webkit-line-clamp: none;
+    font-size: 8pt;
+    line-height: 1.35;
   }
 }
 
 @utility row-site {
+  grid-area: url;
   overflow: hidden;
   font-family: var(--font-mono);
   font-size: var(--text-meta);
   line-height: var(--text-meta--line-height, 1rem);
   color: var(--color-ink-3);
-  text-align: right;
+  /* 屏幕端（名称列下方与窄屏）都左对齐：原先的 right 会被 ≥861 规则覆盖，从未生效 */
+  text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  @media (width <= 860px) {
-    grid-area: url;
-    text-align: left;
+  @media print {
+    font-size: 7pt;
+    text-align: right;
   }
 }
 
 @utility row-arrow {
+  grid-area: arrow;
   width: 13px;
   height: 13px;
   align-self: center;
@@ -317,40 +312,11 @@ html {
     transform 150ms var(--ease-out-cjk),
     color 150ms var(--ease-out-cjk);
   @media (width <= 860px) {
-    grid-area: arrow;
-    align-self: center;
     opacity: 0.45;
     transform: none;
   }
   @media print {
     display: none;
-  }
-}
-
-/* ≥861：名称 + 域名同列，描述占剩余宽度，箭头在行尾 */
-@media (width >= 861px) {
-  .row-link {
-    grid-template-columns: 26px 12rem minmax(0, 1fr) 14px;
-    grid-template-areas:
-      "mg name desc arrow"
-      "mg url  desc arrow";
-    row-gap: 2px;
-  }
-  .row-link .row-mark {
-    grid-area: mg;
-  }
-  .row-link .row-name {
-    grid-area: name;
-  }
-  .row-link .row-desc {
-    grid-area: desc;
-  }
-  .row-link .row-site {
-    grid-area: url;
-    text-align: left;
-  }
-  .row-link .row-arrow {
-    grid-area: arrow;
   }
 }
 
@@ -380,39 +346,13 @@ html {
   }
 }
 
-/* 锚点到达：先亮 accent 边框 + 光环，再回落到普通边框，避免永久“选中态”。
-   无 JS 时 :target 是唯一机制；有 JS 时统一走 data-arrived——pushState 不更新 :target，
-   而 :target 常驻会让同一节的动画无法重播（首屏带 hash 的那一节尤为明显）。 */
-@keyframes target-in {
-  0% {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px var(--color-accent-soft);
-  }
-  100% {
-    border-color: var(--color-line);
-    box-shadow: var(--shadow-card);
-  }
-}
-
-html:not(.js) section[data-sec]:target,
-section[data-sec][data-arrived="true"] {
-  animation: target-in 1.6s var(--ease-out-cjk) forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html:not(.js) section[data-sec]:target,
-  section[data-sec][data-arrived="true"] {
-    animation: none;
-    border-color: var(--color-line);
-  }
-}
+/* 锚点到达 / 无 JS 隐藏 / standalone 顶栏补偿等主页专属机制见 home.css：
+   它们只服务主页结构，放在共用层会被 404 整包带进内联样式。 */
 
 /* ------------------------------------------------------------------ 无障碍全局机制 */
-/* reduced-motion 下：滚动不动画、一切过渡与动画压到近似瞬时。工具类无法表达「全局」。 */
+/* reduced-motion 下：一切过渡与动画压到近似瞬时（滚动本身已由 scroll-behavior: auto 保持瞬移）。
+   工具类无法表达「全局」。 */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
