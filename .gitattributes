@@ -1,0 +1,3 @@
+# 全仓强制 LF 检出，与 .editorconfig、Prettier endOfLine: "lf" 对齐，
+# 避免 Windows autocrlf 检出 CRLF 导致 prettier --check 全线报红。
+* text=auto eol=lf

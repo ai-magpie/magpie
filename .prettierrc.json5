@@ -1,5 +1,5 @@
 // 显式固定当前依赖的 Prettier 3 默认值：大版本若更改默认值，只改这里而不会静默引发全仓 diff。
-// 其余个性化项：trailingComma/printWidth/proseWrap 与 astro 插件、overrides。
+// 其余个性化项：trailingComma/printWidth 与 astro 插件、overrides。
 {
   semi: true,
   singleQuote: false,
