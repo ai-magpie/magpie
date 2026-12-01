@@ -14,12 +14,12 @@ const { siteName, tagline, repoUrl, repo, license } = Astro.props;
 const LINK = [
   "relative border-b border-line-2 pb-px no-underline text-ink-2 transition-colors duration-150",
   "hover:border-accent hover:text-accent after:absolute after:-inset-y-3 after:inset-x-0",
-  "forced:border-[ButtonBorder]"
+  "forced-colors:border-[ButtonBorder]"
 ].join(" ");
 ---
 
 <footer class="border-t border-line print:hidden">
-  <div class="page-wrap grid grid-cols-[1fr_auto] items-start gap-x-10 gap-y-6 pt-8 pb-[calc(72px+env(safe-area-inset-bottom))] text-note text-ink-3 max-[640px]:grid-cols-1">
+  <div class="page-wrap grid grid-cols-[1fr_auto] items-start gap-x-10 gap-y-6 pt-8 pb-[calc(72px+env(safe-area-inset-bottom))] text-note text-ink-3 max-phone:grid-cols-1">
     <div>
       <div class="flex items-center gap-2 text-ink font-semibold text-note">
         <LogoMark class="size-4" />

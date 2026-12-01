@@ -1,26 +1,4 @@
 ---
-const NAV_LINK = [
-  "relative grid grid-cols-[1fr_auto] items-center gap-2 rounded-[7px]",
-  "px-2.5 py-2 leading-5 no-underline text-ink-2 transition-colors duration-150 min-[1181px]:pl-2",
-  "hover:bg-hover hover:text-ink",
-  "active:bg-accent/9 active:text-ink",
-  "data-[active=true]:text-ink data-[active=true]:font-semibold data-[active=true]:bg-accent/9",
-  "data-[active=true]:[&_.c]:text-accent",
-  "data-[empty=true]:hidden",
-  "focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
-  /* ≤1180：细下划线 tab，而不是一排带框胶囊 */
-  "max-[1180px]:flex max-[1180px]:items-center max-[1180px]:gap-2",
-  "max-[1180px]:whitespace-nowrap max-[1180px]:px-5 max-[640px]:px-4 max-[1180px]:py-3",
-  "max-[1180px]:snap-start",
-  "max-[1180px]:hover:bg-transparent max-[1180px]:hover:text-ink",
-  "max-[1180px]:data-[active=true]:bg-transparent",
-  "max-[1180px]:after:absolute max-[1180px]:after:inset-x-5 max-[640px]:after:inset-x-4 max-[1180px]:after:bottom-0",
-  "max-[1180px]:after:h-[2px] max-[1180px]:after:rounded-full max-[1180px]:after:bg-transparent",
-  "max-[1180px]:after:transition-colors max-[1180px]:after:duration-150",
-  "max-[1180px]:data-[active=true]:after:bg-accent",
-  "max-[1180px]:[&_.c]:hidden max-[1180px]:focus-visible:-outline-offset-2"
-].join(" ");
-
 interface NavEntry {
   anchor: string;
   title: string;
@@ -35,19 +13,19 @@ const { entries } = Astro.props;
 ---
 
 <aside
-  class="sticky top-[calc(var(--spacing-hdr)+20px)] max-h-[calc(100dvh-var(--spacing-hdr)-64px)] overflow-y-auto scrollbar-thin pt-0 text-note max-[1180px]:max-h-none max-[1180px]:overflow-visible group-data-[empty=true]:hidden max-[1180px]:sticky max-[1180px]:top-[var(--spacing-hdr)] max-[1180px]:z-10 max-[1180px]:-mx-[var(--page-gutter)] max-[1180px]:px-[var(--page-gutter)] max-[1180px]:pt-2 max-[1180px]:pb-0 max-[1180px]:bg-bg max-[1180px]:border-b max-[1180px]:border-line print:hidden"
+  class="sticky top-[calc(var(--spacing-hdr)+20px)] max-h-[calc(100dvh-var(--spacing-hdr)-64px)] overflow-y-auto scrollbar-thin pt-0 text-note max-rail:max-h-none max-rail:overflow-visible group-data-[empty=true]:hidden max-rail:top-[var(--spacing-hdr)] max-rail:z-10 max-rail:-mx-[var(--page-gutter)] max-rail:px-[var(--page-gutter)] max-rail:pt-2 max-rail:pb-0 max-rail:bg-bg max-rail:border-b max-rail:border-line print:hidden"
   data-rail
   aria-label="分类导航"
 >
   <nav
-    class="grid gap-px max-[1180px]:flex max-[1180px]:gap-0.5 max-[1180px]:overflow-x-auto max-[1180px]:pb-0 max-[1180px]:[scrollbar-width:none] max-[1180px]:[&::-webkit-scrollbar]:hidden max-[1180px]:snap-x max-[1180px]:snap-proximity max-[1180px]:overscroll-x-contain max-[1180px]:[scroll-padding-inline:20px_36px] max-[1180px]:data-[scrollable=true]:rail-mask-r max-[1180px]:data-[left=true]:rail-mask-l max-[1180px]:data-[left=true]:data-[scrollable=true]:rail-mask-lr"
+    class="grid gap-px max-rail:flex max-rail:gap-0.5 max-rail:overflow-x-auto max-rail:pb-0 max-rail:[scrollbar-width:none] max-rail:[&::-webkit-scrollbar]:hidden max-rail:snap-x max-rail:snap-proximity max-rail:overscroll-x-contain max-rail:[scroll-padding-inline:20px_36px] max-rail:data-[scrollable=true]:rail-mask-r max-rail:data-[left=true]:rail-mask-l max-rail:data-[left=true]:data-[scrollable=true]:rail-mask-lr"
     aria-label="分类导航"
   >
     {entries.map((entry) => (
-      <a class={NAV_LINK} href={`#${entry.anchor}`} data-sec={entry.anchor}>
-        <span class="min-[1181px]:min-w-0 min-[1181px]:truncate">{entry.title}</span>
+      <a class="rail-link" href={`#${entry.anchor}`} data-sec={entry.anchor}>
+        <span class="rail:min-w-0 rail:truncate">{entry.title}</span>
         <span
-          class="c font-mono text-meta text-ink-3 [font-variant-numeric:tabular-nums]"
+          class="c font-mono text-meta text-ink-3 tabular-nums"
           data-rail-count
           aria-hidden="true"
         >

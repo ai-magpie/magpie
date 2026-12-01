@@ -27,23 +27,25 @@ const {
 } = Astro.props;
 
 const SEC = [
-  /* Tailwind 的 shadow-card 会把浅色值内联进 --tw-shadow，深色主题的
-     --shadow-card 覆盖就失效了；这里必须走任意属性引用运行时 token。 */
-  "overflow-hidden rounded-card border border-line bg-surface [box-shadow:var(--shadow-card)]",
+  /* v4 的 shadow-card 会把浅色值内联进 --tw-shadow，深色主题覆盖失效；
+     shadow-(--…) 让 --tw-shadow 保持 var() 引用，运行时跟随主题 token。 */
+  "overflow-hidden rounded-card border border-line bg-surface shadow-(--shadow-card)",
   /* tabindex=-1 供 anchor-scroll 跳转后移交键盘焦点；程序化聚焦不显示焦点环 */
   "focus-visible:outline-none",
-  "[&:not(:first-of-type)]:mt-8 print:border-0"
+  /* 间距只在「前面还有可见 section」时加：:first-of-type 不认 [hidden]，
+     搜索隐藏靠前的分类后，首个可见分类会白吃一份 mt-8（列表顶部多 32px）。 */
+  "[section:not([hidden])~&]:mt-8 print:border-0"
 ].join(" ");
 const SEC_H = [
   "flex items-baseline gap-x-4 border-b border-line bg-head px-5 py-2",
   "print:break-after-avoid",
-  "max-[860px]:flex-wrap max-[860px]:gap-y-1.5",
-  "max-[640px]:px-4 max-[640px]:py-3.5"
+  "max-compact:flex-wrap max-compact:gap-y-1.5",
+  "max-phone:px-4 max-phone:py-3.5"
 ].join(" ");
 const SEC_D = [
   "ml-auto min-w-0 basis-auto text-note leading-5 text-ink-2",
-  "[text-wrap:pretty] [text-spacing-trim:space-first]",
-  "max-[860px]:basis-full max-[860px]:ml-0 max-[860px]:text-left"
+  "text-pretty [text-spacing-trim:space-first]",
+  "max-compact:basis-full max-compact:ml-0 max-compact:text-left"
 ].join(" ");
 ---
 
@@ -55,20 +57,21 @@ const SEC_D = [
   aria-labelledby={`${section.anchor}-title`}
 >
   <header class={SEC_H}>
-    <div class="flex flex-none items-baseline gap-4 max-[860px]:gap-3">
-      <h2 class="m-0 font-semibold text-h2 tracking-[-0.014em]" id={`${section.anchor}-title`}>
-        {section.title}
-      </h2>
-    </div>
+    <h2
+      class="m-0 flex-none font-semibold text-h2 tracking-[-0.014em]"
+      id={`${section.anchor}-title`}
+    >
+      {section.title}
+    </h2>
     <p class={SEC_D}>{section.description}</p>
   </header>
   {typeof section.intro === "string" && section.intro.trim() !== "" && (
-    <p class="m-0 border-b border-line px-5 py-2.5 text-note text-ink-2 [text-wrap:pretty] max-[640px]:px-4">
+    <p class="m-0 border-b border-line px-5 py-2.5 text-note text-ink-2 text-pretty max-phone:px-4">
       {section.intro}
     </p>
   )}
   {section.items.length === 0 ? (
-    <p class="m-0 px-5 pt-7 pb-8 text-note text-ink-3 max-[640px]:px-4">
+    <p class="m-0 px-5 pt-7 pb-8 text-note text-ink-3 max-phone:px-4">
       {emptyNote}
       <a
         class="text-ink-2 underline decoration-line-2 underline-offset-2 hover:text-accent"

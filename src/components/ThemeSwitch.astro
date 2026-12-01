@@ -2,11 +2,14 @@
 /**
  * 主题控件：单个按钮，点击在「跟随系统 → 浅色 → 深色」之间循环。
  * 图标显示当前档位（显示器 / 太阳 / 月亮），不展开面板。
+ *
+ * 触控热区：32px 视觉 − 2×1px 透明边框 = 30px 内边距盒，::after -7px 后为
+ * 30 + 7×2 = 44px；右侧与搜索框的间距是 12px，外扩 7px 不会抢点击。
  */
 ---
 
 <button
-  class="relative grid size-8 place-items-center rounded-btn border border-transparent bg-transparent text-ink-2 transition-colors duration-[120ms] ease-out-cjk hover:border-line hover:bg-hover hover:text-ink active:scale-[0.94] active:duration-[60ms] no-tap-highlight after:absolute after:-inset-1.5 after:rounded-lg focus-ring"
+  class="relative grid size-8 place-items-center rounded-btn border border-transparent bg-transparent text-ink-2 transition-colors duration-[120ms] ease-out-cjk hover:border-line-2 hover:bg-hover hover:text-ink active:scale-[0.94] active:duration-[60ms] no-tap-highlight after:absolute after:-inset-[7px] after:rounded-lg focus-ring"
   data-theme-toggle
   type="button"
   aria-label="切换主题（当前：跟随系统）"

@@ -14,7 +14,7 @@
 }
 
 /* 移动端筛选条跟随顶栏一起切底色 */
-@media (width <= 1180px) {
+@variant max-rail {
   [data-rail] {
     transition: background-color 200ms var(--ease-out-cjk);
   }

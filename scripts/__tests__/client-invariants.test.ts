@@ -46,6 +46,21 @@ test("色相档位：HUE_STEPS 与 global.css 清单、mechanics.css 的 mg-h �
   );
 });
 
+test("rail 链接样式：标记的 rail-link 与 mechanics 的 @utility 同名且有状态选择器", async () => {
+  /* 链接类名收进 CSS 后，改名只改一侧不会报错，只会整列丢样式（类存在但无规则）。 */
+  const [rail, mechanics] = await Promise.all([
+    read("src/components/Rail.astro"),
+    read("src/styles/mechanics.css")
+  ]);
+
+  assert.ok(rail.includes('class="rail-link"'), "Rail.astro 应只输出 rail-link 类");
+  const block = mechanics.match(/@utility rail-link \{([\s\S]*?)\n\}\n/)?.[1] ?? "";
+  assert.ok(block, "mechanics.css 应定义 @utility rail-link");
+  for (const selector of ['&[data-active="true"]', '&[data-empty="true"]', "&:focus-visible"]) {
+    assert.ok(block.includes(selector), `rail-link 缺少 ${selector} 状态`);
+  }
+});
+
 test("rail 计数：catalog 读取 data-rail-sr，search 同步 railSr", async () => {
   const [catalog, rail, search] = await Promise.all([
     read("src/client/catalog.ts"),

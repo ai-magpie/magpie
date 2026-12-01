@@ -20,7 +20,7 @@ const eyebrowBase = `${sections} 个分类`;
 
 <section class="relative overflow-hidden border-b border-line" aria-label="站点简介">
   <div class="hero-field" aria-hidden="true"></div>
-  <div class="page-wrap relative z-10 grid grid-cols-1 gap-y-4 pt-16 pb-16 max-[640px]:pt-8 max-[640px]:pb-10 landscape-short:gap-2 landscape-short:py-3.5">
+  <div class="page-wrap relative z-10 grid grid-cols-1 gap-y-4 pt-16 pb-16 max-phone:pt-8 max-phone:pb-10 landscape-short:gap-2 landscape-short:py-3.5">
     <p class="m-0 inline-flex items-center gap-2 font-mono text-meta uppercase tracking-[0.12em] text-ink-2 before:size-[5px] before:rounded-full before:bg-accent before:shadow-[0_0_0_3px_var(--color-accent-soft)] landscape-short:hidden">
       {eyebrowBase}
       {/* 更新时间包一层 <time>：datetime 留给机器，展示文案交给 Intl */}
@@ -32,11 +32,11 @@ const eyebrowBase = `${sections} 个分类`;
       )}
     </p>
     <h1
-      class="m-0 max-w-[18em] text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-[1.12] tracking-[-0.025em] [text-wrap:balance] landscape-short:text-[1.375rem] max-[640px]:text-[clamp(1.4375rem,8vw-3px,2rem)]"
+      class="m-0 max-w-[18em] text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-balance landscape-short:text-[1.375rem] max-phone:text-[clamp(1.4375rem,8vw-3px,2rem)]"
       id="page-title"
     >
       {count} 个 AI 工具<span class="text-ink-3">，人工挑的。</span>
     </h1>
-    <p class="m-0 max-w-[42em] text-lead text-ink-2 [text-wrap:pretty]">{description}</p>
+    <p class="m-0 max-w-[42em] text-lead text-ink-2 text-pretty">{description}</p>
   </div>
 </section>
