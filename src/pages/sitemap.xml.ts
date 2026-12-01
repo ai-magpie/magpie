@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import meta from "../../data/meta.json";
+import { loadMeta } from "../lib/data.ts";
 import { isRealDate } from "../../scripts/lib/schema.ts";
 import { siteUrl } from "../../scripts/lib/site.ts";
 
@@ -15,6 +15,7 @@ function escapeXml(value: string): string {
 
 /** 单页站点：一条 <url> 足够；lastmod 用数据里的更新日期，避免每次构建都“有新内容”。 */
 export const GET: APIRoute = () => {
+  const meta = loadMeta();
   const base = siteUrl(meta);
   const lastmod = meta.updated ?? "";
   /* 校验脚本保证 updated 合法，这里仍兜底，并复用 schema 的 isRealDate：

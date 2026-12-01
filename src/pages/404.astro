@@ -4,10 +4,11 @@ import Brand from "../components/Brand.astro";
 import Head from "../components/Head.astro";
 import { themeBootScript } from "../lib/theme-boot.ts";
 import { PRODUCTION_CSP } from "../lib/csp.ts";
-import meta from "../../data/meta.json";
+import { loadMeta } from "../lib/data.ts";
 import { siteUrl } from "../../scripts/lib/site.ts";
 
 /* 单文件零请求：favicon 内联为 data URI，在子路径与无 JS 环境下同样有效 */
+const meta = loadMeta();
 const boot = themeBootScript();
 const csp = import.meta.env.PROD ? PRODUCTION_CSP : null;
 /* GitHub Pages 会把 404 停在丢失的路径上，出口必须在构建期按部署路径算好——不依赖 JS 猜测 */

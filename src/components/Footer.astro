@@ -10,12 +10,11 @@ interface Props {
   repoUrl: string;
   repo: string;
   license: string;
+  /** 版权年：页面从 data 的更新日期传入，渲染层不读时钟 */
+  year?: number;
 }
 
-const { siteName, repoUrl, repo, license } = Astro.props;
-
-/* 版权年份取构建年 */
-const year = new Date().getFullYear();
+const { siteName, repoUrl, repo, license, year } = Astro.props;
 
 /* 英文签名句，与 hero 的中文描述分工 */
 const SIGNATURE = "A curated list of AI tools.";
@@ -30,10 +29,12 @@ const SIGNATURE = "A curated list of AI tools.";
           <span translate="no">{siteName}</span>
         </span>
         <span class="h-3.5 w-px flex-none bg-line-2 max-phone:hidden" aria-hidden="true"></span>
-        <p class="m-0 truncate text-note text-ink-3 max-phone:whitespace-normal">{SIGNATURE}</p>
+        <p class="m-0 truncate text-note text-ink-3 max-phone:whitespace-normal" lang="en">
+          {SIGNATURE}
+        </p>
       </div>
       <div class="flex flex-none flex-wrap items-center justify-center gap-x-5 gap-y-2">
-        <span class="font-mono text-meta text-ink-3">© {year}</span>
+        {year && <span class="font-mono text-meta text-ink-3">© {year}</span>}
         <nav class="flex items-center gap-5" aria-label="相关链接">
           <a class="text-link" href={repoUrl} aria-label={`GitHub 仓库 ${repo}`}>
             {repo}

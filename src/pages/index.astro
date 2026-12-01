@@ -29,6 +29,8 @@ const updatedLabel = meta.updated
       new Date(`${meta.updated}T00:00:00Z`)
     )
   : null;
+/* 版权年取数据更新年：渲染层不读时钟，产物不随构建时间变化（见 architecture.test.ts） */
+const updatedYear = meta.updated ? Number(meta.updated.slice(0, 4)) : undefined;
 
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -121,7 +123,13 @@ const jsonLd = JSON.stringify({
     </main>
   </div>
 
-  <Footer siteName={meta.title} repoUrl={repoUrl} repo={meta.repo} license={meta.license} />
+  <Footer
+    siteName={meta.title}
+    repoUrl={repoUrl}
+    repo={meta.repo}
+    license={meta.license}
+    year={updatedYear}
+  />
   <BackTop />
   <p class="hidden print:block page-wrap pt-6 font-mono text-[9pt] text-ink-2">
     {meta.title} · https://github.com/{meta.repo}
