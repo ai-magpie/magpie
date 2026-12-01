@@ -1,12 +1,10 @@
 ---
-/**
- * 站点标记（唯一的 logo 路径来源）。尺寸由调用方给类名，保证 Tailwind 扫描器可见。
- */
+/** 站点标记；尺寸由调用方给静态类名（Tailwind 扫描） */
 interface Props {
   class?: string;
 }
 
-const { class: className = "size-[22px]" } = Astro.props;
+const { class: className = "size-(--size-logo)" } = Astro.props;
 ---
 
 <svg
@@ -17,7 +15,7 @@ const { class: className = "size-[22px]" } = Astro.props;
   aria-hidden="true"
 >
   <rect
-    class="forced:fill-[Canvas] forced:stroke-[CanvasText]"
+    class="forced-colors:fill-[Canvas] forced-colors:stroke-[CanvasText]"
     width="32"
     height="32"
     rx="8.5"

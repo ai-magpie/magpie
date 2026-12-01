@@ -26,12 +26,13 @@ const MAX_ITEM_DESCRIPTION = 160;
    全视口单行的经验阈值（本日无头浏览器实测：50 宽单行、56 宽在 640px 折行）。 */
 const MAX_SECTION_DISPLAY = 55;
 
-/** 校验入口的输入：字段可能缺失或形状错误，files/sections 由加载器保证存在。 */
+/** 校验入口的输入：字段可能缺失或形状错误，files/sections 由加载器保证存在。
+ *  用只读 Map：校验器不修改数据，也让 Map<string, Section> 这类具体类型可直接传入。 */
 export interface ValidationInput {
   meta?: unknown;
   index?: unknown;
-  files: Map<string, string>;
-  sections: Map<string, unknown>;
+  files: ReadonlyMap<string, string>;
+  sections: ReadonlyMap<string, unknown>;
 }
 
 /**
@@ -54,8 +55,9 @@ export function normalizeUrl(raw: string): string | null {
   return `${url.protocol}//${url.host.toLowerCase()}${path}${url.search}`;
 }
 
-/** YYYY-MM-DD 且真实存在（排除 2026-02-30 这类日期）。 */
-function isRealDate(value: string): boolean {
+/** YYYY-MM-DD 且真实存在（排除 2026-02-30 这类日期）。
+ *  导出给 sitemap 的 lastmod 兜底复用：同一条规则只写一次，避免两处漂移。 */
+export function isRealDate(value: string): boolean {
   const date = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }

@@ -2,10 +2,8 @@
 import LogoMark from "./LogoMark.astro";
 
 /**
- * 品牌入口：站点标记 + 站名。`class` 由调用方补充布局/状态类，
- * `logoClass` 控制标记尺寸（类名必须是静态字符串，Tailwind 才能扫到）。
- * `href` 必须由调用方传相对形式（如 "./"）：站点按子路径部署（GH Pages 项目页），
- * 以 "/" 开头的路径会指回域名根而不是站点根。
+ * 品牌入口：class 补布局，logoClass 控尺寸（静态类名才能被 Tailwind 扫到）；
+ * href 必须相对（子路径部署）；44px 热区用 ::after 纵向扩。
  */
 interface Props {
   name: string;
@@ -14,12 +12,13 @@ interface Props {
   logoClass?: string;
 }
 
-const { name, href, class: className, logoClass = "size-[22px]" } = Astro.props;
+const { name, href, class: className, logoClass = "size-(--size-logo)" } = Astro.props;
 ---
 
 <a
   class:list={[
-    "inline-flex items-center gap-2 font-semibold text-brand tracking-[-0.01em] text-ink no-underline",
+    "relative inline-flex items-center gap-2 font-semibold text-brand tracking-[-0.01em] text-ink no-underline",
+    "after:absolute after:inset-x-0 after:-inset-y-[11px]",
     "focus-ring",
     className
   ]}

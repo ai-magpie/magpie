@@ -1,6 +1,5 @@
 /** 浏览器端公共小工具：只做查询与状态读写，不含业务。 */
 
-/** 查询单个节点。元素类型由调用方指定（默认 `Element`）。 */
 export function $<E extends Element = Element>(
   selector: string,
   root: ParentNode = document
@@ -8,12 +7,23 @@ export function $<E extends Element = Element>(
   return root.querySelector<E>(selector);
 }
 
-/** 查询全部节点。 */
 export function $$<E extends Element = Element>(
   selector: string,
   root: ParentNode = document
 ): E[] {
   return [...root.querySelectorAll<E>(selector)];
+}
+
+/**
+ * 读取 html 的 scroll-padding-top（px）。锚点落点、spy 判定线、过滤后回位都依赖它，
+ * 集中一处解析，避免三个模块各猜一个回退值；CSS 缺失时退回「头部高度 + 20」。
+ */
+export function scrollPadding(): number {
+  const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+  if (Number.isFinite(pad)) return pad;
+  const hdr = document.querySelector<HTMLElement>("[data-hdr]");
+  const height = hdr && hdr.offsetHeight > 0 ? hdr.offsetHeight : 56;
+  return height + 20;
 }
 
 /**
@@ -32,7 +42,6 @@ export function setState(el: HTMLElement | null | undefined, name: string, on: b
 export function rafThrottle<A extends unknown[]>(
   fn: (...args: A) => void
 ): ((...args: A) => void) & { cancel(): void } {
-  /* frame 同时当「排队中」标志用：rAF id 非 0，执行完置 0 */
   let frame = 0;
   let pending = [] as unknown as A;
   const throttled = (...args: A): void => {

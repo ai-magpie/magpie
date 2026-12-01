@@ -6,12 +6,10 @@
 
 export type ThemeId = "light" | "dark";
 
-/** 按钮循环的三档；`system` 表示不写 dataset、跟随媒体查询。 */
 export type ThemeMode = "system" | ThemeId;
 
 export interface Theme {
   id: ThemeId;
-  /** 浏览器 UI 颜色（theme-color） */
   metaColor: string;
 }
 
@@ -26,14 +24,12 @@ export const THEMES: readonly Theme[] = [
   { id: "dark", metaColor: "#0a0a0c" }
 ];
 
-/** 循环顺序：跟随系统 → 浅色 → 深色 → 跟随系统。 */
 export const MODES: readonly ThemeModeEntry[] = [
   { id: "system", label: "跟随系统" },
   { id: "light", label: "浅色" },
   { id: "dark", label: "深色" }
 ];
 
-/** 点击按钮时的下一档。未知输入一律回到“跟随系统”。 */
 export function nextMode(id: string): ThemeMode {
   const index = MODES.findIndex((mode) => mode.id === id);
   return MODES[(index + 1) % MODES.length]!.id;
@@ -41,7 +37,10 @@ export function nextMode(id: string): ThemeMode {
 
 export const STORAGE_KEY = "magpie-theme";
 
-/** 按 id 取主题；未知或已下线的主题回退到第一套（浅色）。 */
+export function isThemeId(value: unknown): value is ThemeId {
+  return typeof value === "string" && THEMES.some((theme) => theme.id === value);
+}
+
 export function themeById(id: string | null | undefined): Theme {
   return THEMES.find((theme) => theme.id === id) ?? THEMES[0]!;
 }

@@ -1,0 +1,5 @@
+/* 自定义变体：触屏 / 减少透明度 / 横屏矮视口 */
+@custom-variant landscape-short (@media (max-height: 480px) and (orientation: landscape) and (pointer: coarse));
+/* 纯触屏：没有物理键盘，"/" 提示无意义 */
+@custom-variant hoverless (@media (hover: none));
+@custom-variant no-transparency (@media (prefers-reduced-transparency: reduce));

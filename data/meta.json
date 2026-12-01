@@ -1,7 +1,7 @@
 {
   "title": "Magpie",
-  "tagline": "一份人工挑选的 AI 工具清单。",
-  "description": "大模型、编程 Agent、视频、图像、语音、MCP、RAG 等，按分类整理，每个工具一句话。链接定期检查。",
+  "tagline": "一份人工精选的 AI 工具清单。",
+  "description": "大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。",
   "seoDescription": "17 个分类收录 170+ 款 AI 工具，涵盖大模型、编程 Agent、视频与图像生成、语音、MCP、RAG：每个分类一小段、每个工具一句话，标注官网与开源入口，外链定期巡检。",
   "repo": "ai-magpie/magpie",
   "site": "https://ai-magpie.github.io/magpie/",

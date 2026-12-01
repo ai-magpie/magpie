@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { loadProject } from "../lib/io.ts";
 import { displayWidth, normalizeUrl, validateData } from "../lib/schema.ts";
@@ -113,6 +114,20 @@ test("仓库真实数据通过校验", async () => {
   assert.deepEqual(report.errors, []);
   /* 0 警告也是被守护的纪律：警告只提示不失败，放任就会慢慢堆积 */
   assert.deepEqual(report.warnings, []);
+});
+
+test("files 是仓库相对 POSIX 路径，且加载不依赖 cwd", async () => {
+  const project = await loadProject(root);
+  assert.equal(project.files.get("llm"), "data/sections/llm.json");
+
+  /* 调用方传的是绝对 root：相对路径必须拼回 root 再读，不能隐式交给 cwd 解析。 */
+  const cwd = process.cwd();
+  process.chdir(tmpdir());
+  try {
+    assert.ok((await loadProject(root)).sections.has("llm"));
+  } finally {
+    process.chdir(cwd);
+  }
 });
 
 test("updated 必须是真实存在的日期", () => {

@@ -9,19 +9,12 @@ import { THEMES } from "../lib/theme.ts";
  */
 interface Props {
   title: string;
-  /** 社交/SEO 描述；404 不传 */
   description?: string;
-  /** 绝对地址；404 不传 */
   canonical?: string;
-  /** 传了才输出 og:* 一组 */
   siteName?: string;
-  /** 生产环境传入，dev 传 null（否则 Vite HMR / 样式热更新 / dev toolbar 会被拦） */
   csp?: string | null;
   noindex?: boolean;
   iconHref: string;
-  /** 绝对地址的社交分享图 */
-  ogImage?: string;
-  /** JSON-LD（由页面按数据生成，字符串形式便于内联） */
   jsonLd?: string;
 }
 
@@ -33,13 +26,16 @@ const {
   csp = null,
   noindex = false,
   iconHref,
-  ogImage,
   jsonLd
 } = Astro.props;
 
 /* theme-color 双标签：浅色兜底 + 系统深色偏好的媒体查询变体（无 JS 时也各自正确）。
    色值从 lib/theme.ts 的调色板取，不在此处硬编码，避免与 metaColor 漂移。 */
 const themeColor = (id: string): string => THEMES.find((theme) => theme.id === id)!.metaColor;
+
+/* JSON-LD 是页面生成的字符串，注入前在本层兜底转义 "<"：数据里出现 "</script>"
+   会提前闭合脚本标签（JSON 的 \u003c 与 < 等价，对已转义的输入是幂等空操作）。 */
+const safeJsonLd = jsonLd?.replaceAll("<", "\\u003c");
 ---
 
 <head>
@@ -61,25 +57,13 @@ const themeColor = (id: string): string => THEMES.find((theme) => theme.id === i
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:locale" content="zh_CN" />
-      {/* twitter 卡片的标题/描述显式给出，别让抓取器自行猜测 */}
-      <meta name="twitter:title" content={title} />
-      {description && <meta name="twitter:description" content={description} />}
-      {ogImage && (
-        <>
-          <meta property="og:image" content={ogImage} />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta property="og:image:alt" content={`${siteName} · 人工挑选的 AI 工具清单`} />
-          <meta name="twitter:image" content={ogImage} />
-          <meta name="twitter:image:alt" content={`${siteName} · 人工挑选的 AI 工具清单`} />
-        </>
-      )}
-      <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
     </>
   )}
   <meta name="theme-color" content={themeColor("light")} />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content={themeColor("dark")} />
   <link rel="icon" href={iconHref} type="image/svg+xml" />
-  {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+  {jsonLd && <script type="application/ld+json" set:html={safeJsonLd} />}
+  {/* slot 供页面注入首帧主题脚本；它要改写上面两条 theme-color，因此 slot 必须
+      保持在 head 末尾（调换这里的标签顺序前先读 src/lib/theme-boot.ts）。 */}
   <slot />
 </head>

@@ -49,6 +49,19 @@ test("内联样式只替换指定的那一个标签", () => {
   assert.ok(out.includes('href="./b.css"'));
 });
 
+test("目标 link 不存在时失败，而不是静默 no-op", () => {
+  /* 上层会据此删除对应 CSS 文件：no-op 会留下引用已删除资源的页面 */
+  assert.throws(
+    () =>
+      inlineStylesheet(
+        '<link rel="stylesheet" href="./a.css">',
+        '<link rel="stylesheet" href="./b.css">',
+        "body{}"
+      ),
+    /找不到/
+  );
+});
+
 test("CSS 含 </style> 时拒绝内联（防标签逃逸）", () => {
   assert.throws(
     () => inlineStylesheet("<link>", "<link>", 'a::after{content:"</style>"}'),
@@ -80,6 +93,22 @@ test("CSP 注入是幂等的：同一页面重复注入不产生重复哈希", (
 test("CSP 缺少目标指令时直接失败，不静默跳过", () => {
   const csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'">';
   assert.throws(() => injectCspHashes(`${csp}<script>x()</script>`), /无法注入/);
+});
+
+test("有内联内容却没有 CSP meta 时失败；没有内联内容时原样返回", () => {
+  assert.throws(() => injectCspHashes("<script>x()</script>"), /没有可注入的 CSP/);
+
+  const plain = "<p>hi</p>";
+  assert.deepEqual(injectCspHashes(plain), { html: plain, injected: 0 });
+});
+
+test("哈希判重按指令进行：同内容跨指令不会漏注入", () => {
+  const first = injectCspHashes(`${CSP_META}<script>same()</script>`);
+  const second = injectCspHashes(`${first.html}<style>same()</style>`);
+
+  /* script 与 style 内容相同 => 哈希相同；整串 includes 判重会跳过 style-src */
+  assert.equal(second.injected, 1);
+  assert.match(second.html, /style-src 'self' 'sha256-[^']+'/);
 });
 
 test("结束标签大小写不敏感，</STYLE> 同样拒绝", () => {

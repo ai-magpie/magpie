@@ -7,20 +7,13 @@ import SectionCard from "../components/SectionCard.astro";
 import Footer from "../components/Footer.astro";
 import BackTop from "../components/BackTop.astro";
 import { loadSite } from "../lib/data.ts";
-import { validateData } from "../../scripts/lib/schema.ts";
 import { orderedSections } from "../../scripts/lib/order.ts";
 import { siteUrl } from "../../scripts/lib/site.ts";
 
-/* 空态推荐分类数量：2 列网格放 3 行，再多会与「回到清单」按钮争夺首屏。 */
+/* 空态推荐分类数量：2 列网格放 3 行，再多会与「回到首页」按钮争夺首屏。 */
 const EMPTY_SUGGESTIONS = 6;
 
-/* 数据单一来源不变：Vite 在构建期静态解析 data/，不依赖 cwd 或文件系统。
-   校验与 validate.ts 共用同一份纯函数，坏数据在渲染前就以可读错误失败。 */
 const project = loadSite();
-const report = validateData(project);
-if (report.errors.length > 0) {
-  throw new Error(`data/ 校验失败：\n${report.errors.map((error) => `  - ${error}`).join("\n")}`);
-}
 const entries = orderedSections({ index: project.index, sections: project.sections });
 const total = entries.reduce(
   (sum, section) => sum + (Array.isArray(section.items) ? section.items.length : 0),
@@ -36,8 +29,9 @@ const updatedLabel = meta.updated
       new Date(`${meta.updated}T00:00:00Z`)
     )
   : null;
+/* 版权年取数据更新年：渲染层不读时钟，产物不随构建时间变化（见 architecture.test.ts） */
+const updatedYear = meta.updated ? Number(meta.updated.slice(0, 4)) : undefined;
 
-/* 结构化数据：站点 + 分类列表（搜索不可寻址，故不声明 SearchAction） */
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -82,7 +76,7 @@ const jsonLd = JSON.stringify({
 
   <div
     data-list-wrap
-    class="group page-wrap grid grid-cols-[var(--spacing-rail)_minmax(0,1fr)] items-start gap-x-10 gap-y-6 pt-8 pb-24 max-[1180px]:grid-cols-1 data-[empty=true]:grid-cols-1 max-[1180px]:pt-0 max-[640px]:pb-16 print:block landscape-short:pt-4"
+    class="group page-wrap grid grid-cols-[var(--spacing-rail)_minmax(0,1fr)] items-start gap-x-10 gap-y-6 pt-8 pb-24 max-rail:grid-cols-1 data-[empty=true]:grid-cols-1 max-rail:pt-0 max-phone:pb-16 print:block landscape-short:pt-4"
   >
     <Rail
       entries={entries.map((s) => ({ anchor: s.anchor, title: s.title, count: s.items.length }))}
@@ -95,57 +89,26 @@ const jsonLd = JSON.stringify({
       aria-labelledby="page-title"
     >
       <p class="sr-only" data-sr-status role="status" aria-live="polite" aria-atomic="true"></p>
-      <p
-        class="m-0 px-4 pt-4 font-mono text-meta text-ink-3 min-[641px]:hidden"
-        data-mobile-count
-        hidden
-      ></p>
-      <div class="mx-auto w-full max-w-[32rem] px-5 pt-8 pb-16" data-empty-state hidden>
-        <div class="rounded-card border border-line bg-surface px-6 pt-8 pb-6 [box-shadow:var(--shadow-card)]">
-          <div class="flex flex-col items-center text-center">
-            <span
-              class="grid size-11 place-items-center rounded-full bg-accent-soft text-accent"
-              aria-hidden="true"
-            >
-              <svg
-                class="size-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-              >
-                <circle cx="10.5" cy="10.5" r="6.5"></circle>
-                <path d="m15.4 15.4 4.1 4.1" stroke-linecap="round"></path>
-                <path d="M8 9.4h5" stroke-linecap="round"></path>
-              </svg>
-            </span>
-            <p class="m-0 mt-4 text-lead font-semibold text-ink">
-              没有找到「<span class="[overflow-wrap:anywhere]" data-empty-query></span>」
-            </p>
-            <p class="m-0 mt-1 text-note text-ink-3">换个关键词，或从下面这些分类开始：</p>
-          </div>
+      <div class="mx-auto w-full max-w-[34rem] px-5 pt-8 pb-12" data-empty-state hidden>
+        <div class="rounded-card border border-line bg-surface px-5 pt-6 pb-5 text-center shadow-(--shadow-card)">
+          <p class="m-0 text-lead font-semibold text-ink">
+            没有找到「<span class="wrap-anywhere" data-empty-query></span>」
+          </p>
+          <p class="m-0 mt-1.5 text-note text-ink-3">换个关键词，或从这些分类开始：</p>
 
-          <div class="mt-5 grid grid-cols-2 gap-1">
+          {/* 建议做成 chip：整块可点，不再挂箭头（两列 justify-between 的箭头会排成错位四列）。 */}
+          <div class="mt-4 flex flex-wrap justify-center gap-2">
             {entries.slice(0, EMPTY_SUGGESTIONS).map((entry) => (
-              <button
-                class="group flex min-h-11 items-center justify-between gap-2 rounded-btn px-3 text-left text-note text-ink-2 transition-colors duration-150 hover:bg-hover hover:text-accent active:bg-accent/9 focus-ring"
-                data-empty-suggest={entry.title}
-                type="button"
-              >
-                <span class="truncate">{entry.title}</span>
-                <span
-                  class="text-ink-3 transition-colors duration-150 group-hover:text-accent"
-                  aria-hidden="true"
-                >
-                  →
-                </span>
+              <button class="chip" data-empty-suggest={entry.title} type="button">
+                {entry.title}
               </button>
             ))}
           </div>
 
-          <div class="mt-4 flex justify-center border-t border-line pt-4">
+          {/* 清空是次要动作：文字按钮即可，别再用描边胶囊和通栏分隔线抢主次。 */}
+          <div class="mt-2.5">
             <button
-              class="inline-flex min-h-11 items-center justify-center rounded-btn border border-field-line bg-surface px-5 text-row font-medium text-ink transition-[border-color,color,background-color] duration-150 hover:border-accent hover:text-accent hover:bg-hover active:scale-[0.97] active:duration-[60ms] no-tap-highlight focus-ring"
+              class="inline-flex min-h-10 items-center px-3 text-note text-ink-2 underline decoration-line-2 underline-offset-2 transition-colors duration-150 hover:text-accent hover:decoration-accent focus-ring"
               data-empty-clear
               type="button"
             >
@@ -162,13 +125,12 @@ const jsonLd = JSON.stringify({
 
   <Footer
     siteName={meta.title}
-    tagline={meta.tagline}
     repoUrl={repoUrl}
     repo={meta.repo}
     license={meta.license}
+    year={updatedYear}
   />
   <BackTop />
-  <!-- 打印稿的出处：屏幕上隐藏，纸上补上仓库与日期 -->
   <p class="hidden print:block page-wrap pt-6 font-mono text-[9pt] text-ink-2">
     {meta.title} · https://github.com/{meta.repo}
     {updatedLabel && <> · 更新于 {updatedLabel}</>}

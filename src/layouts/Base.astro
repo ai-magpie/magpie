@@ -16,16 +16,8 @@ const { title, description, canonical, siteName, jsonLd } = Astro.props;
 
 /* 首屏前确定主题：内联执行，避免深色偏好用户看到闪白。CSP 哈希由构建后处理注入。 */
 const boot = themeBootScript();
-/* 分享图放在站点根，绝对地址由 Astro.site 推导；site 缺失时退回由 canonical 推导 */
-if (import.meta.env.PROD && !Astro.site) {
-  /* 仅构建期输出（frontmatter 在服务端执行，只进构建日志，不进入产物 HTML） */
-  console.warn(
-    "[Base.astro] 未配置 astro.config 的 site：og:image 退回由 canonical 推导，建议补齐配置"
-  );
-}
-const ogImage = new URL("og.png", Astro.site ?? new URL(canonical)).href;
 
-/* dev 不注入：Vite HMR（connect-src）、样式热更新（style-src）、dev toolbar 的 iframe（frame-src）都会被拦掉。 */
+/* dev 不注入 CSP：HMR、样式热更新、dev toolbar 都会被拦 */
 const csp = import.meta.env.PROD ? PRODUCTION_CSP : null;
 ---
 
@@ -37,7 +29,6 @@ const csp = import.meta.env.PROD ? PRODUCTION_CSP : null;
     siteName={siteName}
     csp={csp}
     iconHref="assets/favicon.svg"
-    ogImage={ogImage}
     jsonLd={jsonLd}
   >
     <script is:inline set:html={boot} />

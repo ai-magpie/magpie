@@ -1,16 +1,11 @@
-/* 纸面留白：比浏览器默认略大，装订边更舒服 */
+/* 打印：无论主题一律白纸黑字；组件级打印随各自 @utility */
+
 @page {
   margin: 14mm 12mm;
 }
 
-/* ==========================================================================
-   Magpie · 打印
-   无论当前主题，一律压成浅色（白纸黑字）。放在主题块之后，靠层叠覆盖。
-   ========================================================================== */
-
 @media print {
-  /* 重复 :root 提升特异性：tokens 的深色兜底是 :root:not([data-theme])（0,2,0），
-     只写 :root 会被它压过，打印仍出深色字。 */
+  /* 重复 :root 提升特异性，压过深色兜底 */
   :root:root:root {
     color-scheme: light;
     --color-bg: #fff;
@@ -24,45 +19,5 @@
     --color-accent: #000;
     --color-accent-soft: transparent;
     --shadow-card: none;
-  }
-
-  section[data-sec] {
-    break-inside: avoid-page;
-  }
-
-  /* 纸面按 612pt 排版，比 860px 的断点窄：条目行改回五列，
-     否则每条会摊成三行，165 条要印十几页。 */
-  .row-link {
-    grid-template-columns: 26px 9rem minmax(0, 1fr) 7.5rem 14px;
-    grid-template-areas: "mg name desc url arrow";
-    align-items: center;
-    gap: 12px;
-    min-height: 0;
-    padding-block: 5px;
-  }
-  .row-mark {
-    grid-area: mg;
-    align-self: center;
-  }
-  /* 打印字号用 pt（9/8/7），与屏幕端 tokens 的 rem 体系并行不混算：
-     pt 是打印介质的物理单位（1pt = 1/72 in，96dpi 下 1pt ≈ 1.33px），
-     由纸张决定、不随根字号缩放，折回 rem 反而失真。
-     9/8/7pt ≈ 12/10.7/9.3px，对应屏幕端 row/note/meta 三档。 */
-  .row-name {
-    grid-area: name;
-    font-size: 9pt;
-  }
-  .row-desc {
-    grid-area: desc;
-    display: block;
-    overflow: visible;
-    -webkit-line-clamp: none;
-    font-size: 8pt;
-    line-height: 1.35;
-  }
-  .row-site {
-    grid-area: url;
-    font-size: 7pt;
-    text-align: right;
   }
 }

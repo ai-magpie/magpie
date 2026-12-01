@@ -1,0 +1,94 @@
+/* 主页专属：首屏纹理、顶栏/rail 滚动换色、到达高亮；404 不引入 */
+
+/* transition 必须在基础规则：随 data-scrolled 声明会在回滚时一起移除，底色瞬跳 */
+[data-hdr] {
+  transition: background-color 200ms var(--ease-out-cjk);
+}
+[data-hdr][data-scrolled="true"] {
+  background-color: var(--color-bg);
+}
+
+@variant max-rail {
+  [data-rail] {
+    transition: background-color 200ms var(--ease-out-cjk);
+  }
+  :root[data-scrolled] [data-rail] {
+    background-color: var(--color-bg);
+  }
+}
+
+/* 无 JS：搜索/主题是死控件，藏掉（theme-boot 加 .js） */
+html:not(.js) [data-search-box],
+html:not(.js) [data-theme-toggle] {
+  display: none;
+}
+
+/* 过滤后第一条可见行不重复上边框（JS 不逐行写 data-first） */
+[data-sec] li:nth-child(1 of :not([hidden])) {
+  border-top-width: 0;
+}
+
+/* standalone：header 让出状态栏高度，JS 会把它计入 --spacing-hdr */
+@media (display-mode: standalone) {
+  [data-hdr] {
+    padding-block-start: env(safe-area-inset-top);
+  }
+}
+
+/* 到达高亮：accent 边框 + 光环后回落，避免永久“选中态”；
+   有 JS 走 data-arrived（pushState 不更新 :target，否则动画无法重播） */
+@keyframes target-in {
+  0% {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+  }
+  100% {
+    border-color: var(--color-line);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+html:not(.js) section[data-sec]:target,
+section[data-sec][data-arrived="true"] {
+  animation: target-in 1.6s var(--ease-out-cjk) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.js) section[data-sec]:target,
+  section[data-sec][data-arrived="true"] {
+    animation: none;
+    border-color: var(--color-line);
+  }
+}
+
+/* 打印：去掉首屏纹理；章节不跨页 */
+@media print {
+  .hero-field {
+    background-image: none;
+  }
+  section[data-sec] {
+    break-inside: avoid-page;
+  }
+}
+
+.hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0;
+  /* 渐隐止点只写一份；-webkit- 前缀由构建期生成 */
+  --hero-mask: linear-gradient(to bottom, transparent 0, #000 15%, #000 85%, transparent 100%);
+  mask-image: var(--hero-mask);
+}
+
+/* 高对比：去掉低对比纹理 */
+@media (prefers-contrast: more) {
+  .hero-field {
+    background-image: none;
+  }
+}

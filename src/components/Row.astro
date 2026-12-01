@@ -28,8 +28,7 @@ const hue = hueOf(item.name);
 const siteLabel = labelOf(item.url);
 const siteTitle = fullSiteLabel(item.url);
 
-/* 完整名称挂到 row-name 的 title 上（名称列会截断成省略号）；
-   不再整行挂 title={item.name}——与可见名称重复，悬停整行都会弹同一个提示。 */
+/* 名称截断时 title 给全名；data-search 带上站点列 owner/repo，否则搜不到 */
 ---
 
 <li class="row-item">
@@ -39,7 +38,7 @@ const siteTitle = fullSiteLabel(item.url);
     href={item.url}
     target="_blank"
     rel="noopener noreferrer"
-    data-search={`${item.name} ${item.description} ${host} ${sectionTitle}`.toLowerCase()}
+    data-search={`${item.name} ${item.description} ${host} ${siteTitle} ${sectionTitle}`.toLowerCase()}
   >
     <span class={`row-mark mg-h${hue}`} aria-hidden="true">
       {initialOf(item.name)}

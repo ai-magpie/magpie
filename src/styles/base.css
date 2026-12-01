@@ -1,0 +1,27 @@
+/* 文档级基础：html 滚动行为/补偿 + 全局 reduced-motion */
+
+html {
+  /* 跳转/回顶由 scroll.ts 的 rAF 缓动接管，这里保持瞬移 */
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-2) transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* 落点让出 sticky header；窄屏再让出 rail 一行 */
+  scroll-padding-top: calc(var(--spacing-hdr) + 20px);
+  @variant max-rail {
+    scroll-padding-top: calc(var(--spacing-hdr) + 60px);
+  }
+}
+
+/* 主页专属机制见 home.css（共用层会被 404 整包带走） */
+
+/* reduced-motion：过渡/动画压到近似瞬时 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

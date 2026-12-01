@@ -1,0 +1,421 @@
+/* 组件类：重复结构（rail-link / row-* / backtop / 交互类）。
+   用 @utility 是刻意的：Tailwind 按页 tree-shake，404 不会带上主页的类。 */
+
+/* 17 份重复结构；hover 包在 (hover:hover) 里，触屏不粘底色 */
+@utility rail-link {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 7px;
+  padding: 0.5rem 0.625rem;
+  line-height: 1.25rem;
+  color: var(--color-ink-2);
+  text-decoration: none;
+  transition-property:
+    color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+  transition-timing-function: var(
+    --default-transition-timing-function,
+    cubic-bezier(0.4, 0, 0.2, 1)
+  );
+  transition-duration: 150ms;
+
+  @variant rail {
+    padding-left: 0.5rem;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-hover);
+      color: var(--color-ink);
+    }
+  }
+
+  &:active {
+    background-color: color-mix(in oklab, var(--color-accent) 9%, transparent);
+    color: var(--color-ink);
+  }
+
+  &[data-active="true"] {
+    background-color: color-mix(in oklab, var(--color-accent) 9%, transparent);
+    color: var(--color-ink);
+    font-weight: 600;
+
+    & .rail-count {
+      color: var(--color-accent);
+    }
+  }
+
+  &[data-empty="true"] {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @variant max-rail {
+    display: flex;
+    padding: 0.75rem 1.25rem;
+    white-space: nowrap;
+    scroll-snap-align: start;
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: transparent;
+        color: var(--color-ink);
+      }
+    }
+
+    &[data-active="true"] {
+      background-color: transparent;
+
+      &::after {
+        background-color: var(--color-accent);
+      }
+    }
+
+    & .rail-count {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 1.25rem;
+      bottom: 0;
+      height: 2px;
+      border-radius: calc(infinity * 1px);
+      background-color: transparent;
+      transition-property:
+        color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+      transition-timing-function: var(
+        --default-transition-timing-function,
+        cubic-bezier(0.4, 0, 0.2, 1)
+      );
+      transition-duration: 150ms;
+    }
+  }
+
+  @variant max-phone {
+    padding-inline: 1rem;
+
+    &::after {
+      inset-inline: 1rem;
+    }
+  }
+}
+
+/* 条目行：176 份重复结构收进 CSS，标记只留语义与 data-* */
+
+@utility row-item {
+  border-top: 1px solid var(--color-line);
+  &:first-child {
+    border-top-width: 0;
+  }
+}
+
+@utility row-link {
+  display: grid;
+  align-items: center;
+  align-content: center;
+  /* 行间距两个断点都是 2px；列间距用 --row-gap */
+  column-gap: var(--row-gap);
+  row-gap: 2px;
+  min-height: 3.5rem;
+  padding: 0.625rem 1.25rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 150ms var(--ease-out-cjk);
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background-color: var(--color-hover);
+  }
+  &:active {
+    background-color: color-mix(in srgb, var(--color-accent) 16%, transparent);
+    transition-duration: 60ms;
+  }
+  &:active [data-row-arrow] {
+    color: var(--color-accent);
+    transform: translate(1px, -1px);
+  }
+  &:hover [data-row-arrow] {
+    color: var(--color-accent);
+    opacity: 1;
+    transform: none;
+  }
+  &:focus-visible {
+    border-radius: var(--radius-mark);
+    outline: 2px solid var(--color-accent);
+    outline-offset: -3px;
+  }
+  @media (hover: none) {
+    &:hover {
+      background-color: transparent;
+    }
+    &:hover [data-row-arrow] {
+      color: var(--color-field-line);
+      transform: none;
+    }
+  }
+  @variant max-phone {
+    padding-inline: 1rem;
+  }
+  @variant max-compact {
+    grid-template-columns: 26px minmax(0, 1fr) 16px;
+    grid-template-areas:
+      "mg name arrow"
+      "mg url arrow"
+      "desc desc desc";
+    align-items: start;
+    column-gap: 0.75rem;
+    padding-block: 0.625rem;
+  }
+  @variant compact {
+    grid-template-columns: 26px 12rem minmax(0, 1fr) 14px;
+    grid-template-areas:
+      "mg name desc arrow"
+      "mg url  desc arrow";
+  }
+  @media print {
+    grid-template-columns: 26px 9rem minmax(0, 1fr) 7.5rem;
+    grid-template-areas: "mg name desc url";
+    align-items: center;
+    gap: 12px;
+    min-height: 0;
+    padding-block: 5px;
+    padding-inline: 0;
+  }
+}
+
+@utility row-mark {
+  grid-area: mg;
+  display: grid;
+  align-self: center;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid hsl(var(--h) 22% var(--mark-border-l));
+  border-radius: var(--radius-mark);
+  background: hsl(var(--h) var(--mark-bg-s) var(--mark-bg-l));
+  color: hsl(var(--h) var(--mark-fg-s) var(--mark-fg-l));
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  line-height: 1;
+  user-select: none;
+}
+
+@utility row-name {
+  grid-area: name;
+  display: block;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: var(--text-row);
+  line-height: var(--text-row--line-height, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-synthesis-weight: none;
+  @variant max-compact {
+    min-width: 0;
+  }
+  @media print {
+    font-size: 9pt;
+  }
+}
+
+@utility row-desc {
+  grid-area: desc;
+  font-size: var(--text-row);
+  line-height: 1.25rem;
+  color: var(--color-ink-2);
+  text-wrap: pretty;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  @variant max-compact {
+    /* 窄屏描述在站点行下方：2px 网格间隙太近，补 4px */
+    margin-block-start: 4px;
+  }
+  @variant compact {
+    font-size: var(--text-note);
+  }
+  @media print {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: none;
+    font-size: 8pt;
+    line-height: 1.35;
+  }
+}
+
+@utility row-site {
+  grid-area: url;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height, 1rem);
+  color: var(--color-ink-3);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  @media print {
+    font-size: 7pt;
+    text-align: right;
+  }
+}
+
+@utility row-arrow {
+  grid-area: arrow;
+  width: 13px;
+  height: 13px;
+  align-self: center;
+  color: var(--color-field-line);
+  opacity: 0.9;
+  transform: translate(-3px, 3px);
+  transition:
+    opacity 150ms var(--ease-out-cjk),
+    transform 150ms var(--ease-out-cjk),
+    color 150ms var(--ease-out-cjk);
+  @variant max-compact {
+    opacity: 0.45;
+    transform: none;
+  }
+  @media print {
+    display: none;
+  }
+}
+
+/* 回到顶部：data-show 由 backtop.ts 切换；只在主页出现 */
+@utility backtop-veil {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 0.375rem;
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--ease-out-cjk),
+    translate 200ms var(--ease-out-cjk),
+    scale 120ms var(--ease-out-cjk),
+    visibility 200ms var(--ease-out-cjk),
+    color 200ms var(--ease-out-cjk),
+    border-color 200ms var(--ease-out-cjk);
+
+  &[data-show="true"] {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+}
+
+/* ------------------------------------------------------------------ 交互类 */
+/* 文本链接：页脚等行的 mono 下划线链接；hover/焦点/热区/forced-colors 只在这里维护。 */
+@utility text-link {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: 1rem;
+  color: var(--color-ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-line-2);
+  padding-bottom: 1px;
+  transition:
+    color 150ms,
+    border-color 150ms;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: -14px;
+    inset-inline: 0;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    border-color: ButtonBorder;
+  }
+}
+
+/* 图标按钮：尺寸/圆角/背景/边框色由调用方给，交互状态只在这里维护。 */
+@utility icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-width: 1px;
+  border-style: solid;
+  color: var(--color-ink-2);
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    scale: 0.94;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    border-color: ButtonBorder;
+  }
+}
+
+/* 建议 chip：搜索空态等处的胶囊按钮。 */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--color-line-2);
+  border-radius: 9999px;
+  font-size: var(--text-note);
+  line-height: 1.25rem;
+  color: var(--color-ink-2);
+  transition:
+    color 150ms,
+    border-color 150ms,
+    background-color 150ms;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      background-color: var(--color-hover);
+    }
+  }
+
+  &:active {
+    background-color: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    border-color: ButtonBorder;
+  }
+}

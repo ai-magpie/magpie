@@ -15,7 +15,7 @@ export function escapeHtml(value: unknown): string {
 /**
  * 站点地址：优先 meta.site，否则按 GitHub Pages 项目站点推导。
  * site 一律规范化成“带尾斜杠、无 query/hash”：否则子路径站点上
- * `new URL("og.png", site)` 会解析到域名根，canonical/sitemap 也会与实际地址不一致。
+ * `new URL("sitemap.xml", site)` 会解析到域名根，canonical/sitemap 也会与实际地址不一致。
  */
 export function siteUrl(meta: { site?: string; repo: string }): string {
   const raw = meta.site?.trim();
@@ -39,6 +39,22 @@ export function siteUrl(meta: { site?: string; repo: string }): string {
     throw new Error(`siteUrl: meta.repo 不是 owner/name 形式（${String(meta.repo)}）`);
   }
   return `https://${owner}.github.io/${name}/`;
+}
+
+/**
+ * Vite `import.meta.glob` 的 key（相对 src/lib）→ 仓库相对 POSIX 路径。
+ *
+ * 站点侧（src/lib/data.ts）与脚本侧（scripts/lib/io.ts）的 Project.files 必须是
+ * 同一种语义，否则将来按路径读源文件的消费方会拿到错的位置。key 的层级是入口
+ * 文件所在目录决定的，移动 src/lib/data.ts 时这里必须同步，因此直接在 guard 里失败。
+ */
+const GLOB_PREFIX = "../../";
+
+export function repoPathFromGlob(key: string): string {
+  if (!key.startsWith(GLOB_PREFIX)) {
+    throw new Error(`repoPathFromGlob: 不是相对 src/lib 的 glob key（${key}）`);
+  }
+  return key.slice(GLOB_PREFIX.length);
 }
 
 /** 取链接的主机名，去掉 www 前缀。 */
@@ -89,10 +105,10 @@ function hashOf(value: string): number {
   return hash >>> 0;
 }
 
-/** 色相档位数量，与 mechanics.css 里的 @utility mg-h* 一一对应；
+/** 色相档位数量，与 tints.css 里的 @utility mg-h* 一一对应；
  *  global.css 的 @source inline("mg-h0 … mg-h7") 登记清单也按这个数量列满
- *  （`mg-h${hueOf()}` 拼出的类名扫描器看不到）——改一处必改另一处。 */
-const HUE_STEPS = 8;
+ *  （`mg-h${hueOf()}` 拼出的类名扫描器看不到）。client-invariants 测试会断言三处一致。 */
+export const HUE_STEPS = 8;
 
 /**
  * 名称到色相档位（0..7）的确定性映射。

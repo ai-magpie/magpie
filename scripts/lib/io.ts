@@ -1,5 +1,5 @@
 import { readFile, readdir } from "node:fs/promises";
-import { join } from "node:path";
+import { join, relative, sep } from "node:path";
 import type { Meta, Project, Section, SectionIndex } from "./types.ts";
 import { isRecord } from "./guards.ts";
 
@@ -46,10 +46,16 @@ export async function loadProject(root: string): Promise<Project> {
     throw new Error(`读取分类目录失败：${sectionDir}（${reason}）`);
   }
 
+  /* files 的值与站点侧（src/lib/data.ts）统一为仓库相对 POSIX 路径：
+     两端都消费这个字段时不必再猜「绝对还是相对」。读取时用 root 拼回绝对路径，
+     否则 loadProject 会隐式依赖 cwd（调用方传的是绝对 root）。 */
   const files = new Map(
     names
       .filter((name) => name.endsWith(".json"))
-      .map((name) => [name.slice(0, -".json".length), join(sectionDir, name)])
+      .map((name) => [
+        name.slice(0, -".json".length),
+        relative(root, join(sectionDir, name)).split(sep).join("/")
+      ])
   );
 
   const order = Array.isArray(index.sections) ? index.sections : [];
@@ -57,7 +63,7 @@ export async function loadProject(root: string): Promise<Project> {
   for (const id of order) {
     if (typeof id !== "string") continue;
     const file = files.get(id);
-    if (file) sections.set(id, (await read(file)) as unknown as Section);
+    if (file) sections.set(id, (await read(join(root, file))) as unknown as Section);
   }
 
   return { meta, index, files, sections };

@@ -9,6 +9,7 @@ import {
   hueOf,
   initialOf,
   labelOf,
+  repoPathFromGlob,
   siteOf,
   siteUrl
 } from "../lib/site.ts";
@@ -33,6 +34,11 @@ const skipWithoutDist: false | string = (await hasDist())
 
 test("escapeHtml 覆盖五个特殊字符", () => {
   assert.equal(escapeHtml("&<>\"'"), "&amp;&lt;&gt;&quot;&#39;");
+});
+
+test("glob key 统一成仓库相对路径", () => {
+  assert.equal(repoPathFromGlob("../../data/sections/ai.json"), "data/sections/ai.json");
+  assert.throws(() => repoPathFromGlob("data/sections/ai.json"), /src\/lib/);
 });
 
 test("无 site 时按仓库推导 Pages 地址", () => {
@@ -113,7 +119,7 @@ test("产物：404 保持单文件且无外链样式", { skip: skipWithoutDist }
 
   /* 只断言结构，不锁死文案：404 的说明文字会随文案迭代调整。 */
   assert.match(html, /<h1[^>]*>\s*404\s*<\/h1>/);
-  assert.ok(html.includes("回到清单"));
+  assert.ok(html.includes("回到首页"));
   assert.ok(html.includes("<style>"));
   assert.ok(!html.includes('rel="stylesheet"'));
 });

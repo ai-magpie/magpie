@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { MODES, STORAGE_KEY, THEMES, nextMode, themeById } from "../../src/lib/theme.ts";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { MODES, STORAGE_KEY, THEMES, isThemeId, nextMode, themeById } from "../../src/lib/theme.ts";
 import { themeBootScript } from "../../src/lib/theme-boot.ts";
 import { injectCspHashes } from "../../src/integrations/lib/html-assets.ts";
 import { checkCspHashes } from "../lib/dist-invariants.ts";
@@ -10,6 +12,125 @@ test("注册表：只有浅色与深色两套", () => {
     THEMES.map((theme) => theme.id),
     ["light", "dark"]
   );
+});
+
+test("metaColor 与 tokens.css 的 --color-bg 一一对应", async () => {
+  /* 浏览器 UI 色与页面背景色必须同源：只改一侧会让地址栏/状态栏和页面脱节。 */
+  const css = await readFile(resolve(import.meta.dirname, "../../src/styles/tokens.css"), "utf8");
+  for (const theme of THEMES) {
+    assert.ok(
+      css.includes(`--color-bg: ${theme.metaColor}`),
+      `tokens.css 的 --color-bg 没有与 ${theme.id} 的 ${theme.metaColor} 对齐`
+    );
+  }
+});
+
+/** 取 marker 之后第一对平衡大括号之间的内容（tokens.css 结构简单，够用）。 */
+function blockAfter(css: string, marker: string): string {
+  const start = css.indexOf(marker);
+  assert.ok(start >= 0, `tokens.css 缺少 ${marker}`);
+  let depth = 0;
+  let from = -1;
+  for (let at = start; at < css.length; at += 1) {
+    if (css[at] === "{") {
+      if (depth === 0) from = at + 1;
+      depth += 1;
+    } else if (css[at] === "}") {
+      depth -= 1;
+      if (depth === 0) return css.slice(from, at);
+    }
+  }
+  throw new Error(`${marker} 的声明块未闭合`);
+}
+
+function declarations(block: string): string[] {
+  return block
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .split(";")
+    .map((item) => item.trim().replace(/\s+/g, " "))
+    .filter(Boolean);
+}
+
+test("深色调色板：显式主题与系统偏好兜底逐条一致", async () => {
+  /* 同一个深色主题历史上有两份数据源（data-theme 与 prefers-color-scheme），
+     “改色必改两处”一直靠注释约束；这里把它变成可失败的断言。 */
+  const css = await readFile(resolve(import.meta.dirname, "../../src/styles/tokens.css"), "utf8");
+  const explicit = declarations(blockAfter(css, '[data-theme="dark"]'));
+  const fallback = declarations(blockAfter(css, ":root:not([data-theme])"));
+
+  assert.deepEqual(fallback, explicit, "系统偏好兜底的深色声明与 [data-theme=dark] 不一致");
+});
+
+/* ------------------------------------------------------------------ 中性色阶 */
+
+/** 取声明块里某个 token 的原始值（只用于 #rrggbb，color-mix 之类不参与）。 */
+function tokenColor(block: string, name: string): string {
+  const declaration = declarations(block).find((entry) => entry.startsWith(`--color-${name}:`));
+  assert.ok(declaration, `缺少 --color-${name}`);
+  return declaration.slice(declaration.indexOf(":") + 1).trim();
+}
+
+function channel(value: number): number {
+  const unit = value / 255;
+  return unit <= 0.04045 ? unit / 12.92 : ((unit + 0.055) / 1.055) ** 2.4;
+}
+
+/** WCAG 相对亮度（sRGB → 线性）。 */
+function luminance(hex: string): number {
+  const value = Number.parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(value >> 16) & 0xff, (value >> 8) & 0xff, value & 0xff];
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+function contrastRatio(a: string, b: string): number {
+  const [high = 0, low = 0] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (high + 0.05) / (low + 0.05);
+}
+
+test("中性色阶：两套主题按同一对比度目标对齐", async () => {
+  /* 线条与背景不靠“各自调感觉”，而是按相对 surface / bg 的对比度对齐；
+     改色时先定目标、再反算 hex，这条测试会拦住只改一侧导致的漂移。 */
+  const css = await readFile(resolve(import.meta.dirname, "../../src/styles/tokens.css"), "utf8");
+  const targets: ReadonlyArray<[role: string, base: string, target: number]> = [
+    ["line", "surface", 1.3],
+    ["line-2", "surface", 1.9],
+    ["field-line", "surface", 3.2],
+    ["grid-line", "bg", 1.22],
+    ["hover", "surface", 1.08]
+  ];
+  for (const [theme, block] of [
+    ["light", blockAfter(css, "@theme")],
+    ["dark", blockAfter(css, '[data-theme="dark"]')]
+  ] as const) {
+    for (const [role, base, target] of targets) {
+      const ratio = contrastRatio(tokenColor(block, role), tokenColor(block, base));
+      assert.ok(
+        Math.abs(ratio - target) <= 0.05,
+        `${theme}: --color-${role} 对 ${base} 的对比度应为 ${target}±0.05，实际 ${ratio.toFixed(2)}`
+      );
+    }
+  }
+});
+
+test("高对比模式：线条整体强于常规档，且仍保持 line < line-2 < field-line", async () => {
+  const css = await readFile(resolve(import.meta.dirname, "../../src/styles/tokens.css"), "utf8");
+  const lightSurface = tokenColor(blockAfter(css, "@theme"), "surface");
+  const darkSurface = tokenColor(blockAfter(css, '[data-theme="dark"]'), "surface");
+  for (const [theme, block, surface] of [
+    ["light", blockAfter(css, ":root:root"), lightSurface],
+    ["dark", blockAfter(css, ":root:root:not([data-theme])"), darkSurface]
+  ] as const) {
+    const line = contrastRatio(tokenColor(block, "line"), surface);
+    const line2 = contrastRatio(tokenColor(block, "line-2"), surface);
+    const field = contrastRatio(tokenColor(block, "field-line"), surface);
+    assert.ok(line >= 1.8, `${theme}: 高对比 line 仅 ${line.toFixed(2)}（应 ≥1.8）`);
+    assert.ok(line2 >= 2.9, `${theme}: 高对比 line-2 仅 ${line2.toFixed(2)}（应 ≥2.9）`);
+    assert.ok(field >= 5, `${theme}: 高对比 field-line 仅 ${field.toFixed(2)}（应 ≥5）`);
+    assert.ok(
+      line < line2 && line2 < field,
+      `${theme}: 高对比档位顺序应为 line < line-2 < field-line`
+    );
+  }
 });
 
 test("循环顺序：跟随系统 → 浅色 → 深色 → 跟随系统", () => {
@@ -28,6 +149,15 @@ test("三种模式：跟随系统 / 浅色 / 深色", () => {
     MODES.map((mode) => mode.label),
     ["跟随系统", "浅色", "深色"]
   );
+});
+
+test("主题 id 判定：只认注册表里仍在的两套", () => {
+  assert.equal(isThemeId("light"), true);
+  assert.equal(isThemeId("dark"), true);
+  assert.equal(isThemeId("paper"), false);
+  assert.equal(isThemeId(""), false);
+  assert.equal(isThemeId(null), false);
+  assert.equal(isThemeId(42), false);
 });
 
 test("已知主题按 id 取回", () => {

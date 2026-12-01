@@ -16,7 +16,6 @@ interface Props {
     intro?: string;
     items: Item[];
   };
-  /** 空节提示（链接前的半句）；「去仓库提一条」链接与句尾由模板固定 */
   emptyNote?: string;
 }
 
@@ -27,21 +26,22 @@ const {
 } = Astro.props;
 
 const SEC = [
-  "overflow-hidden rounded-card border border-line bg-surface [box-shadow:var(--shadow-card)]",
-  /* tabindex=-1 供 anchor-scroll 跳转后移交键盘焦点；程序化聚焦不显示焦点环 */
+  /* v4 会把浅色值内联进 --tw-shadow；shadow-(--…) 才能跟随主题 */
+  "overflow-hidden rounded-card border border-line bg-surface shadow-(--shadow-card)",
   "focus-visible:outline-none",
-  "[&:not(:first-of-type)]:mt-8 print:border-0"
+  /* :first-of-type 不认 [hidden]；只在前面有可见节时加间距 */
+  "[section:not([hidden])~&]:mt-8 print:border-0"
 ].join(" ");
 const SEC_H = [
-  "flex items-baseline gap-x-4 border-b border-line bg-head px-5 py-2",
+  "flex items-baseline gap-x-4 border-b border-line bg-hover px-5 py-2",
   "print:break-after-avoid",
-  "max-[860px]:flex-wrap max-[860px]:gap-y-1.5",
-  "max-[640px]:px-4 max-[640px]:py-3.5"
+  "max-compact:flex-wrap max-compact:gap-y-1.5",
+  "max-phone:px-4 max-phone:py-2.5"
 ].join(" ");
 const SEC_D = [
-  "ml-auto min-w-0 basis-auto text-note leading-5 text-ink-2",
-  "[text-wrap:pretty] [text-spacing-trim:space-first]",
-  "max-[860px]:basis-full max-[860px]:ml-0 max-[860px]:text-left"
+  "ml-auto min-w-0 basis-auto text-note leading-5 text-ink-2 max-phone:sr-only",
+  "text-pretty [text-spacing-trim:space-first]",
+  "max-compact:basis-full max-compact:ml-0 max-compact:text-left"
 ].join(" ");
 ---
 
@@ -53,20 +53,21 @@ const SEC_D = [
   aria-labelledby={`${section.anchor}-title`}
 >
   <header class={SEC_H}>
-    <div class="flex flex-none items-baseline gap-4 max-[860px]:gap-3">
-      <h2 class="m-0 font-semibold text-h2 tracking-[-0.014em]" id={`${section.anchor}-title`}>
-        {section.title}
-      </h2>
-    </div>
+    <h2
+      class="m-0 flex-none font-semibold text-h2 max-phone:text-h2-phone tracking-[-0.014em]"
+      id={`${section.anchor}-title`}
+    >
+      {section.title}
+    </h2>
     <p class={SEC_D}>{section.description}</p>
   </header>
   {typeof section.intro === "string" && section.intro.trim() !== "" && (
-    <p class="m-0 border-b border-line px-5 py-2.5 text-note text-ink-2 [text-wrap:pretty] max-[640px]:px-4">
+    <p class="m-0 border-b border-line px-5 py-2.5 text-note text-ink-2 text-pretty max-phone:px-4">
       {section.intro}
     </p>
   )}
   {section.items.length === 0 ? (
-    <p class="m-0 px-5 pt-7 pb-8 text-note text-ink-3 max-[640px]:px-4">
+    <p class="m-0 px-5 pt-7 pb-8 text-note text-ink-3 max-phone:px-4">
       {emptyNote}
       <a
         class="text-ink-2 underline decoration-line-2 underline-offset-2 hover:text-accent"

@@ -3,7 +3,10 @@
    `scripts/__tests__/notfound-sources.test.ts` 会在 CI 里守住这条规则。 */
 @import "tailwindcss" source(none);
 @import "./tokens.css";
-@import "./mechanics.css";
+@import "./variants.css";
+@import "./base.css";
+@import "./utilities.css";
+@import "./components.css";
 @import "./print.css";
 @source "../pages/404.astro";
 @source "../components/Brand.astro";
