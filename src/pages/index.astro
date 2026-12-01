@@ -10,7 +10,7 @@ import { loadSite } from "../lib/data.ts";
 import { orderedSections } from "../../scripts/lib/order.ts";
 import { siteUrl } from "../../scripts/lib/site.ts";
 
-/* 空态推荐分类数量：2 列网格放 3 行，再多会与「回到清单」按钮争夺首屏。 */
+/* 空态推荐分类数量：2 列网格放 3 行，再多会与「回到首页」按钮争夺首屏。 */
 const EMPTY_SUGGESTIONS = 6;
 
 /* 数据单一来源不变：Vite 在构建期静态解析 data/，不依赖 cwd 或文件系统。
@@ -90,11 +90,6 @@ const jsonLd = JSON.stringify({
       aria-labelledby="page-title"
     >
       <p class="sr-only" data-sr-status role="status" aria-live="polite" aria-atomic="true"></p>
-      <p
-        class="m-0 px-4 pt-4 font-mono text-meta text-ink-3 phone:hidden"
-        data-mobile-count
-        hidden
-      ></p>
       <div class="mx-auto w-full max-w-[34rem] px-5 pt-8 pb-12" data-empty-state hidden>
         <div class="rounded-card border border-line bg-surface px-5 pt-6 pb-5 text-center shadow-(--shadow-card)">
           <p class="m-0 text-lead font-semibold text-ink">
@@ -103,22 +98,18 @@ const jsonLd = JSON.stringify({
           <p class="m-0 mt-1.5 text-note text-ink-3">换个关键词，或从这些分类开始：</p>
 
           {/* 建议做成 chip：整块可点，不再挂箭头（两列 justify-between 的箭头会排成错位四列）。 */}
-          <div class="mt-5 flex flex-wrap justify-center gap-2">
+          <div class="mt-4 flex flex-wrap justify-center gap-2">
             {entries.slice(0, EMPTY_SUGGESTIONS).map((entry) => (
-              <button
-                class="inline-flex min-h-11 items-center rounded-full border border-line-2 px-4 text-note text-ink-2 transition-colors duration-150 hover:border-accent hover:bg-hover hover:text-accent active:bg-accent/9 focus-ring"
-                data-empty-suggest={entry.title}
-                type="button"
-              >
+              <button class="chip" data-empty-suggest={entry.title} type="button">
                 {entry.title}
               </button>
             ))}
           </div>
 
           {/* 清空是次要动作：文字按钮即可，别再用描边胶囊和通栏分隔线抢主次。 */}
-          <div class="mt-3">
+          <div class="mt-2.5">
             <button
-              class="inline-flex min-h-11 items-center px-3 text-note text-ink-2 underline decoration-line-2 underline-offset-2 transition-colors duration-150 hover:text-accent hover:decoration-accent focus-ring"
+              class="inline-flex min-h-10 items-center px-3 text-note text-ink-2 underline decoration-line-2 underline-offset-2 transition-colors duration-150 hover:text-accent hover:decoration-accent focus-ring"
               data-empty-clear
               type="button"
             >
@@ -133,13 +124,7 @@ const jsonLd = JSON.stringify({
     </main>
   </div>
 
-  <Footer
-    siteName={meta.title}
-    tagline={meta.tagline}
-    repoUrl={repoUrl}
-    repo={meta.repo}
-    license={meta.license}
-  />
+  <Footer siteName={meta.title} repoUrl={repoUrl} repo={meta.repo} license={meta.license} />
   <BackTop />
   <!-- 打印稿的出处：屏幕上隐藏，纸上补上仓库与日期 -->
   <p class="hidden print:block page-wrap pt-6 font-mono text-[9pt] text-ink-2">

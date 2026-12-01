@@ -21,11 +21,11 @@ const eyebrowBase = `${sections} 个分类`;
 <section class="relative overflow-hidden border-b border-line" aria-label="站点简介">
   <div class="hero-field" aria-hidden="true"></div>
   <div class="page-wrap relative z-10 grid grid-cols-1 gap-y-4 pt-16 pb-16 max-phone:pt-8 max-phone:pb-10 landscape-short:gap-2 landscape-short:py-3.5">
-    <p class="m-0 inline-flex items-center gap-2 font-mono text-meta uppercase tracking-[0.12em] text-ink-2 before:size-[5px] before:rounded-full before:bg-accent before:shadow-[0_0_0_3px_var(--color-accent-soft)] landscape-short:hidden">
+    <p class="m-0 inline-flex items-center gap-2 font-mono text-meta uppercase tracking-[0.12em] text-ink-2 before:size-(--size-dot) before:rounded-full before:bg-accent before:shadow-[0_0_0_3px_var(--color-accent-soft)] landscape-short:hidden">
       {eyebrowBase}
       {/* 更新时间包一层 <time>：datetime 留给机器，展示文案交给 Intl */}
       {updatedLabel && (
-        <span class="max-[340px]:hidden">
+        <span class="max-narrow:hidden">
           {" · 更新于 "}
           <time datetime={updated}>{updatedLabel}</time>
         </span>

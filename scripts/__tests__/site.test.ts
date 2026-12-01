@@ -119,7 +119,7 @@ test("产物：404 保持单文件且无外链样式", { skip: skipWithoutDist }
 
   /* 只断言结构，不锁死文案：404 的说明文字会随文案迭代调整。 */
   assert.match(html, /<h1[^>]*>\s*404\s*<\/h1>/);
-  assert.ok(html.includes("回到清单"));
+  assert.ok(html.includes("回到首页"));
   assert.ok(html.includes("<style>"));
   assert.ok(!html.includes('rel="stylesheet"'));
 });

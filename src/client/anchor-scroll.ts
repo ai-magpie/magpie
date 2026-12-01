@@ -5,7 +5,7 @@
  * 期间 rail 高亮会扫过十几个分类。这里改成固定时长上限的缓动，长跳也能在 ~650ms 内完成。
  * 跳 `#main`（skip link）保持瞬时，避免键盘用户等动画。
  *
- * `pushState` 不会更新 `:target`，所以到达高亮由 `data-arrived` 驱动（见 mechanics.css）；
+ * `pushState` 不会更新 `:target`，所以到达高亮由 `data-arrived` 驱动（见 home.css）；
  * `:target` 的 CSS 动画只在无 JS 时兜底。
  */
 
@@ -14,7 +14,7 @@ import { scrollWindowTo } from "./scroll.ts";
 
 /** 到达反馈：pushState 不会更新 :target，由脚本补一次与 target-in 相同的动画。 */
 const ARRIVAL_ATTR = "data-arrived";
-/** 与 mechanics.css 的 target-in 时长（1.6s）对齐，略留余量后摘掉标记。 */
+/** 与 home.css 的 target-in 时长（1.6s）对齐，略留余量后摘掉标记。 */
 const ARRIVAL_MS = 1700;
 const arrivalTimers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
 
@@ -108,12 +108,12 @@ export function initAnchorScroll(): void {
     const top = scrollTopFor(target);
     /* preventScroll 不干扰接下来的滚动动画；#main（skip link）在上方已提前 return，不受影响。 */
     moveFocusTo(target);
-    /* pushState 不会让 :target 生效，到达高亮由 data-arrived 补上（见 mechanics.css）。 */
+    /* pushState 不会让 :target 生效，到达高亮由 data-arrived 补上（见 home.css）。 */
     flashArrival(target);
     scrollWindowTo(top);
   });
 
-  /* 首屏带 hash：JS 模式下 :target 的 CSS 动画被关掉（mechanics.css），这里补一次到达高亮。 */
+  /* 首屏带 hash：JS 模式下 :target 的 CSS 动画被关掉（home.css），这里补一次到达高亮。 */
   const initial = targetFor(location.hash.slice(1));
   if (initial && isVisible(initial)) flashArrival(initial);
 }

@@ -1,7 +1,11 @@
 /* 主站入口：tailwind + token + 机制 + 打印 + 动态类名登记 */
 @import "tailwindcss";
 @import "./tokens.css";
-@import "./mechanics.css";
+@import "./variants.css";
+@import "./base.css";
+@import "./utilities.css";
+@import "./components.css";
+@import "./tints.css";
 @import "./print.css";
 @import "./home.css";
 /* mg-hN 由 `mg-h${hueOf()}` 拼出来，扫描器看不到，必须显式登记；

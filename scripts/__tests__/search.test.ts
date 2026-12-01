@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { highlightRanges, matches, tokenize } from "../../src/client/search.ts";
+import { highlightRanges, matches, tokenize } from "../../src/client/search-query.ts";
 
 test("分词：按空白切分、去重、大小写归一", () => {
   assert.deepEqual(tokenize("  AI   工具 ai "), ["ai", "工具"]);

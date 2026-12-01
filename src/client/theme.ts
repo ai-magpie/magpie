@@ -58,7 +58,7 @@ export function initTheme(): void {
   };
 
   const apply = (): void => {
-    /* 换肤那一帧整体禁过渡，避免任何补间闪烁（见 mechanics.css 的 theme-swap） */
+    /* 换肤那一帧整体禁过渡，避免任何补间闪烁（见 utilities.css 的 theme-swap） */
     root.classList.add("theme-swap");
     sync();
     requestAnimationFrame(() => {

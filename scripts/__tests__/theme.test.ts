@@ -92,9 +92,9 @@ test("中性色阶：两套主题按同一对比度目标对齐", async () => {
      改色时先定目标、再反算 hex，这条测试会拦住只改一侧导致的漂移。 */
   const css = await readFile(resolve(import.meta.dirname, "../../src/styles/tokens.css"), "utf8");
   const targets: ReadonlyArray<[role: string, base: string, target: number]> = [
-    ["line", "surface", 1.45],
+    ["line", "surface", 1.3],
     ["line-2", "surface", 1.9],
-    ["field-line", "surface", 3.5],
+    ["field-line", "surface", 3.2],
     ["grid-line", "bg", 1.22],
     ["hover", "surface", 1.08]
   ];

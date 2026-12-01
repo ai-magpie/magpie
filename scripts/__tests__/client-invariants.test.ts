@@ -23,10 +23,10 @@ test("到达高亮：脚本写入的 data-arrived 与 CSS 选择器同名", asyn
   );
 });
 
-test("色相档位：HUE_STEPS 与 global.css 清单、mechanics.css 的 mg-h 一致", async () => {
-  const [global, mechanics] = await Promise.all([
+test("色相档位：HUE_STEPS 与 global.css 清单、tints.css 的 mg-h 一致", async () => {
+  const [global, tints] = await Promise.all([
     read("src/styles/global.css"),
-    read("src/styles/mechanics.css")
+    read("src/styles/tints.css")
   ]);
   const inline = global.match(/@source inline\("([^"]*)"\)/)?.[1] ?? "";
   const names = inline.split(/\s+/).filter(Boolean);
@@ -36,26 +36,26 @@ test("色相档位：HUE_STEPS 与 global.css 清单、mechanics.css 的 mg-h �
     "global.css 的 @source inline 清单与 HUE_STEPS 不一致"
   );
 
-  const utilities = [...mechanics.matchAll(/@utility mg-h(\d+)\s*\{/g)].map((match) =>
+  const utilities = [...tints.matchAll(/@utility mg-h(\d+)\s*\{/g)].map((match) =>
     Number(match[1])
   );
   assert.deepEqual(
     utilities,
     Array.from({ length: HUE_STEPS }, (_, index) => index),
-    "mechanics.css 的 mg-hN 档位与 HUE_STEPS 不一致"
+    "tints.css 的 mg-hN 档位与 HUE_STEPS 不一致"
   );
 });
 
-test("rail 链接样式：标记的 rail-link 与 mechanics 的 @utility 同名且有状态选择器", async () => {
+test("rail 链接样式：标记的 rail-link 与 components 的 @utility 同名且有状态选择器", async () => {
   /* 链接类名收进 CSS 后，改名只改一侧不会报错，只会整列丢样式（类存在但无规则）。 */
-  const [rail, mechanics] = await Promise.all([
+  const [rail, components] = await Promise.all([
     read("src/components/Rail.astro"),
-    read("src/styles/mechanics.css")
+    read("src/styles/components.css")
   ]);
 
   assert.ok(rail.includes('class="rail-link"'), "Rail.astro 应只输出 rail-link 类");
-  const block = mechanics.match(/@utility rail-link \{([\s\S]*?)\n\}\n/)?.[1] ?? "";
-  assert.ok(block, "mechanics.css 应定义 @utility rail-link");
+  const block = components.match(/@utility rail-link \{([\s\S]*?)\n\}\n/)?.[1] ?? "";
+  assert.ok(block, "components.css 应定义 @utility rail-link");
   for (const selector of ['&[data-active="true"]', '&[data-empty="true"]', "&:focus-visible"]) {
     assert.ok(block.includes(selector), `rail-link 缺少 ${selector} 状态`);
   }
@@ -132,4 +132,73 @@ test("theme-color 同步：boot 与 client 使用同一条选择器", async () =
 
   assert.ok(boot.includes(selector), "theme-boot 应同步两条 theme-color");
   assert.ok(client.includes(selector), "client/theme.ts 应同步两条 theme-color");
+});
+
+test("回到顶部：data-backtop / data-show 与样式三方同名", async () => {
+  const [ts, astro, css] = await Promise.all([
+    read("src/client/backtop.ts"),
+    read("src/components/BackTop.astro"),
+    read("src/styles/components.css")
+  ]);
+
+  assert.ok(ts.includes('"[data-backtop]"'), "backtop.ts 应读取 [data-backtop]");
+  assert.ok(ts.includes('setState(button, "show"'), "backtop.ts 应切换 data-show");
+  assert.ok(astro.includes("data-backtop"), "BackTop.astro 应输出 data-backtop");
+  assert.ok(css.includes('[data-show="true"]'), "components.css 应响应 data-show");
+});
+
+test("主题控件：data-theme-* 在脚本与标记里同名", async () => {
+  const [ts, astro] = await Promise.all([
+    read("src/client/theme.ts"),
+    read("src/components/ThemeSwitch.astro")
+  ]);
+
+  for (const attr of ["data-theme-toggle", "data-theme-icon", "data-theme-live"]) {
+    assert.ok(ts.includes(attr), `theme.ts 应使用 ${attr}`);
+    assert.ok(astro.includes(attr), `ThemeSwitch.astro 应输出 ${attr}`);
+  }
+});
+
+test("搜索钩子：search.ts 读取的 data-* 都在标记里", async () => {
+  const [box, index, row] = await Promise.all([
+    read("src/components/SearchBox.astro"),
+    read("src/pages/index.astro"),
+    read("src/components/Row.astro")
+  ]);
+
+  for (const attr of ["data-search-input", "data-search-box", "data-search-clear"]) {
+    assert.ok(box.includes(attr), `SearchBox 缺少 ${attr}`);
+  }
+  for (const attr of [
+    "data-empty-state",
+    "data-empty-query",
+    "data-empty-clear",
+    "data-empty-suggest",
+    "data-sr-status",
+    "data-list-wrap"
+  ]) {
+    assert.ok(index.includes(attr), `index 缺少 ${attr}`);
+  }
+  for (const attr of ["data-row", "data-row-name", "data-row-desc", "data-row-site"]) {
+    assert.ok(row.includes(attr), `Row 缺少 ${attr}`);
+  }
+});
+
+test("rail / header：catalog、spy 读取的 data-* 都在标记里", async () => {
+  const [catalog, spy, rail, header] = await Promise.all([
+    read("src/client/catalog.ts"),
+    read("src/client/spy.ts"),
+    read("src/components/Rail.astro"),
+    read("src/components/Header.astro")
+  ]);
+
+  for (const attr of ["data-rail", "data-rail-count", "data-rail-sr", "data-sec"]) {
+    assert.ok(catalog.includes(attr), `catalog.ts 应读取 ${attr}`);
+    assert.ok(rail.includes(attr), `Rail.astro 应输出 ${attr}`);
+  }
+  for (const attr of ["data-hdr", "data-scrolled"]) {
+    assert.ok(spy.includes(attr), `spy.ts 应使用 ${attr}`);
+  }
+  assert.ok(header.includes("data-hdr"), "Header.astro 应输出 data-hdr");
+  assert.ok(header.includes("data-live"), "Header.astro 应输出 data-live");
 });

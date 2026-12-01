@@ -1,40 +1,50 @@
 ---
 import LogoMark from "./LogoMark.astro";
 
+/**
+ * 极简页脚：左侧「LOGO + 签名句」，右侧 GitHub / MIT，一条细分隔线就够。
+ *
+ * 分类计数与更新日期不放这里：hero（首屏）和左侧目录已各有一份，页脚重复只是噪音。
+ * 移动端（≤640）换成居中三行——只有两个链接时，居中比左对齐更像一句收尾。
+ */
 interface Props {
   siteName: string;
-  tagline: string;
   repoUrl: string;
   repo: string;
   license: string;
 }
 
-const { siteName, tagline, repoUrl, repo, license } = Astro.props;
+const { siteName, repoUrl, repo, license } = Astro.props;
 
-const LINK = [
-  "relative border-b border-line-2 pb-px no-underline text-ink-2 transition-colors duration-150",
-  "hover:border-accent hover:text-accent after:absolute after:-inset-y-3 after:inset-x-0",
-  "forced-colors:border-[ButtonBorder]"
-].join(" ");
+/* 版权年份取构建年——静态站每年重建一次，不需要手动改。 */
+const year = new Date().getFullYear();
+
+/* 品牌签名句用英文短句，与 hero 的中文 tagline 分工（正文说中文，收尾给品牌）。
+   改文案只动这一行；若改回中文，把这里换成 data/meta.json 的 tagline 即可。 */
+const SIGNATURE = "A curated list of AI tools.";
 ---
 
 <footer class="border-t border-line print:hidden">
-  <div class="page-wrap grid grid-cols-[1fr_auto] items-start gap-x-10 gap-y-6 pt-8 pb-[calc(72px+env(safe-area-inset-bottom))] text-note text-ink-3 max-phone:grid-cols-1">
-    <div>
-      <div class="flex items-center gap-2 text-ink font-semibold text-note">
+  <div class="page-wrap flex items-center justify-between gap-x-8 gap-y-3.5 pt-6 pb-[calc(64px+env(safe-area-inset-bottom))] max-phone:pb-[calc(60px+env(safe-area-inset-bottom))] wide:pb-10 max-phone:flex-col max-phone:items-center max-phone:text-center">
+    <div class="flex min-w-0 items-center gap-x-3 max-phone:flex-col max-phone:gap-y-1.5">
+      <span class="flex flex-none items-center gap-2 text-note font-semibold text-ink">
         <LogoMark class="size-4" />
         <span translate="no">{siteName}</span>
-      </div>
-      <p class="mt-2.5 max-w-[34em] text-ink-2">{tagline}</p>
+      </span>
+      <span class="h-3.5 w-px flex-none bg-line-2 max-phone:hidden" aria-hidden="true"></span>
+      <p class="m-0 truncate text-note text-ink-3 max-phone:whitespace-normal">{SIGNATURE}</p>
     </div>
-    <nav class="flex flex-wrap gap-4 font-mono text-meta" aria-label="相关链接">
-      <a class={LINK} href={repoUrl}>
-        {repo}
-      </a>
-      {/* LICENSE 直链写死了 main 分支：与仓库默认分支名耦合，默认分支改名需同步这里。 */}
-      <a class={LINK} href={`${repoUrl}/blob/main/LICENSE`}>
-        {license}
-      </a>
-    </nav>
+    <div class="flex flex-none flex-wrap items-center justify-center gap-x-5 gap-y-2">
+      <span class="font-mono text-meta text-ink-3">© {year}</span>
+      <nav class="flex items-center gap-5" aria-label="相关链接">
+        <a class="text-link" href={repoUrl} aria-label={`GitHub 仓库 ${repo}`}>
+          {repo}
+        </a>
+        {/* LICENSE 直链写死了 main 分支：与仓库默认分支名耦合，默认分支改名需同步这里。 */}
+        <a class="text-link" href={`${repoUrl}/blob/main/LICENSE`}>
+          {license}
+        </a>
+      </nav>
+    </div>
   </div>
 </footer>

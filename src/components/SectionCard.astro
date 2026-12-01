@@ -37,13 +37,13 @@ const SEC = [
   "[section:not([hidden])~&]:mt-8 print:border-0"
 ].join(" ");
 const SEC_H = [
-  "flex items-baseline gap-x-4 border-b border-line bg-head px-5 py-2",
+  "flex items-baseline gap-x-4 border-b border-line bg-hover px-5 py-2",
   "print:break-after-avoid",
   "max-compact:flex-wrap max-compact:gap-y-1.5",
-  "max-phone:px-4 max-phone:py-3.5"
+  "max-phone:px-4 max-phone:py-2.5"
 ].join(" ");
 const SEC_D = [
-  "ml-auto min-w-0 basis-auto text-note leading-5 text-ink-2",
+  "ml-auto min-w-0 basis-auto text-note leading-5 text-ink-2 max-phone:sr-only",
   "text-pretty [text-spacing-trim:space-first]",
   "max-compact:basis-full max-compact:ml-0 max-compact:text-left"
 ].join(" ");
@@ -58,7 +58,7 @@ const SEC_D = [
 >
   <header class={SEC_H}>
     <h2
-      class="m-0 flex-none font-semibold text-h2 tracking-[-0.014em]"
+      class="m-0 flex-none font-semibold text-h2 max-phone:text-h2-phone tracking-[-0.014em]"
       id={`${section.anchor}-title`}
     >
       {section.title}

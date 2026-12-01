@@ -17,7 +17,7 @@ interface Props {
   logoClass?: string;
 }
 
-const { name, href, class: className, logoClass = "size-[22px]" } = Astro.props;
+const { name, href, class: className, logoClass = "size-(--size-logo)" } = Astro.props;
 ---
 
 <a

@@ -9,13 +9,13 @@
 ---
 
 <button
-  class="relative grid size-8 place-items-center rounded-btn border border-transparent bg-transparent text-ink-2 transition-colors duration-[120ms] ease-out-cjk hover:border-line-2 hover:bg-hover hover:text-ink active:scale-[0.94] active:duration-[60ms] no-tap-highlight after:absolute after:-inset-[7px] after:rounded-lg focus-ring"
+  class="icon-btn size-8 max-phone:size-9 rounded-btn border-transparent bg-transparent max-phone:border-line max-phone:bg-surface transition-colors duration-[120ms] ease-out-cjk hover:border-line-2 hover:bg-hover hover:text-ink after:absolute after:-inset-[7px] max-phone:after:-inset-2 after:rounded-lg"
   data-theme-toggle
   type="button"
   aria-label="切换主题（当前：跟随系统）"
 >
   <svg
-    class="size-[15px]"
+    class="size-(--size-icon)"
     data-theme-icon="system"
     viewBox="0 0 16 16"
     fill="none"
@@ -27,7 +27,7 @@
     <path d="M6 13.4h4M8 11.2v2.2" stroke-linecap="round" />
   </svg>
   <svg
-    class="size-[15px] hidden"
+    class="size-(--size-icon) hidden"
     data-theme-icon="light"
     viewBox="0 0 16 16"
     fill="none"
@@ -42,7 +42,7 @@
     />
   </svg>
   <svg
-    class="size-[15px] hidden"
+    class="size-(--size-icon) hidden"
     data-theme-icon="dark"
     viewBox="0 0 16 16"
     fill="none"

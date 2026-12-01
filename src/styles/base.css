@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Magpie · 文档级基础
+   作用于 html 的滚动行为/滚动补偿，以及全局 reduced-motion 降级。
+   不属于任何组件，也不适合做成挂在元素上的工具类。
+   ========================================================================== */
+
+/* ==========================================================================
+   文档级机制：滚动行为、滚动条、iOS 字号膨胀、锚点补偿。
+   这些不属于任何组件，也不该以工具类的形式挂在 <html> 的 class 上。
+   ========================================================================== */
+html {
+  /* 章节跳转与返回顶部由 scroll.ts 的 rAF 缓动接管，这里保持瞬移；
+     rail 的横向滚动仍用原生 smooth（见 spy.ts）。 */
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-2) transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--spacing-hdr) + 20px);
+  @variant max-rail {
+    scroll-padding-top: calc(var(--spacing-hdr) + 60px);
+  }
+}
+
+/* 锚点到达 / 无 JS 隐藏 / standalone 顶栏补偿等主页专属机制见 home.css：
+   它们只服务主页结构，放在共用层会被 404 整包带进内联样式。 */
+
+/* ------------------------------------------------------------------ 无障碍全局机制 */
+/* reduced-motion 下：一切过渡与动画压到近似瞬时（滚动本身已由 scroll-behavior: auto 保持瞬移）。
+   工具类无法表达「全局」。 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

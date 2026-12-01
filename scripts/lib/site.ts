@@ -105,7 +105,7 @@ function hashOf(value: string): number {
   return hash >>> 0;
 }
 
-/** 色相档位数量，与 mechanics.css 里的 @utility mg-h* 一一对应；
+/** 色相档位数量，与 tints.css 里的 @utility mg-h* 一一对应；
  *  global.css 的 @source inline("mg-h0 … mg-h7") 登记清单也按这个数量列满
  *  （`mg-h${hueOf()}` 拼出的类名扫描器看不到）。client-invariants 测试会断言三处一致。 */
 export const HUE_STEPS = 8;

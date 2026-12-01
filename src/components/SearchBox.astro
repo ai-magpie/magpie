@@ -16,12 +16,12 @@ const { count, class: className } = Astro.props;
   data-search-box
   aria-label="站内搜索"
   class:list={[
-    "group/search flex items-center rounded-btn border border-field-line bg-surface transition-[border-color,box-shadow] duration-150 focus-within:border-accent focus-within:ring-[3px] focus-within:ring-accent-soft forced-colors:border-[ButtonBorder]",
+    "group/search flex items-center rounded-btn border border-line bg-surface transition-[border-color,box-shadow] duration-150 focus-within:border-accent focus-within:ring-[3px] focus-within:ring-accent-soft forced-colors:border-[ButtonBorder]",
     className
   ]}
 >
   <svg
-    class="ml-2 size-[13px] shrink-0 text-ink-3"
+    class="ml-2 size-(--size-icon-sm) shrink-0 text-ink-3"
     viewBox="0 0 16 16"
     fill="none"
     stroke="currentColor"
@@ -58,7 +58,7 @@ const { count, class: className } = Astro.props;
     ×
   </button>
   <kbd
-    class="mr-1.5 rounded-sm border border-line-2 bg-bg px-1.5 py-px text-meta leading-4 text-ink-3 group-focus-within/search:hidden group-data-[value=true]/search:hidden hoverless:hidden max-[400px]:hidden"
+    class="mr-1.5 rounded-sm border border-line-2 bg-bg px-1.5 py-px text-meta leading-4 text-ink-3 group-focus-within/search:hidden group-data-[value=true]/search:hidden hoverless:hidden max-tiny:hidden"
     aria-hidden="true"
   >
     /
