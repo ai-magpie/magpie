@@ -25,26 +25,31 @@ const SIGNATURE = "A curated list of AI tools.";
 ---
 
 <footer class="border-t border-line print:hidden">
-  <div class="page-wrap flex items-center justify-between gap-x-8 gap-y-3.5 pt-6 pb-[calc(64px+env(safe-area-inset-bottom))] max-phone:pb-[calc(60px+env(safe-area-inset-bottom))] wide:pb-10 max-phone:flex-col max-phone:items-center max-phone:text-center">
-    <div class="flex min-w-0 items-center gap-x-3 max-phone:flex-col max-phone:gap-y-1.5">
-      <span class="flex flex-none items-center gap-2 text-note font-semibold text-ink">
-        <LogoMark class="size-4" />
-        <span translate="no">{siteName}</span>
-      </span>
-      <span class="h-3.5 w-px flex-none bg-line-2 max-phone:hidden" aria-hidden="true"></span>
-      <p class="m-0 truncate text-note text-ink-3 max-phone:whitespace-normal">{SIGNATURE}</p>
+  <div class="page-wrap pt-6 pb-[calc(64px+env(safe-area-inset-bottom))] max-phone:pb-[calc(60px+env(safe-area-inset-bottom))] wide:pb-10">
+    <div class="flex items-center justify-between gap-x-8 gap-y-3.5 max-phone:flex-col max-phone:items-center max-phone:text-center">
+      <div class="flex min-w-0 items-center gap-x-3 max-phone:flex-col max-phone:gap-y-1.5">
+        <span class="flex flex-none items-center gap-2 text-note font-semibold text-ink">
+          <LogoMark class="size-4" />
+          <span translate="no">{siteName}</span>
+        </span>
+        <span class="h-3.5 w-px flex-none bg-line-2 max-phone:hidden" aria-hidden="true"></span>
+        <p class="m-0 truncate text-note text-ink-3 max-phone:whitespace-normal">{SIGNATURE}</p>
+      </div>
+      <div class="flex flex-none flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <span class="font-mono text-meta text-ink-3">© {year}</span>
+        <nav class="flex items-center gap-5" aria-label="相关链接">
+          <a class="text-link" href={repoUrl} aria-label={`GitHub 仓库 ${repo}`}>
+            {repo}
+          </a>
+          {/* LICENSE 直链写死了 main 分支：与仓库默认分支名耦合，默认分支改名需同步这里。 */}
+          <a class="text-link" href={`${repoUrl}/blob/main/LICENSE`}>
+            {license}
+          </a>
+        </nav>
+      </div>
     </div>
-    <div class="flex flex-none flex-wrap items-center justify-center gap-x-5 gap-y-2">
-      <span class="font-mono text-meta text-ink-3">© {year}</span>
-      <nav class="flex items-center gap-5" aria-label="相关链接">
-        <a class="text-link" href={repoUrl} aria-label={`GitHub 仓库 ${repo}`}>
-          {repo}
-        </a>
-        {/* LICENSE 直链写死了 main 分支：与仓库默认分支名耦合，默认分支改名需同步这里。 */}
-        <a class="text-link" href={`${repoUrl}/blob/main/LICENSE`}>
-          {license}
-        </a>
-      </nav>
-    </div>
+    <p class="m-0 mt-4 text-meta text-ink-3 max-phone:text-center">
+      本站仅作索引，链接指向各工具的官方页面；内容、价格与可用性以原站点为准。
+    </p>
   </div>
 </footer>
