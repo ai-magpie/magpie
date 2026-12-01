@@ -9,17 +9,12 @@ import { THEMES } from "../lib/theme.ts";
  */
 interface Props {
   title: string;
-  /** 社交/SEO 描述；404 不传 */
   description?: string;
-  /** 绝对地址；404 不传 */
   canonical?: string;
-  /** 传了才输出 og:* 一组 */
   siteName?: string;
-  /** 生产环境传入，dev 传 null（否则 Vite HMR / 样式热更新 / dev toolbar 会被拦） */
   csp?: string | null;
   noindex?: boolean;
   iconHref: string;
-  /** JSON-LD（由页面按数据生成，字符串形式便于内联） */
   jsonLd?: string;
 }
 

@@ -2,10 +2,8 @@
 import LogoMark from "./LogoMark.astro";
 
 /**
- * 极简页脚：左侧「LOGO + 签名句」，右侧 GitHub / MIT，一条细分隔线就够。
- *
- * 分类计数与更新日期不放这里：hero（首屏）和左侧目录已各有一份，页脚重复只是噪音。
- * 移动端（≤640）换成居中三行——只有两个链接时，居中比左对齐更像一句收尾。
+ * 极简页脚：左 LOGO + 签名句，右 © / 仓库 / MIT；
+ * 计数与日期不放这里（hero 与目录已各有一份）。
  */
 interface Props {
   siteName: string;
@@ -16,11 +14,10 @@ interface Props {
 
 const { siteName, repoUrl, repo, license } = Astro.props;
 
-/* 版权年份取构建年——静态站每年重建一次，不需要手动改。 */
+/* 版权年份取构建年 */
 const year = new Date().getFullYear();
 
-/* 品牌签名句用英文短句，与 hero 的中文 tagline 分工（正文说中文，收尾给品牌）。
-   改文案只动这一行；若改回中文，把这里换成 data/meta.json 的 tagline 即可。 */
+/* 英文签名句，与 hero 的中文描述分工 */
 const SIGNATURE = "A curated list of AI tools.";
 ---
 

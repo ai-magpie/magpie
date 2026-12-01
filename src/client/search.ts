@@ -8,14 +8,12 @@ import { highlightRanges, matches, tokenize } from "./search-query.ts";
  * 搜索状态机：读取 data-* 钩子 → 过滤 → 高亮 → 回写计数/空态/URL。
  * 纯逻辑（分词、匹配、高亮区间）在 search-query.ts。
  */
-/** 工具内可高亮的一段文本（名称 / 描述 / 站点）。 */
 interface Part {
   el: HTMLElement;
   text: string;
   marked: boolean;
 }
 
-/** 一个工具在过滤状态机里的全部状态。 */
 interface RowState {
   li: HTMLElement;
   secId: string;
@@ -25,16 +23,13 @@ interface RowState {
   marked: boolean;
 }
 
-/** 一次过滤的行级结果：分类命中数 + 可见行数。 */
 interface FilterResult {
   counts: Map<string, number>;
   shownRows: number;
 }
 
 export interface SearchOptions {
-  /** 查询统计变化时回调（给滚动高亮显示） */
   onInfo?: (info: string) => void;
-  /** 每次过滤完成后回调（重测布局） */
   onApplied?: () => void;
 }
 
@@ -83,7 +78,6 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
   });
 
   let lastQuery: string | null = null;
-  /* 上一次过滤后的可见行数：给「结果集骤减」判定用，初始视作全部可见 */
   let shownRowsBefore = rowState.length;
   let announceTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -126,7 +120,6 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
     if (url.href !== location.href) history.replaceState(null, "", url);
   };
 
-  /** 逐行判定命中、显隐、还原/重画高亮，并汇总每个分类的命中数。 */
   const filterRows = (tokens: string[]): FilterResult => {
     const counts = new Map<string, number>();
     let shownRows = 0;
@@ -156,7 +149,6 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
     return { counts, shownRows };
   };
 
-  /** 分类显隐与分类标题高亮；返回可见分类数。 */
   const syncSections = (
     counts: ReadonlyMap<string, number>,
     filtering: boolean,
@@ -207,7 +199,6 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
     }
   };
 
-  /** 空态与空态里的查询文案。 */
   const syncChrome = (params: {
     raw: string;
     filtering: boolean;

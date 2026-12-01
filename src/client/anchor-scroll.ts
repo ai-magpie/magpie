@@ -1,20 +1,12 @@
 /**
- * 站内锚点平滑滚动。
- *
- * 浏览器原生的 `scroll-behavior: smooth` 时长跟距离成正比：从顶部跳到最后一章要 1.4s，
- * 期间 rail 高亮会扫过十几个分类。这里改成固定时长上限的缓动，长跳也能在 ~650ms 内完成。
- * 跳 `#main`（skip link）保持瞬时，避免键盘用户等动画。
- *
- * `pushState` 不会更新 `:target`，所以到达高亮由 `data-arrived` 驱动（见 home.css）；
- * `:target` 的 CSS 动画只在无 JS 时兜底。
+ * 站内锚点平滑滚动：固定时长上限（原生 smooth 会随距离变长）。
+ * pushState 不更新 :target，到达高亮由 data-arrived 驱动（见 home.css）。
  */
 
 import { scrollPadding } from "./dom.ts";
 import { scrollWindowTo } from "./scroll.ts";
 
-/** 到达反馈：pushState 不会更新 :target，由脚本补一次与 target-in 相同的动画。 */
 const ARRIVAL_ATTR = "data-arrived";
-/** 与 home.css 的 target-in 时长（1.6s）对齐，略留余量后摘掉标记。 */
 const ARRIVAL_MS = 1700;
 const arrivalTimers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
 
@@ -27,7 +19,6 @@ function decodeHash(raw: string): string | null {
   }
 }
 
-/** 由 hash（不含 #）取目标节点；解码失败或不存在返回 null。 */
 function targetFor(hash: string): HTMLElement | null {
   const id = decodeHash(hash);
   return id ? document.getElementById(id) : null;
@@ -43,7 +34,6 @@ function moveFocusTo(target: HTMLElement): void {
   target.focus({ preventScroll: true });
 }
 
-/** 目标节相对视口的落点（已扣掉 scroll-padding-top）。 */
 function scrollTopFor(target: HTMLElement): number {
   return Math.max(0, target.getBoundingClientRect().top + scrollY - scrollPadding());
 }
@@ -66,12 +56,8 @@ function flashArrival(target: HTMLElement): void {
   );
 }
 
-/** 初始化一次即可；重复调用会重复绑定，调用方注意。 */
 export function initAnchorScroll(): void {
-  /**
-   * 按当前 hash 复位视口。后退/前进、地址栏改 hash 都走这里。
-   * 保持瞬移：浏览器在遍历历史时自己也会做滚动恢复，缓动会和它抢位置。
-   */
+  /* 按 hash 复位；历史遍历要瞬移，缓动会和浏览器的滚动恢复抢位置 */
   const jumpToHash = (): void => {
     const target = targetFor(location.hash.slice(1));
     if (!target || !isVisible(target)) return;
@@ -106,7 +92,6 @@ export function initAnchorScroll(): void {
     history.pushState(null, "", url.hash);
 
     const top = scrollTopFor(target);
-    /* preventScroll 不干扰接下来的滚动动画；#main（skip link）在上方已提前 return，不受影响。 */
     moveFocusTo(target);
     /* pushState 不会让 :target 生效，到达高亮由 data-arrived 补上（见 home.css）。 */
     flashArrival(target);

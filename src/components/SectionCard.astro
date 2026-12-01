@@ -16,7 +16,6 @@ interface Props {
     intro?: string;
     items: Item[];
   };
-  /** 空节提示（链接前的半句）；「去仓库提一条」链接与句尾由模板固定 */
   emptyNote?: string;
 }
 
@@ -27,13 +26,10 @@ const {
 } = Astro.props;
 
 const SEC = [
-  /* v4 的 shadow-card 会把浅色值内联进 --tw-shadow，深色主题覆盖失效；
-     shadow-(--…) 让 --tw-shadow 保持 var() 引用，运行时跟随主题 token。 */
+  /* v4 会把浅色值内联进 --tw-shadow；shadow-(--…) 才能跟随主题 */
   "overflow-hidden rounded-card border border-line bg-surface shadow-(--shadow-card)",
-  /* tabindex=-1 供 anchor-scroll 跳转后移交键盘焦点；程序化聚焦不显示焦点环 */
   "focus-visible:outline-none",
-  /* 间距只在「前面还有可见 section」时加：:first-of-type 不认 [hidden]，
-     搜索隐藏靠前的分类后，首个可见分类会白吃一份 mt-8（列表顶部多 32px）。 */
+  /* :first-of-type 不认 [hidden]；只在前面有可见节时加间距 */
   "[section:not([hidden])~&]:mt-8 print:border-0"
 ].join(" ");
 const SEC_H = [

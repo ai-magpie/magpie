@@ -1,15 +1,7 @@
-/* ==========================================================================
-   Magpie · 组件类
-   重复次数高的结构（17 个 rail 链接、176 条工具行、回到顶部）收在这里，
-   标记只留语义与 data-* 钩子。
-   用 @utility 而非 @layer components 是刻意的：Tailwind 按页 tree-shake，
-   404 只扫描自己引用的组件，不会带上 row/rail 的样式。
-   状态选择器（data-*）与断点必须在本文件内维护。
-   ========================================================================== */
+/* 组件类：重复结构（rail-link / row-* / backtop / 交互类）。
+   用 @utility 是刻意的：Tailwind 按页 tree-shake，404 不会带上主页的类。 */
 
-/* 侧栏分类链接：整页重复 17 份（约 18 KB 类名），结构收进 CSS，状态与断点只在这里维护。
-   hover 规则包在 (hover: hover) 里，和 Tailwind 的 hover: 变体行为一致（触屏不粘住底色）；
-   transition-property 不含 --tw-gradient-*（本元素没有渐变），视觉等价。 */
+/* 17 份重复结构；hover 包在 (hover:hover) 里，触屏不粘底色 */
 @utility rail-link {
   position: relative;
   display: grid;
@@ -29,7 +21,6 @@
   );
   transition-duration: 150ms;
 
-  /* 桌面两栏：左内边距与容器对齐（8px） */
   @variant rail {
     padding-left: 0.5rem;
   }
@@ -65,7 +56,6 @@
     outline-offset: 2px;
   }
 
-  /* ≤1180：横向 tab 条 + 底部 2px 下划线，而不是一排带框胶囊 */
   @variant max-rail {
     display: flex;
     padding: 0.75rem 1.25rem;
@@ -122,11 +112,7 @@
   }
 }
 
-/* ==========================================================================
-   条目行（Row）：全站被复制最多（每条工具一份）的元素。
-   解剖结构写成组件类，标记里只留语义与 data-* 钩子——
-   否则单条要背 1.9 KB 工具类，整页 HTML 三分之一是重复的 class。
-   ========================================================================== */
+/* 条目行：176 份重复结构收进 CSS，标记只留语义与 data-* */
 
 @utility row-item {
   border-top: 1px solid var(--color-line);
@@ -137,11 +123,9 @@
 
 @utility row-link {
   display: grid;
-  /* 五列统一垂直居中：两行描述时名字/站点不会贴第一行 */
   align-items: center;
   align-content: center;
-  /* 行内列间距用显式 token（tokens.css 的 --row-gap），不借 Tailwind 内置 --spacing；
-     行间距两个断点都是 2px，移动端只覆盖列间距。 */
+  /* 行间距两个断点都是 2px；列间距用 --row-gap */
   column-gap: var(--row-gap);
   row-gap: 2px;
   min-height: 3.5rem;
@@ -184,7 +168,6 @@
   @variant max-phone {
     padding-inline: 1rem;
   }
-  /* 窄屏：名称与域名共用左列，描述独占一行 */
   @variant max-compact {
     grid-template-columns: 26px minmax(0, 1fr) 16px;
     grid-template-areas:
@@ -192,18 +175,15 @@
       "mg url arrow"
       "desc desc desc";
     align-items: start;
-    /* 原为 calc(var(--spacing) * 3)：同理断开对 Tailwind 内置 --spacing 的隐式耦合 */
     column-gap: 0.75rem;
     padding-block: 0.625rem;
   }
-  /* ≥861：名称 + 域名同列，描述占剩余宽度，箭头在行尾 */
   @variant compact {
     grid-template-columns: 26px 12rem minmax(0, 1fr) 14px;
     grid-template-areas:
       "mg name desc arrow"
       "mg url  desc arrow";
   }
-  /* 打印：五列单行；箭头已隐藏，不再为它留空列 */
   @media print {
     grid-template-columns: 26px 9rem minmax(0, 1fr) 7.5rem;
     grid-template-areas: "mg name desc url";
@@ -242,12 +222,10 @@
   line-height: var(--text-row--line-height, 1.25rem);
   font-weight: 500;
   letter-spacing: -0.008em;
-  /* 单行截断：名称一律不换行，避免个别长名把行高撑乱 */
   text-overflow: ellipsis;
   white-space: nowrap;
   font-synthesis-weight: none;
   @variant max-compact {
-    /* 窄屏名称区更窄，同样保留省略号，完整名称在 title 里 */
     min-width: 0;
   }
   @media print {
@@ -266,7 +244,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   @variant max-compact {
-    /* 窄屏描述在站点行下方单独一行：2px 网格间隙太近，补 4px（合计 6px） */
+    /* 窄屏描述在站点行下方：2px 网格间隙太近，补 4px */
     margin-block-start: 4px;
   }
   @variant compact {
@@ -288,7 +266,6 @@
   font-size: var(--text-meta);
   line-height: var(--text-meta--line-height, 1rem);
   color: var(--color-ink-3);
-  /* 屏幕端（名称列下方与窄屏）都左对齐：原先的 right 会被 ≥861 规则覆盖，从未生效 */
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -320,11 +297,7 @@
   }
 }
 
-/* ==========================================================================
-   回到顶部（BackTop）：显隐两态与过渡必须成对维护，从 BackTop.astro 抽出。
-   data-show 由 backtop.ts 切换。级联安全：按钮只在主页使用，
-   而 components.css 随 global.css 在主页加载（404 也加载，但没有该类名）。
-   ========================================================================== */
+/* 回到顶部：data-show 由 backtop.ts 切换；只在主页出现 */
 @utility backtop-veil {
   opacity: 0;
   visibility: hidden;

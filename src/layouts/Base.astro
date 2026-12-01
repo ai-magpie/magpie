@@ -17,7 +17,7 @@ const { title, description, canonical, siteName, jsonLd } = Astro.props;
 /* 首屏前确定主题：内联执行，避免深色偏好用户看到闪白。CSP 哈希由构建后处理注入。 */
 const boot = themeBootScript();
 
-/* dev 不注入：Vite HMR（connect-src）、样式热更新（style-src）、dev toolbar 的 iframe（frame-src）都会被拦掉。 */
+/* dev 不注入 CSP：HMR、样式热更新、dev toolbar 都会被拦 */
 const csp = import.meta.env.PROD ? PRODUCTION_CSP : null;
 ---
 

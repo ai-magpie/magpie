@@ -1,10 +1,6 @@
 ---
-/**
- * 站内搜索框：输入、清除、快捷键提示。行为在 src/client/search.ts（按 data-* 钩子接管）。
- * 组件只管外观；宽度/高度/flex 这些布局交给调用方用 class 传入。
- */
+/** 站内搜索框：外观；行为在 search.ts，布局由调用方 class 传入 */
 interface Props {
-  /** 工具总数，拼进 placeholder 文案 */
   count: number;
   class?: string;
 }

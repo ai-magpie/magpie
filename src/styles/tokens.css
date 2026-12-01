@@ -1,12 +1,5 @@
-/* ==========================================================================
-   Magpie · 设计 token（唯一数值来源）
-   分工：
-   - @theme：基准调色板（light）、字号/圆角/间距/阴影/动效
-   - [data-theme]：浅/深两套主题的覆盖数据；无 JS 时由系统偏好兜底
-   - 本节只放数据，机制在 base / utilities / components，打印在 print.css
-   ========================================================================== */
+/* Magpie · 设计 token（唯一数值来源）；机制见 base / utilities / components。 */
 
-/* ------------------------------------------------------------------ 基准（light） */
 @theme {
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC",
@@ -18,45 +11,28 @@
   --color-ink: #0b0c0e;
   --color-ink-2: #4a4f56;
   --color-ink-3: #6b7078;
-  /* 线条与背景：一套冷灰中性色（OKLCH 色相 ≈258°、彩度 ≤0.008）。
-     两套主题不各调各的感觉，而是按「相对 surface 的对比度」对齐：
-       --color-grid-line  1.22（相对 bg；首屏方格纹理，见 home.css 的 .hero-field）
-       --color-line       1.30（结构分隔：卡片 / 行 / 分区 / 页脚）
-       --color-line-2     1.90（强调分隔与次级控件描边：chip、kbd、返回顶部、页脚下划线）
-       --color-field-line 3.20（主按钮 / skip link 边界，浅/深都 ≥3:1；搜索框与结构线同色、靠 focus 强调）
-       --color-hover      1.08（交互底色，落在 surface 上）
-     章节头不再单独定义颜色，直接用 --color-hover（与列表悬停一致）。
-     改色顺序：先定目标对比度、再反算 hex；theme.test.ts 会校验这两套目标。 */
+  /* 冷灰中性色；对比度目标与改色流程见 README.md */
   --color-line: #dee2e7;
   --color-line-2: #b9bcc1;
   --color-field-line: #8d9095;
   --color-grid-line: #e3e5e8;
   --color-hover: #f5f6f8;
   --color-accent: #0f766e;
-  /* 柔和强调色：由 --color-accent 派生，浅/深主题自动跟随。
-     12% 是两套底色下的折中：原浅色为 #0f766e 10%、深色为 #23ab9c 14%——
-     深底上亮色需要略高配比才看得出光晕，统一 12% 后浅色略深、深色略柔，光晕观感等价。 */
+  /* 12% 是浅/深两套底色的折中；由 accent 派生 */
   --color-accent-soft: color-mix(in srgb, var(--color-accent) 12%, transparent);
 
-  /* 字阶（字号 / 行高 / 用途）：
-     12 meta   计数、域名、kbd、徽章（行高 16）
-     13 note   次级正文、行描述、目录、live（行高 20）
-     14 row    行标题、按钮（行高 20）
-     15 brand  品牌字标（与 22px logo 配平，唯一例外，行高 20）
-     16 h2/lead 卡片标题、hero 简介（行高 28）
-     h1 由 clamp 控制（桌面 32–44 / 移动 23–32），行高 1.12 */
+  /* 字阶：12 meta / 13 note / 14 row / 15 brand / 16 h2·lead；h1 用 clamp */
   --text-meta: 0.75rem;
   --text-meta--line-height: 1rem;
   --text-note: 0.8125rem;
   --text-note--line-height: 1.25rem;
   --text-row: 0.875rem;
   --text-row--line-height: 1.25rem;
-  /* 品牌字标：比正文大一档，和 22px 的 logo 视觉等重 */
   --text-brand: 0.9375rem;
   --text-brand--line-height: 1.25rem;
   --text-h2: 1rem;
   --text-h2--line-height: 1.75rem;
-  /* 窄屏 h2：低一档，配合 SectionCard 的 max-phone:py-2.5，避免单行卡头在手机上占 57px */
+  /* 窄屏 h2：低一档，配合卡头 py-2.5 */
   --text-h2-phone: 0.9375rem;
   --text-h2-phone--line-height: 1.375rem;
 
@@ -73,39 +49,27 @@
   --radius-btn: 8px;
   --radius-mark: 6px;
 
-  /* 间距（4px 基准，允许 2px 光学微调 0.5 步；组件里不再写任意值）：
-     页面：gutter 20 / wrap 1180 / rail 224 / 卡片间距 32
-     卡片：横向 20（≤640 16）；卡片头 上 8、下 8（与 rail 首项同时对齐顶边与标题）
-     行：纵向 10、横向 20（≤640 16；见 components.css 的 row-link padding）
-     顶栏：56（桌面与窄屏同高：36 控件 + 上下 10）
-     例外：safe-area 的 calc 与 1px 细节（pb-px / py-px） */
   /* 页面左右留白：容器宽度与移动端导航出血共用这一个值 */
   --page-gutter: 20px;
-  /* 头部高度：桌面固定 56；窄屏单行由控件 36 + 上下各 10 得到同样的 56。
-     --spacing-hdr 是 JS 实测后的“真实占用”，用于锚点与粘性定位。 */
+  /* 56 = 36 控件 + 上下各 10；--spacing-hdr 是 JS 实测的真实占用 */
   --header-h: 56px;
   --spacing-hdr: 56px;
   --spacing-wrap: 1180px;
   --spacing-rail: 224px;
-  /* 行内栅格间距（row-link 的列间距）：原先写 calc(var(--spacing) * 4)，
-     借用的是 Tailwind 内置 token——随版本升级或 @theme 覆写会静默牵动行布局；
-     显式定义，断开这层隐式耦合。 */
+  /* row-link 列间距：显式定义，不借 Tailwind 内置 spacing */
   --row-gap: 1rem;
 
-  /* 响应式断点：组件里不再写 min/max 魔法数（v4 的 --breakpoint-* 会生成 rail: / max-rail: 等变体）。
-     1181 / 861 / 641 取「窄侧含边界」：max-rail 即 ≤1180，与旧写法 min-[1181px] 严格互补。 */
+  /* 断点取「窄侧含边界」：max-rail 即 ≤1180 */
   --breakpoint-rail: 1181px;
   --breakpoint-compact: 861px;
   --breakpoint-phone: 641px;
-  /* 宽屏：固定回顶按钮完全落在内容列右侧（≥1340 时内容右缘与按钮热区仍有 16px），
-     页脚底部不必再为按钮预留 64px。 */
+  /* ≥1340 时回顶按钮已让出内容列，页脚可减底距 */
   --breakpoint-wide: 1340px;
-  /* 一次性窄屏：≤400 隐藏键盘提示，≤340 隐藏页眉分隔；登记在此，组件里不写魔法数 */
+  /* 一次性窄屏：≤400 隐藏键盘提示，≤340 隐藏页眉分隔 */
   --breakpoint-tiny: 401px;
   --breakpoint-narrow: 341px;
 
-  /* 单字块（首字母色块）：--h 由 .mg-h0..7 注入（CSP 禁内联 style，只能走类名）；
-     fg/bg/border 的 s/l 按主题调，保证 8 档色相都 ≥4.5:1。 */
+  /* 首字母色块：-h 由 .mg-h0..7 注入（CSP 禁内联 style） */
   --mark-fg-s: 48%;
   --mark-fg-l: 30%;
   --mark-bg-s: 46%;
@@ -116,10 +80,7 @@
 
   --ease-out-cjk: cubic-bezier(0.2, 0.6, 0.2, 1);
 
-  /* 动画简写复用同一条缓动，避免两处 cubic-bezier 漂移。
-     both 必须保留：带 animation-delay 的元素在延迟期间要停在 from 状态，
-     缺省 fill-mode:none 会让它先以最终样式渲染一帧、再跳到 opacity:0 重播
-     （404 的四处入场动画都带 stagger 延迟）。 */
+  /* both 不可省：延迟期间要停在 from 状态（404 stagger） */
   --animate-rise: rise 260ms var(--ease-out-cjk) both;
 
   @keyframes rise {
@@ -134,22 +95,17 @@
   color-scheme: light;
 }
 
-/* ------------------------------------------------------------------ 调色板数据 */
-/* 两套主题（浅/深）只换 token，工具类通过 var() 自动跟随。
-   无 JS 时由系统偏好兜底（只覆盖「未显式设置主题」的根）。 */
+/* 两套主题只换 token；无 JS 时由系统偏好兜底 */
 
-/* 深色调色板（一）：显式切换主题（data-theme=dark）用。
-   与下方 prefers-color-scheme 兜底块是同一份数据——改色必改两处，保持逐行一致。 */
+/* 深色（显式切换）；与下方系统偏好兜底块逐行一致 */
 [data-theme="dark"] {
   color-scheme: dark;
-  /* --color-bg 与 src/lib/theme.ts 的 metaColor（dark）对应：改色必改两处
-     （下方系统偏好兜底里的同值副本也要同步）。 */
+  /* 与 lib/theme.ts 的 metaColor 对应 */
   --color-bg: #0a0a0c;
   --color-surface: #131316;
   --color-ink: #e6e8ec;
   --color-ink-2: #929aa3;
   --color-ink-3: #7f868e;
-  /* 与浅色同目标：line 1.30 / line-2 1.90 / field 3.20 / grid 1.22（相对 bg）/ hover 1.08 */
   --color-line: #282b2e;
   --color-line-2: #424449;
   --color-field-line: #63666a;
@@ -164,8 +120,7 @@
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.45);
 }
 
-/* 深色调色板（二）：无 JS 时的系统偏好兜底，与上方 [data-theme="dark"] 是同一份数据
-   ——改色必改两处，保持逐行一致。 */
+/* 系统偏好兜底；与上方深色块逐行一致 */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
@@ -174,7 +129,6 @@
     --color-ink: #e6e8ec;
     --color-ink-2: #929aa3;
     --color-ink-3: #7f868e;
-    /* 与浅色同目标：line 1.30 / line-2 1.90 / field 3.20 / grid 1.22（相对 bg）/ hover 1.08 */
     --color-line: #282b2e;
     --color-line-2: #424449;
     --color-field-line: #63666a;
@@ -190,7 +144,7 @@
   }
 }
 
-/* 高对比：只提墨色与描边，底色仍由各主题自持。顺序保证深色主题覆盖浅色档。 */
+/* 高对比：只提墨色与描边，底色仍由主题自持 */
 @media (prefers-contrast: more) {
   :root:root {
     --color-ink-2: #3d4248;

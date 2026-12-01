@@ -16,10 +16,7 @@ function writeStored(value: string | null): void {
   }
 }
 
-/**
- * 主题：一个按钮循环三档（跟随系统 → 浅色 → 深色）。
- * 图标即当前档位，点击直接进下一档；选择只存 light / dark，回到跟随系统就清存储。
- */
+/** 主题按钮：循环跟随系统 → 浅色 → 深色；只存 light/dark，回到跟随系统即清存储。 */
 export function initTheme(): void {
   /* 历史版本可能留下已下线的 id（如 paper）：boot 会忽略，这里顺手清掉，避免它永远躺在存储里。 */
   try {

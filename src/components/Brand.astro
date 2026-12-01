@@ -2,13 +2,8 @@
 import LogoMark from "./LogoMark.astro";
 
 /**
- * 品牌入口：站点标记 + 站名。`class` 由调用方补充布局/状态类，
- * `logoClass` 控制标记尺寸（类名必须是静态字符串，Tailwind 才能扫到）。
- * `href` 必须由调用方传相对形式（如 "./"）：站点按子路径部署（GH Pages 项目页），
- * 以 "/" 开头的路径会指回域名根而不是站点根。
- *
- * 触控热区：视觉高度由 22px logo 决定，用 ::after 纵向扩到 44px（22 + 11×2）；
- * 水平方向不外扩，避免在 Header 里压住相邻的搜索/主题控件（与 Footer 链接同一做法）。
+ * 品牌入口：class 补布局，logoClass 控尺寸（静态类名才能被 Tailwind 扫到）；
+ * href 必须相对（子路径部署）；44px 热区用 ::after 纵向扩。
  */
 interface Props {
   name: string;

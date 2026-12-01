@@ -13,8 +13,6 @@ import { siteUrl } from "../../scripts/lib/site.ts";
 /* 空态推荐分类数量：2 列网格放 3 行，再多会与「回到首页」按钮争夺首屏。 */
 const EMPTY_SUGGESTIONS = 6;
 
-/* 数据单一来源不变：Vite 在构建期静态解析 data/，不依赖 cwd 或文件系统。
-   校验已在 loadSite 内完成（schema.ts 是唯一规则源），坏数据在渲染前就以可读错误失败。 */
 const project = loadSite();
 const entries = orderedSections({ index: project.index, sections: project.sections });
 const total = entries.reduce(
@@ -32,7 +30,6 @@ const updatedLabel = meta.updated
     )
   : null;
 
-/* 结构化数据：站点 + 分类列表（搜索不可寻址，故不声明 SearchAction） */
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -126,7 +123,6 @@ const jsonLd = JSON.stringify({
 
   <Footer siteName={meta.title} repoUrl={repoUrl} repo={meta.repo} license={meta.license} />
   <BackTop />
-  <!-- 打印稿的出处：屏幕上隐藏，纸上补上仓库与日期 -->
   <p class="hidden print:block page-wrap pt-6 font-mono text-[9pt] text-ink-2">
     {meta.title} · https://github.com/{meta.repo}
     {updatedLabel && <> · 更新于 {updatedLabel}</>}

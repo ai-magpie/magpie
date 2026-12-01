@@ -1,11 +1,6 @@
-/* ==========================================================================
-   Magpie · 机制工具类
-   无法用组合式工具类表达、或需要跨组件稳定的单点机制：
-   焦点环、页面容器、主题切换、滚动条、遮罩。
-   注意：这里仍用 @utility —— Tailwind 只按实际使用生成，404 不会带上主页的类。
-   ========================================================================== */
+/* 单点机制工具：焦点环、页面容器、主题切换、滚动条、遮罩。
+   用 @utility 是按页 tree-shake（404 不带上主页的类）。 */
 
-/* 搜索命中高亮：JS 只负责切分文本，样式留在这里 */
 @utility mark-hit {
   border-radius: 2px;
   background-color: color-mix(in srgb, var(--color-accent) 14%, transparent);
@@ -15,7 +10,7 @@
   box-decoration-break: clone;
 }
 
-/* 统一焦点环：与原先三件套（outline-2 / outline-accent / offset-2）逐字节等价 */
+/* 唯一焦点环：不再各写 outline 三件套 */
 @utility focus-ring {
   &:focus-visible {
     outline: 2px solid var(--color-accent);
@@ -23,17 +18,16 @@
   }
 }
 
-/* 页面内容宽度：1180px，两侧各留 --page-gutter。4 个页面区块共用。 */
+/* 页面容器：1180 + 两侧 gutter */
 @utility page-wrap {
   margin-inline: auto;
   box-sizing: border-box;
   width: min(100%, calc(var(--spacing-wrap) + var(--page-gutter) * 2));
-  /* 横屏刘海/圆角：安全区大于 20px 时以内缩为准 */
   padding-inline: max(var(--page-gutter), env(safe-area-inset-left))
     max(var(--page-gutter), env(safe-area-inset-right));
 }
 
-/* 换肤那一帧整体禁过渡：由 theme.ts 在 <html> 上加/删，规避任何补间闪烁 */
+/* 换肤那一帧禁过渡，避免补间闪烁 */
 @utility theme-swap {
   &,
   & *,
@@ -43,19 +37,16 @@
   }
 }
 
-/* 细滚动条：颜色随主题 token */
 @utility scrollbar-thin {
   scrollbar-width: thin;
   scrollbar-color: var(--color-line-2) transparent;
 }
 
-/* 触屏不闪系统高亮 */
 @utility no-tap-highlight {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* 横向章节导航的两端渐隐（JS 依滚动位置切换 data-scrollable / data-left）。
-   渐隐梯度只写一份；-webkit- 前缀由构建期 autoprefix 生成。 */
+/* 横向 rail 两端渐隐（JS 切 data-scrollable / data-left） */
 @utility rail-mask-r {
   --rail-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   mask-image: var(--rail-mask);

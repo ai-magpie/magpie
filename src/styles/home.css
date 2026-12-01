@@ -1,11 +1,6 @@
-/* 主页专属样式：首屏背景、顶栏/rail 滚动换色、到达高亮与列表机制。
-   只被 global.css 引入；404 的独立 Tailwind 入口不引入（404 没有这些节点），
-   所以这些无层级规则不会进入 404 的内联样式。 */
+/* 主页专属：首屏纹理、顶栏/rail 滚动换色、到达高亮；404 不引入 */
 
-/* 滚动后顶栏改用页面底色（与底部分隔线同时出现）。
-   transition 必须放在基础规则：若随 data-scrolled 一起声明，回滚时规则失效、
-   transition 同时被移除，背景色会瞬跳；而分隔线的 after:transition-opacity
-   写在 Header 的基础类上，两个方向都有过渡。 */
+/* transition 必须在基础规则：随 data-scrolled 声明会在回滚时一起移除，底色瞬跳 */
 [data-hdr] {
   transition: background-color 200ms var(--ease-out-cjk);
 }
@@ -13,7 +8,6 @@
   background-color: var(--color-bg);
 }
 
-/* 移动端筛选条跟随顶栏一起切底色 */
 @variant max-rail {
   [data-rail] {
     transition: background-color 200ms var(--ease-out-cjk);
@@ -23,29 +17,26 @@
   }
 }
 
-/* 无 JS：搜索框与主题控件都是死控件，藏掉（theme-boot 会给 <html> 加 .js）。
-   这两个控件只在主页顶栏出现，因此规则随本文件只加载到主页。 */
+/* 无 JS：搜索/主题是死控件，藏掉（theme-boot 加 .js） */
 html:not(.js) [data-search-box],
 html:not(.js) [data-theme-toggle] {
   display: none;
 }
 
-/* 过滤后第一条可见行不重复上边框：交给选择器，JS 不再逐行写 data-first。
-   不支持 :nth-child(… of S) 的浏览器只会多一条 1px 线，不影响功能。 */
+/* 过滤后第一条可见行不重复上边框（JS 不逐行写 data-first） */
 [data-sec] li:nth-child(1 of :not([hidden])) {
   border-top-width: 0;
 }
 
-/* 添加到主屏（standalone）时，header 让出状态栏高度；JS 实测会把它计入 --spacing-hdr */
+/* standalone：header 让出状态栏高度，JS 会把它计入 --spacing-hdr */
 @media (display-mode: standalone) {
   [data-hdr] {
     padding-block-start: env(safe-area-inset-top);
   }
 }
 
-/* 锚点到达：先亮 accent 边框 + 光环，再回落到普通边框，避免永久“选中态”。
-   无 JS 时 :target 是唯一机制；有 JS 时统一走 data-arrived——pushState 不更新 :target，
-   而 :target 常驻会让同一节的动画无法重播（首屏带 hash 的那一节尤为明显）。 */
+/* 到达高亮：accent 边框 + 光环后回落，避免永久“选中态”；
+   有 JS 走 data-arrived（pushState 不更新 :target，否则动画无法重播） */
 @keyframes target-in {
   0% {
     border-color: var(--color-accent);
@@ -70,7 +61,7 @@ section[data-sec][data-arrived="true"] {
   }
 }
 
-/* 打印：首屏纹理去掉；章节不跨页（这两条只服务主页结构） */
+/* 打印：去掉首屏纹理；章节不跨页 */
 @media print {
   .hero-field {
     background-image: none;
@@ -85,18 +76,17 @@ section[data-sec][data-arrived="true"] {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  /* 20px 方格 + 上下各 15% 渐隐：绝对像素与参考页的 10%/380px 接近 */
   background-image:
     linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
   background-size: 20px 20px;
   background-position: 0 0;
-  /* 渐隐止点只写一份；-webkit- 前缀由构建期 autoprefix 生成，手写会被重复展开 */
+  /* 渐隐止点只写一份；-webkit- 前缀由构建期生成 */
   --hero-mask: linear-gradient(to bottom, transparent 0, #000 15%, #000 85%, transparent 100%);
   mask-image: var(--hero-mask);
 }
 
-/* 高对比模式下去掉低对比纹理，避免和正文抢注意力 */
+/* 高对比：去掉低对比纹理 */
 @media (prefers-contrast: more) {
   .hero-field {
     background-image: none;

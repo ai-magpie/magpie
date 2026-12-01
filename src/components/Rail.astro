@@ -31,8 +31,7 @@ const { entries } = Astro.props;
         >
           {entry.count}
         </span>
-        <!-- 窄屏 .rail-count 被 display:none，若不留一份 sr-only 计数，读屏只会念「个工具」。
-             data-rail-sr 供 search.ts 在过滤后同步，否则读屏会一直念未过滤的总数。 -->
+        <!-- 窄屏计数隐藏，留 sr-only 一份；data-rail-sr 供 search 同步 -->
         <span class="sr-only" data-rail-sr>
           {" "}
           {entry.count} 个工具

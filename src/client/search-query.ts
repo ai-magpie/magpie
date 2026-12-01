@@ -4,12 +4,6 @@
  * @module
  */
 
-/**
- * 搜索：分词 → 全命中 → 高亮 → 回写计数/空态/URL。
- * 纯函数（tokenize / matches / highlightRanges）不碰 DOM，可直接单测。
- */
-
-/** 按空白切词并去重；大小写不敏感。 */
 export function tokenize(query: string): string[] {
   return [...new Set(String(query).toLowerCase().split(/\s+/).filter(Boolean))];
 }
@@ -19,21 +13,13 @@ function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/** 全部命中才算命中（AND）；与高亮共用同一条大小写规则。 */
 export function matches(haystack: string, tokens: string[]): boolean {
   return tokens.every((token) => new RegExp(escapeRegExp(token), "i").test(haystack));
 }
 
-/** 文本区间 [start, end)，用于把命中词包成 <mark>。 */
 export type Range = [number, number];
 
-/**
- * 把文本里所有命中位置合成若干不重叠区间。
- *
- * 用带 i 标志的正则而不是 toLowerCase + indexOf：后者在大小写折叠改变长度时
- * （如 İ → i̇）会让区间与原文错位；正则的 match.index 始终基于原串，
- * 且与 matches() 使用同一套转义/大小写规则，不会出现「命中了却高亮不到」。
- */
+/** 命中区间合并。用带 i 的正则而非 toLowerCase+indexOf：后者在大小写折叠改变长度时会错位。 */
 export function highlightRanges(text: string, tokens: string[]): Range[] {
   const ranges: Range[] = [];
   for (const token of tokens) {
