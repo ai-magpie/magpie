@@ -55,8 +55,9 @@ export function normalizeUrl(raw: string): string | null {
   return `${url.protocol}//${url.host.toLowerCase()}${path}${url.search}`;
 }
 
-/** YYYY-MM-DD 且真实存在（排除 2026-02-30 这类日期）。 */
-function isRealDate(value: string): boolean {
+/** YYYY-MM-DD 且真实存在（排除 2026-02-30 这类日期）。
+ *  导出给 sitemap 的 lastmod 兜底复用：同一条规则只写一次，避免两处漂移。 */
+export function isRealDate(value: string): boolean {
   const date = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
