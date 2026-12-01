@@ -12,7 +12,7 @@ const { count, class: className } = Astro.props;
   data-search-box
   aria-label="站内搜索"
   class:list={[
-    "group/search flex items-center rounded-btn border border-line bg-surface transition-[border-color,box-shadow] duration-150 focus-within:border-accent focus-within:ring-[3px] focus-within:ring-accent-soft forced-colors:border-[ButtonBorder]",
+    "group/search flex items-center rounded-btn border border-line bg-surface transition-[border-color] duration-150 focus-within:border-accent focus-within:outline-2 focus-within:outline-accent focus-within:outline-offset-1 forced-colors:border-[ButtonBorder]",
     className
   ]}
 >
@@ -45,7 +45,7 @@ const { count, class: className } = Astro.props;
     enterkeyhint="search"
   />
   <button
-    class="relative grid size-6 mr-1.5 place-items-center rounded-full bg-transparent text-base leading-none text-ink-3 hover:bg-hover hover:text-ink active:scale-[0.94] active:duration-[60ms] no-tap-highlight after:absolute after:-inset-2.5"
+    class="relative grid size-6 mr-1.5 place-items-center rounded-full bg-transparent text-base leading-none text-ink-3 hover:bg-hover hover:text-ink active:scale-[0.94] active:duration-[60ms] no-tap-highlight after:absolute after:inset-x-0 after:-inset-y-2.5 focus-ring"
     data-search-clear
     type="button"
     aria-label="清除搜索"

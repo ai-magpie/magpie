@@ -79,6 +79,8 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
 
   let lastQuery: string | null = null;
   let shownRowsBefore = rowState.length;
+  /* 首屏 apply 不播报，避免每次进入页面都念一遍计数 */
+  let firstApply = true;
   let announceTimer: ReturnType<typeof setTimeout> | undefined;
 
   const paintInto = (el: HTMLElement, text: string, tokens: string[]): boolean => {
@@ -260,7 +262,8 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
     syncRail(counts, filtering);
     syncChrome({ raw, filtering, shownRows, shownSections });
     syncUrl(raw);
-    announce(raw, shownRows, shownSections);
+    if (firstApply) firstApply = false;
+    else announce(raw, shownRows, shownSections);
     restoreViewport(filtering, shownRows);
     onApplied();
   };

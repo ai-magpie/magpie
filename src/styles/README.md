@@ -30,6 +30,7 @@ Tailwind 只生成**被扫描到的** `@utility` 类。404 使用 `@import "tail
 - **颜色**：先定对比度目标，再反算 hex；`theme.test.ts` 守两套主题：
   `grid 1.22 / line 1.30 / line-2 1.90 / field-line 3.20 / hover 1.08`（相对 `bg` 或 `surface`）。
   结构线（`line`）与控件边界（`field-line`）是两个角色，不能混用。
+  例外：顶栏搜索框用 `line`（产品取舍），由可见焦点环补偿。
 - **字号**：`base / note / row / meta / lead / h2 / h2-phone / brand`；组件里不写 `text-[Npx]`，打印/展示型极端值除外并注释原因。
 - **尺寸刻度（4px 网格）**：`--size-logo` 22（≤640 用 `size-7` = 28）、控件 32/36、header 56、`--size-icon` 15、`--size-icon-sm` 13、`--size-dot` 5、`--size-backtop` 38（登记例外）。
   组件里用 `size-(--size-*)` 引用，不再写 `size-[Npx]`；新尺寸先对齐 4px，对不齐的进 `tokens.css` 例外区。
@@ -65,7 +66,7 @@ Tailwind 只生成**被扫描到的** `@utility` 类。404 使用 `@import "tail
 - `npm run check:all`（prettier → build → site → check:dist → astro check → node --test）。
 - 浏览器：390 / 641 / 1181 / 1440 四个宽度；light / dark / forced-colors / print。
 - 重构类改动必须给**计算样式对比**（如 rail 抽取那样逐属性比），不只截图目测。
-- 404 预算 ≤ 24 KB；主页 CSS/HTML 预算见 `check:dist`。
+- 404 预算 ≤ 24 KB；主页 index 上限见 `check:dist`（CSS/JS 预算待补）。
 
 ## 变更流程
 

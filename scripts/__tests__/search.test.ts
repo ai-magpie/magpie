@@ -71,3 +71,12 @@ test("matches 与 highlightRanges 共用字面匹配规则", () => {
     }
   }
 });
+
+test("超长查询被截断，不会生成过大正则", () => {
+  const long = "a".repeat(50_000);
+  const tokens = tokenize(long);
+  assert.equal(tokens.length, 1);
+  assert.ok((tokens[0] ?? "").length <= 100);
+  assert.equal(matches(long, tokens), true);
+  assert.ok(highlightRanges(long, tokens).length > 0);
+});
