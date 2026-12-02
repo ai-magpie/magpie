@@ -39,7 +39,9 @@ const eyebrow = t("count.sections", { count: sections });
       id="page-title"
     >
       {t("hero.title", { count })}
-      <span class="text-ink-3">{t("hero.titleMuted")}</span>
+      {/* 后半句用品牌色区分层级，而不是再压一档明度（会比 eyebrow 还浅）；
+          打印时 print.css 已把 --color-accent 压成 #000 */}
+      <span class="text-accent">{t("hero.titleMuted")}</span>
     </h1>
     <p class="m-0 max-w-[42em] text-lead text-ink-2 text-pretty">{description}</p>
   </div>
