@@ -53,6 +53,18 @@ npm run init -- --yes --name "My List" --repo me/my-list --desc "一句话说明
   然后 `npm run build` 重新生成 README 与 issue 表单的分类下拉。
 - **换语言**：`config.json` 的 `site.locale` 与 `messages` 全部文案；分类/条目内容本身就是纯文本。
 
+### 关于多语言
+
+本模板是**单语言站点**：一个仓库一种语言，`site.locale` 驱动 `<html lang>`、`og:locale`
+与 Intl 日期格式，文案在 `config.json` 的 `messages` 里整句存放。
+
+想换语言不需要改代码：把 `locale` 改成 `en-US`，再把 `messages` 与 `data/` 的内容翻一遍即可。
+
+**同一个站点同时提供中英文**属于另一件事，需要先改路由策略：当前 `base: "./"` 的相对化方案
+只支持根目录页面（`site-postprocess` 会拒绝子目录页面），所以 `/en/` 这类语言前缀不能直接加。
+真要做，顺序是：换资产策略 → 加 `/[locale]/` 路由 → 内容按语言分目录 → 每语言生成
+sitemap/404/README。
+
 ## 部署
 
 默认面向 GitHub Pages：
