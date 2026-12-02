@@ -1,6 +1,6 @@
 import { createTranslator, type Translator } from "./i18n.ts";
 import { orderedSections } from "./order.ts";
-import type { Config, Section, SectionIndex } from "./types.ts";
+import type { Config, OrderedSection, Section, SectionIndex } from "./types.ts";
 
 function escapeText(text: string): string {
   return text.replace(/[\\[\]`]/g, "\\$&");
@@ -106,4 +106,44 @@ export function renderReadme({ config, index, sections }: RenderInput): string {
   );
 
   return `${blocks.join("\n\n")}\n`;
+}
+
+/* ------------------------------------------------------------------ issue 表单 */
+
+/** 生成区标记：issue 表单里的分类下拉由 data/sections.json 派生，避免手抄漂移。 */
+const ISSUE_START = "# BEGIN GENERATED: sections";
+const ISSUE_END = "# END GENERATED: sections";
+
+/** YAML 双引号字符串：反斜杠与双引号必须转义，否则分类标题带引号时会坏掉整份表单。 */
+function yamlQuote(text: string): string {
+  return `"${text.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+}
+
+/** 分类下拉的条目：`标题（id）`——id 让维护者一眼知道该改哪个 JSON 文件。 */
+export function renderIssueOptions(entries: readonly OrderedSection[]): string {
+  const indent = "        ";
+  const lines = [
+    `${indent}${ISSUE_START}（由 scripts/build.ts 从 data/sections.json 生成，勿手改）`
+  ];
+  for (const entry of entries) {
+    lines.push(`${indent}- ${yamlQuote(`${entry.title}（${entry.id}）`)}`);
+  }
+  lines.push(`${indent}${ISSUE_END}`);
+  return lines.join("\n");
+}
+
+/**
+ * 替换 issue 表单里的生成区。标记缺失时抛错而不是静默跳过：
+ * 月经级文件被误删标记后，下拉会永远停在旧分类上，只有报错能让人发现。
+ */
+export function renderIssueForm(source: string, entries: readonly OrderedSection[]): string {
+  const start = source.indexOf(ISSUE_START);
+  const end = source.indexOf(ISSUE_END);
+  if (start < 0 || end < 0 || end < start) {
+    throw new Error(`issue 表单缺少生成区标记（${ISSUE_START} / ${ISSUE_END}），无法同步分类下拉`);
+  }
+  const from = source.lastIndexOf("\n", start) + 1;
+  const to = source.indexOf("\n", end);
+  const tail = to < 0 ? "" : source.slice(to);
+  return source.slice(0, from) + renderIssueOptions(entries) + tail;
 }

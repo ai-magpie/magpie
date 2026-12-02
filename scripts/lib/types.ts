@@ -52,6 +52,8 @@ export interface SiteConfig {
 
 /** `config.json` 的 `brand`：与主题 token 一一对应的视觉身份。 */
 export interface BrandConfig {
+  /** 强调色；由 sync-theme 写进 theme.generated.css 的 --color-accent。 */
+  accent: { light: string; dark: string };
   /** 页面底色；同时是 `theme-color` 与 `THEMES[].metaColor` 的唯一来源。 */
   background: { light: string; dark: string };
   /** 相对站点根的图标路径（`base: "./"` 下必须是相对路径）。 */

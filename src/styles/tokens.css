@@ -1,6 +1,7 @@
 /* 设计 token（唯一数值来源）；机制见 base / utilities / components。
-   身份色 --color-bg / --color-accent 仍在本文件：P1 会改为由 config.json 的 brand 生成，
-   当前 --color-bg 与 THEMES.metaColor 由 theme.test.ts 钉住一致。 */
+   例外：品牌色 --color-bg / --color-accent 由 config.json 的 brand 生成
+   （见 theme.generated.css），本文件不再手写，避免两处漂移。 */
+@import "./theme.generated.css";
 
 @theme {
   --font-sans:
@@ -8,7 +9,6 @@
     "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
-  --color-bg: #fbfbfc; /* 与 src/lib/theme.ts 的 metaColor（light）对应：改色必改两处 */
   --color-surface: #ffffff;
   --color-ink: #0b0c0e;
   --color-ink-2: #4a4f56;
@@ -19,8 +19,7 @@
   --color-field-line: #8d9095;
   --color-grid-line: #e3e5e8;
   --color-hover: #f5f6f8;
-  --color-accent: #0f766e;
-  /* 12% 是浅/深两套底色的折中；由 accent 派生 */
+  /* 12% 是浅/深两套底色的折中；accent 自身来自 config.json，见 theme.generated.css */
   --color-accent-soft: color-mix(in srgb, var(--color-accent) 12%, transparent);
 
   /* 字阶：12 meta / 13 note / 14 row / 15 brand / 16 h2·lead；h1 用 clamp */
@@ -102,8 +101,6 @@
 /* 深色（显式切换）；与下方系统偏好兜底块逐行一致 */
 [data-theme="dark"] {
   color-scheme: dark;
-  /* 与 lib/theme.ts 的 metaColor 对应 */
-  --color-bg: #0a0a0c;
   --color-surface: #131316;
   --color-ink: #e6e8ec;
   --color-ink-2: #929aa3;
@@ -113,7 +110,6 @@
   --color-field-line: #63666a;
   --color-grid-line: #1f2123;
   --color-hover: #1a1b1d;
-  --color-accent: #23ab9c;
   --mark-fg-s: 46%;
   --mark-fg-l: 68%;
   --mark-bg-s: 24%;
@@ -126,7 +122,6 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --color-bg: #0a0a0c;
     --color-surface: #131316;
     --color-ink: #e6e8ec;
     --color-ink-2: #929aa3;
@@ -136,7 +131,6 @@
     --color-field-line: #63666a;
     --color-grid-line: #1f2123;
     --color-hover: #1a1b1d;
-    --color-accent: #23ab9c;
     --mark-fg-s: 46%;
     --mark-fg-l: 68%;
     --mark-bg-s: 24%;

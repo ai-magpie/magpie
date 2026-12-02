@@ -19,19 +19,20 @@
   },
   "packageManager": "npm@11.20.0",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "node scripts/sync-brand.ts && astro dev",
     "build": "node scripts/build.ts",
-    "site": "node scripts/validate.ts && astro build",
+    "site": "node scripts/validate.ts && node scripts/sync-brand.ts && astro build",
     "preview": "npm run site && node scripts/serve.ts",
     "validate": "node scripts/validate.ts",
     "check": "node scripts/validate.ts && node scripts/build.ts --check",
     "check:dist": "node scripts/check-dist.ts",
     "check:astro": "astro check",
-    "check:all": "prettier --check . && node scripts/build.ts --check && npm run site && npm run check:dist && npm run check:astro && node --test",
+    "check:all": "prettier --check . && node scripts/build.ts --check && node scripts/sync-brand.ts --check && npm run site && npm run check:dist && npm run check:astro && node --test",
     "check:links": "node scripts/check-links.ts",
     "test": "node --test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "sync:brand": "node scripts/sync-brand.ts"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

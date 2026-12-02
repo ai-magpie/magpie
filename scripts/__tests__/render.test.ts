@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import realConfig from "../../config.json" with { type: "json" };
 import { normalizeConfig } from "../lib/config-schema.ts";
-import { renderReadme, type RenderInput } from "../lib/render.ts";
+import { renderIssueForm, renderReadme, type RenderInput } from "../lib/render.ts";
 import type { Config, Section } from "../lib/types.ts";
 
 const baseConfig = normalizeConfig(realConfig);
@@ -151,4 +151,36 @@ test("非字符串 intro 直接忽略，不写进正文", () => {
   );
 
   assert.ok(!md.includes("42"));
+});
+
+/* ------------------------------------------------------------------ issue 表单 */
+
+const issueSource = `      options:
+        # BEGIN GENERATED: sections
+        - "旧分类（old）"
+        # END GENERATED: sections
+        - 不确定，请维护者判断
+`;
+
+test("issue 表单：生成区被 data/ 的分类替换，尾部兜底选项保留", () => {
+  const next = renderIssueForm(issueSource, [
+    { id: "tools", title: "工具", description: "", items: [], anchor: "工具" },
+    { id: "llm", title: '带"引号"的分类', description: "", items: [], anchor: "x" }
+  ]);
+
+  assert.ok(!next.includes("旧分类"), "旧条目应被替换");
+  assert.ok(next.includes('- "工具（tools）"'));
+  /* YAML 双引号里必须转义，否则整份表单解析失败 */
+  assert.ok(next.includes('- "带\\"引号\\"的分类（llm）"'));
+  assert.ok(next.includes("- 不确定，请维护者判断"), "手工维护的兜底选项应保留");
+});
+
+test("issue 表单：同样输入得到同样输出（生成幂等）", () => {
+  const entries = [{ id: "tools", title: "工具", description: "", items: [], anchor: "工具" }];
+
+  assert.equal(renderIssueForm(issueSource, entries), renderIssueForm(issueSource, entries));
+});
+
+test("issue 表单：标记缺失时抛错，而不是静默跳过", () => {
+  assert.throws(() => renderIssueForm("      options:\n", []), /生成区标记/);
 });

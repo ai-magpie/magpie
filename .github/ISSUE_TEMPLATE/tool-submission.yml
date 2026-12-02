@@ -34,23 +34,25 @@ body:
       label: 分类
       description: 选一个最贴切的；不确定就选最后一项。
       options:
-        - 大模型（llm）
-        - 视频生成模型（video-models）
-        - 图像生成模型（image-models）
-        - 语音与音乐（audio-models）
-        - 3D 与数字人（3d-models）
-        - 模型平台（model-platforms）
-        - 本地模型与推理（local-inference）
-        - 编程 Agent（coding-agents）
-        - AI 编辑器（ai-ide）
-        - Agent 开发框架（agent-frameworks）
-        - Agent Skills（skills）
-        - MCP 生态（mcp）
-        - AI 搜索（ai-search）
-        - 知识库与 RAG（knowledge-base）
-        - 办公与通用 Agent（productivity）
-        - 学习资源（learning）
-        - 模型目录与榜单（model-catalogs）
+        # BEGIN GENERATED: sections（由 scripts/build.ts 从 data/sections.json 生成，勿手改）
+        - "大模型（llm）"
+        - "视频生成模型（video-models）"
+        - "图像生成模型（image-models）"
+        - "语音与音乐（audio-models）"
+        - "3D 与数字人（3d-models）"
+        - "模型平台（model-platforms）"
+        - "本地模型与推理（local-inference）"
+        - "编程 Agent（coding-agents）"
+        - "AI 编辑器（ai-ide）"
+        - "Agent 开发框架（agent-frameworks）"
+        - "Agent Skills（skills）"
+        - "MCP 生态（mcp）"
+        - "AI 搜索（ai-search）"
+        - "知识库与 RAG（knowledge-base）"
+        - "办公与通用 Agent（productivity）"
+        - "学习资源（learning）"
+        - "模型目录与榜单（model-catalogs）"
+        # END GENERATED: sections
         - 不确定，请维护者判断
     validations:
       required: true

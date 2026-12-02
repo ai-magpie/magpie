@@ -16,6 +16,10 @@
   },
 
   "brand": {
+    "accent": {
+      "light": "#0f766e",
+      "dark": "#23ab9c"
+    },
     "background": {
       "light": "#fbfbfc",
       "dark": "#0a0a0c"

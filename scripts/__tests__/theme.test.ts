@@ -2,10 +2,22 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import realConfig from "../../config.json" with { type: "json" };
+import { normalizeConfig } from "../lib/config-schema.ts";
+import { renderThemeCss, THEME_CSS_FILE } from "../lib/theme-css.ts";
 import { MODES, STORAGE_KEY, THEMES, isThemeId, nextMode, themeById } from "../../src/lib/theme.ts";
 import { themeBootScript } from "../../src/lib/theme-boot.ts";
 import { injectCspHashes } from "../../src/integrations/lib/html-assets.ts";
 import { checkCspHashes } from "../lib/dist-invariants.ts";
+
+const root = resolve(import.meta.dirname, "../..");
+const readCss = (path: string) => readFile(resolve(root, path), "utf8");
+
+/* 品牌色已从 tokens.css 迁到生成文件：两份都要读，合并后才是完整的调色板。 */
+const [tokens, generated] = await Promise.all([
+  readCss("src/styles/tokens.css"),
+  readCss(THEME_CSS_FILE)
+]);
 
 test("注册表：只有浅色与深色两套", () => {
   assert.deepEqual(
@@ -14,21 +26,32 @@ test("注册表：只有浅色与深色两套", () => {
   );
 });
 
-test("metaColor 与 tokens.css 的 --color-bg 一一对应", async () => {
+test("生成文件：与 config.json 逐字节一致（手改或忘重新生成都会失败）", () => {
+  assert.equal(generated, renderThemeCss(normalizeConfig(realConfig).brand));
+});
+
+test("生成文件：只含品牌色，不重复 tokens.css 的其它 token", () => {
+  /* 生成物一旦开始承载其它 token，就会出现两个修改入口。 */
+  assert.match(generated, /--color-bg:/);
+  assert.match(generated, /--color-accent:/);
+  assert.doesNotMatch(generated, /--color-surface:/);
+  assert.doesNotMatch(generated, /--color-ink-/);
+});
+
+test("metaColor 与生成的 --color-bg 一一对应", () => {
   /* 浏览器 UI 色与页面背景色必须同源：只改一侧会让地址栏/状态栏和页面脱节。 */
-  const css = await readFile(resolve(import.meta.dirname, "../../src/styles/tokens.css"), "utf8");
   for (const theme of THEMES) {
     assert.ok(
-      css.includes(`--color-bg: ${theme.metaColor}`),
-      `tokens.css 的 --color-bg 没有与 ${theme.id} 的 ${theme.metaColor} 对齐`
+      generated.includes(`--color-bg: ${theme.metaColor}`),
+      `${THEME_CSS_FILE} 的 --color-bg 没有与 ${theme.id} 的 ${theme.metaColor} 对齐`
     );
   }
 });
 
-/** 取 marker 之后第一对平衡大括号之间的内容（tokens.css 结构简单，够用）。 */
+/** 取 marker 之后第一对平衡大括号之间的内容（两份 CSS 结构简单，够用）。 */
 function blockAfter(css: string, marker: string): string {
   const start = css.indexOf(marker);
-  assert.ok(start >= 0, `tokens.css 缺少 ${marker}`);
+  assert.ok(start >= 0, `CSS 缺少 ${marker}`);
   let depth = 0;
   let from = -1;
   for (let at = start; at < css.length; at += 1) {
@@ -51,23 +74,41 @@ function declarations(block: string): string[] {
     .filter(Boolean);
 }
 
-test("深色调色板：显式主题与系统偏好兜底逐条一致", async () => {
+/** 单个文件里某个选择器的 token 表。 */
+function tokensOf(css: string, marker: string): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const declaration of declarations(blockAfter(css, marker))) {
+    const at = declaration.indexOf(":");
+    map.set(declaration.slice(0, at).trim(), declaration.slice(at + 1).trim());
+  }
+  return map;
+}
+
+/** 两份 CSS 的同名块合并：品牌色在生成文件里，其余在 tokens.css 里。 */
+function palette(marker: string): Map<string, string> {
+  return new Map([...tokensOf(tokens, marker), ...tokensOf(generated, marker)]);
+}
+
+test("深色调色板：显式主题与系统偏好兜底逐条一致", () => {
   /* 同一个深色主题历史上有两份数据源（data-theme 与 prefers-color-scheme），
      “改色必改两处”一直靠注释约束；这里把它变成可失败的断言。 */
-  const css = await readFile(resolve(import.meta.dirname, "../../src/styles/tokens.css"), "utf8");
-  const explicit = declarations(blockAfter(css, '[data-theme="dark"]'));
-  const fallback = declarations(blockAfter(css, ":root:not([data-theme])"));
+  const explicit = palette('[data-theme="dark"]');
+  const fallback = palette(":root:not([data-theme])");
 
-  assert.deepEqual(fallback, explicit, "系统偏好兜底的深色声明与 [data-theme=dark] 不一致");
+  assert.deepEqual(
+    [...fallback].sort(),
+    [...explicit].sort(),
+    "系统偏好兜底的深色声明与 [data-theme=dark] 不一致"
+  );
 });
 
 /* ------------------------------------------------------------------ 中性色阶 */
 
-/** 取声明块里某个 token 的原始值（只用于 #rrggbb，color-mix 之类不参与）。 */
-function tokenColor(block: string, name: string): string {
-  const declaration = declarations(block).find((entry) => entry.startsWith(`--color-${name}:`));
-  assert.ok(declaration, `缺少 --color-${name}`);
-  return declaration.slice(declaration.indexOf(":") + 1).trim();
+/** 取调色板里某个 token 的原始值（只用于 #rrggbb，color-mix 之类不参与）。 */
+function tokenColor(palette: ReadonlyMap<string, string>, name: string): string {
+  const value = palette.get(`--color-${name}`);
+  assert.ok(value, `缺少 --color-${name}`);
+  return value;
 }
 
 function channel(value: number): number {
@@ -87,10 +128,9 @@ function contrastRatio(a: string, b: string): number {
   return (high + 0.05) / (low + 0.05);
 }
 
-test("中性色阶：两套主题按同一对比度目标对齐", async () => {
+test("中性色阶：两套主题按同一对比度目标对齐", () => {
   /* 线条与背景不靠“各自调感觉”，而是按相对 surface / bg 的对比度对齐；
      改色时先定目标、再反算 hex，这条测试会拦住只改一侧导致的漂移。 */
-  const css = await readFile(resolve(import.meta.dirname, "../../src/styles/tokens.css"), "utf8");
   const targets: ReadonlyArray<[role: string, base: string, target: number]> = [
     ["line", "surface", 1.3],
     ["line-2", "surface", 1.9],
@@ -98,12 +138,12 @@ test("中性色阶：两套主题按同一对比度目标对齐", async () => {
     ["grid-line", "bg", 1.22],
     ["hover", "surface", 1.08]
   ];
-  for (const [theme, block] of [
-    ["light", blockAfter(css, "@theme")],
-    ["dark", blockAfter(css, '[data-theme="dark"]')]
+  for (const [theme, light] of [
+    ["light", palette("@theme")],
+    ["dark", palette('[data-theme="dark"]')]
   ] as const) {
     for (const [role, base, target] of targets) {
-      const ratio = contrastRatio(tokenColor(block, role), tokenColor(block, base));
+      const ratio = contrastRatio(tokenColor(light, role), tokenColor(light, base));
       assert.ok(
         Math.abs(ratio - target) <= 0.05,
         `${theme}: --color-${role} 对 ${base} 的对比度应为 ${target}±0.05，实际 ${ratio.toFixed(2)}`
@@ -112,13 +152,12 @@ test("中性色阶：两套主题按同一对比度目标对齐", async () => {
   }
 });
 
-test("高对比模式：线条整体强于常规档，且仍保持 line < line-2 < field-line", async () => {
-  const css = await readFile(resolve(import.meta.dirname, "../../src/styles/tokens.css"), "utf8");
-  const lightSurface = tokenColor(blockAfter(css, "@theme"), "surface");
-  const darkSurface = tokenColor(blockAfter(css, '[data-theme="dark"]'), "surface");
+test("高对比模式：线条整体强于常规档，且仍保持 line < line-2 < field-line", () => {
+  const lightSurface = tokenColor(palette("@theme"), "surface");
+  const darkSurface = tokenColor(palette('[data-theme="dark"]'), "surface");
   for (const [theme, block, surface] of [
-    ["light", blockAfter(css, ":root:root"), lightSurface],
-    ["dark", blockAfter(css, ":root:root:not([data-theme])"), darkSurface]
+    ["light", tokensOf(tokens, ":root:root"), lightSurface],
+    ["dark", tokensOf(tokens, ":root:root:not([data-theme])"), darkSurface]
   ] as const) {
     const line = contrastRatio(tokenColor(block, "line"), surface);
     const line2 = contrastRatio(tokenColor(block, "line-2"), surface);

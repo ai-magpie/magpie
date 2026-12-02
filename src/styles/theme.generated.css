@@ -1,0 +1,20 @@
+/* 本文件由 `npm run sync:theme` 从 config.json 的 brand 生成，请勿手改。
+   改色请改 config.json 后重新生成；手改会被 `npm run check:all` 里的 --check 拦下。 */
+
+@theme {
+  --color-bg: #fbfbfc;
+  --color-accent: #0f766e;
+}
+
+/* 显式深色；与下方系统偏好兜底逐条一致（theme.test.ts 断言两份声明相同） */
+[data-theme="dark"] {
+  --color-bg: #0a0a0c;
+  --color-accent: #23ab9c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: #0a0a0c;
+    --color-accent: #23ab9c;
+  }
+}

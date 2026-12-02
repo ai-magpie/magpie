@@ -1,4 +1,7 @@
 dist/
+# 生成物：格式由 scripts/lib/theme-css.ts 决定，prettier 不要改写
+src/styles/theme.generated.css
+public/assets/favicon.svg
 docs/
 .link-check.local.json
 package-lock.json

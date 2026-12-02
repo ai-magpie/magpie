@@ -20,6 +20,7 @@ export const DEFAULT_LIMITS: Readonly<Limits> = {
   sectionDescription: 55
 };
 
+const DEFAULT_ACCENT = { light: "#0f766e", dark: "#23ab9c" } as const;
 const DEFAULT_BACKGROUND = { light: "#fbfbfc", dark: "#0a0a0c" } as const;
 const DEFAULT_FAVICON = "assets/favicon.svg";
 const DEFAULT_LOCALE = "zh-CN";
@@ -48,7 +49,7 @@ const SITE_FIELDS: readonly string[] = [
   "contributing",
   "updated"
 ];
-const BRAND_FIELDS: readonly string[] = ["background", "favicon"];
+const BRAND_FIELDS: readonly string[] = ["accent", "background", "favicon"];
 const LIMIT_FIELDS: readonly string[] = ["itemName", "itemDescription", "sectionDescription"];
 
 /** 必填字段：缺失就报错，`undefined` 之外的非法值也原样保留到校验。 */
@@ -64,6 +65,18 @@ function str(value: unknown): string {
 /** 数值字段同上：只在缺失时补默认，非法类型留给校验。 */
 function keepNumber(value: unknown, fallback: number): number {
   return value === undefined ? fallback : (value as number);
+}
+
+/** 成对的颜色：只补缺省的那一档，非法值原样保留交给校验统一报错。 */
+function colorPair(
+  value: unknown,
+  fallback: Readonly<{ light: string; dark: string }>
+): { light: string; dark: string } {
+  const source = isRecord(value) ? value : {};
+  return {
+    light: keep(source.light, fallback.light),
+    dark: keep(source.dark, fallback.dark)
+  };
 }
 
 /** 站点地址：优先 meta.site，否则按 GitHub Pages 项目站点推导；失败留空由校验报错。 */
@@ -95,7 +108,6 @@ export function normalizeConfig(raw: unknown): Config {
   const source = isRecord(raw) ? raw : {};
   const rawSite = isRecord(source.site) ? source.site : {};
   const rawBrand = isRecord(source.brand) ? source.brand : {};
-  const rawBackground = isRecord(rawBrand.background) ? rawBrand.background : {};
   const rawLimits = isRecord(source.limits) ? source.limits : {};
 
   const name = keep(rawSite.name, "");
@@ -122,10 +134,8 @@ export function normalizeConfig(raw: unknown): Config {
     } satisfies SiteConfig,
     brand: {
       ...rawBrand,
-      background: {
-        light: keep(rawBackground.light, DEFAULT_BACKGROUND.light),
-        dark: keep(rawBackground.dark, DEFAULT_BACKGROUND.dark)
-      },
+      accent: colorPair(rawBrand.accent, DEFAULT_ACCENT),
+      background: colorPair(rawBrand.background, DEFAULT_BACKGROUND),
       favicon: keep(rawBrand.favicon, DEFAULT_FAVICON)
     },
     limits: {
@@ -236,23 +246,22 @@ export function validateConfig(raw: unknown): Report {
     if (!isRecord(brand)) {
       errors.push('config.json 的 "brand" 必须是对象');
     } else {
-      const background = brand.background;
-      if (background !== undefined) {
-        if (!isRecord(background)) {
-          errors.push('config.json 的 "brand.background" 必须是对象');
-        } else {
-          for (const mode of ["light", "dark"] as const) {
-            const value = background[mode];
-            if (!isText(value) || !HEX.test(value)) {
-              errors.push(`config.json 的 "brand.background.${mode}" 必须是 #rrggbb 形式`);
-            }
+      for (const field of ["accent", "background"] as const) {
+        const pair = brand[field];
+        if (pair === undefined) continue;
+        if (!isRecord(pair)) {
+          errors.push(`config.json 的 "brand.${field}" 必须是对象`);
+          continue;
+        }
+        for (const mode of ["light", "dark"] as const) {
+          const value = pair[mode];
+          if (!isText(value) || !HEX.test(value)) {
+            errors.push(`config.json 的 "brand.${field}.${mode}" 必须是 #rrggbb 形式`);
           }
-          for (const key of Object.keys(background)) {
-            if (!["light", "dark"].includes(key)) {
-              warnings.push(
-                `config.json 的 "brand.background" 含未被识别的字段 "${key}"，将被忽略`
-              );
-            }
+        }
+        for (const key of Object.keys(pair)) {
+          if (!["light", "dark"].includes(key)) {
+            warnings.push(`config.json 的 "brand.${field}" 含未被识别的字段 "${key}"，将被忽略`);
           }
         }
       }
