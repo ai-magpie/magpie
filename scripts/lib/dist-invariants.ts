@@ -7,7 +7,7 @@ import { join, relative, sep } from "node:path";
    4.6 倍、按 ~1.2 KB/工具折合约 800 款工具，只有整段资源被内联、行渲染
    翻倍这类事故才会触到；日常漂移靠 notes 里的实际体积保持可见。 */
 const INDEX_SIZE_CEILING = 1024 * 1024;
-/* 404 增加了 8 个分类入口 + 1 个「更多见首页」兜底链接（纯静态、零请求）；
+/* 404 是零请求单文件页（样式与 favicon 都内联，纯静态）；
    24 KB 仍远小于一次网络往返的代价，超预算说明 404 被塞进了不该有的东西。 */
 const NOT_FOUND_SIZE_BUDGET = 24 * 1024;
 

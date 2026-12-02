@@ -4,28 +4,30 @@ import Brand from "../components/Brand.astro";
 import Head from "../components/Head.astro";
 import { themeBootScript } from "../lib/theme-boot.ts";
 import { PRODUCTION_CSP } from "../lib/csp.ts";
-import { loadMeta } from "../lib/data.ts";
-import { siteUrl } from "../../scripts/lib/site.ts";
+import { links } from "../lib/config.ts";
+import { loadSiteConfig } from "../lib/data.ts";
+import { t } from "../lib/i18n.ts";
 
-/* 单文件零请求：favicon 内联为 data URI，在子路径与无 JS 环境下同样有效 */
-const meta = loadMeta();
+/* 单文件零请求：favicon 从 public/ 下的同名文件内联成 data URI——
+   换图标只改一个文件，不必在页面里维护第二份颜色写死的 SVG。 */
+import faviconSvg from "../../public/assets/favicon.svg?raw";
+const { site } = loadSiteConfig();
 const boot = themeBootScript();
 const csp = import.meta.env.PROD ? PRODUCTION_CSP : null;
 /* GitHub Pages 会把 404 停在丢失的路径上，出口必须在构建期按部署路径算好——不依赖 JS 猜测 */
-const homeHref = new URL(siteUrl(meta)).pathname;
-const favicon =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8.5' fill='%230f1115'/%3E%3Cpath d='M10.2 21.2V11l5.8 5.8L21.8 11v10.2' fill='none' stroke='%23f4f4f2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24.4' cy='8.6' r='2' fill='%232dd4bf'/%3E%3C/svg%3E";
+const homeHref = links.home;
+const favicon = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
-  <Head title={`页面不存在 · ${meta.title}`} noindex iconHref={favicon} csp={csp}>
+<html lang={site.locale}>
+  <Head title={t("notfound.title", { name: site.name })} noindex iconHref={favicon} csp={csp}>
     <!-- 与主站同一份引导脚本（由 src/lib/theme-boot.ts 生成） -->
     <script is:inline set:html={boot} />
   </Head>
   <body class="flex min-h-screen min-h-svh flex-col bg-bg p-[max(20px,env(safe-area-inset-top))] px-6 pb-[calc(40px+env(safe-area-inset-bottom))] font-sans text-base leading-[1.6] text-ink antialiased selection:bg-accent-soft [text-rendering:optimizeLegibility]">
     <header class="flex-none">
-      <Brand href={homeHref} name={meta.title} />
+      <Brand href={homeHref} name={site.name} />
     </header>
 
     <main class="m-auto text-center">
@@ -33,13 +35,13 @@ const favicon =
         lang="en"
         class="m-0 inline-flex items-center gap-2 font-mono text-meta uppercase tracking-[0.12em] text-ink-2 before:size-(--size-dot) before:rounded-full before:bg-accent before:shadow-[0_0_0_3px_var(--color-accent-soft)] motion-safe:animate-rise motion-safe:[animation-delay:40ms]"
       >
-        NOT FOUND
+        {t("notfound.eyebrow")}
       </p>
       <h1 class="mx-0 mb-0 mt-6 text-[clamp(5rem,20vw,9rem)] font-semibold leading-none tracking-[-0.04em] [font-synthesis-weight:none] motion-safe:animate-rise motion-safe:[animation-delay:100ms] landscape-short:text-[clamp(3.5rem,14vh,5.5rem)]">
         404
       </h1>
       <p class="mx-auto mt-6 max-w-[32em] text-lead text-ink-2 text-pretty motion-safe:animate-rise motion-safe:[animation-delay:160ms] landscape-short:mt-3.5">
-        抱歉，您要找的页面不见了
+        {t("notfound.message")}
       </p>
       <a
         class="mt-9 inline-flex min-h-11 items-center justify-center gap-2 rounded-card border border-field-line bg-surface px-6 text-row font-semibold text-ink no-underline transition-colors duration-150 hover:border-accent hover:bg-hover hover:text-accent active:scale-[0.97] active:duration-[60ms] touch-manipulation no-tap-highlight focus-ring forced-colors:border-[ButtonBorder] landscape-short:mt-6 motion-safe:animate-rise motion-safe:[animation-delay:220ms]"
@@ -59,7 +61,7 @@ const favicon =
             stroke-linejoin="round"
           />
         </svg>
-        回到首页
+        {t("notfound.home")}
       </a>
     </main>
   </body>

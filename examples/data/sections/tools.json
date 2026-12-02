@@ -1,0 +1,17 @@
+{
+  "id": "tools",
+  "title": "工具",
+  "description": "把这一节换成你的第一个分类；描述控制在一行内。",
+  "items": [
+    {
+      "name": "示例条目",
+      "url": "https://example.com/",
+      "description": "一句话说清它解决什么问题，然后删掉这条换成真的内容。"
+    },
+    {
+      "name": "另一个示例",
+      "url": "https://example.org/",
+      "description": "名称不超过 60 字、描述不超过 160 字，超出时校验会给出警告。"
+    }
+  ]
+}

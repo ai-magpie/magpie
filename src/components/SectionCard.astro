@@ -1,5 +1,6 @@
 ---
 import Row from "./Row.astro";
+import { t } from "../lib/i18n.ts";
 
 interface Item {
   name: string;
@@ -19,11 +20,7 @@ interface Props {
   emptyNote?: string;
 }
 
-const {
-  section,
-  repoUrl,
-  emptyNote = "这一节暂时空着，下个版本补上。发现好工具可以"
-} = Astro.props;
+const { section, repoUrl, emptyNote = t("section.empty") } = Astro.props;
 
 const SEC = [
   /* v4 会把浅色值内联进 --tw-shadow；shadow-(--…) 才能跟随主题 */
@@ -73,7 +70,7 @@ const SEC_D = [
         class="text-ink-2 underline decoration-line-2 underline-offset-2 hover:text-accent"
         href={repoUrl}
       >
-        去仓库提一条
+        {t("section.emptyLink")}
       </a>
       。
     </p>

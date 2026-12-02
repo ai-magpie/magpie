@@ -44,7 +44,7 @@ export function siteUrl(meta: { site?: string; repo: string }): string {
 /**
  * Vite `import.meta.glob` 的 key（相对 src/lib）→ 仓库相对 POSIX 路径。
  *
- * 站点侧（src/lib/data.ts）与脚本侧（scripts/lib/io.ts）的 Project.files 必须是
+ * 站点侧（src/lib/data.ts）与脚本侧（scripts/lib/io.ts）的 SiteData.files 必须是
  * 同一种语义，否则将来按路径读源文件的消费方会拿到错的位置。key 的层级是入口
  * 文件所在目录决定的，移动 src/lib/data.ts 时这里必须同步，因此直接在 guard 里失败。
  */

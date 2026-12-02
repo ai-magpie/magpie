@@ -1,4 +1,6 @@
 ---
+import { t } from "../lib/i18n.ts";
+
 interface NavEntry {
   anchor: string;
   title: string;
@@ -18,7 +20,7 @@ const { entries } = Astro.props;
 >
   <nav
     class="grid gap-px max-rail:flex max-rail:gap-0.5 max-rail:overflow-x-auto max-rail:pb-0 max-rail:[scrollbar-width:none] max-rail:[&::-webkit-scrollbar]:hidden max-rail:snap-x max-rail:snap-proximity max-rail:overscroll-x-contain max-rail:[scroll-padding-inline:20px_36px] max-rail:data-[scrollable=true]:rail-mask-r max-rail:data-[left=true]:rail-mask-l max-rail:data-[left=true]:data-[scrollable=true]:rail-mask-lr"
-    aria-label="分类导航"
+    aria-label={t("nav.sections")}
   >
     {entries.map((entry) => (
       <a class="rail-link" href={`#${entry.anchor}`} data-sec={entry.anchor}>
@@ -33,7 +35,7 @@ const { entries } = Astro.props;
         <!-- 窄屏计数隐藏，留 sr-only 一份；data-rail-sr 供 search 同步 -->
         <span class="sr-only" data-rail-sr>
           {" "}
-          {entry.count} 个工具
+          {t("count.tools", { count: entry.count })}
         </span>
       </a>
     ))}

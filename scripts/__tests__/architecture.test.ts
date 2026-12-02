@@ -18,13 +18,46 @@ async function walk(dir: string, out: string[] = []): Promise<string[]> {
   return out;
 }
 
-test("页面不直读 data/：统一走 loadMeta / loadSite", async () => {
+test("页面不直读 data/：统一走 loadSite / loadSiteConfig", async () => {
   for (const file of await walk(resolve(root, "src/pages"))) {
     if (!/\.(astro|ts)$/.test(file)) continue;
     const source = await readFile(file, "utf8");
     assert.ok(
       !/from\s+["'][^"']*\/data\/(?:meta\.json|sections\.json)/.test(source),
       `${relative(root, file)} 直接 import 了 data/`
+    );
+  }
+});
+
+test("页面不直读 config.json：统一走 src/lib/config.ts（否则绕过默认值派生）", async () => {
+  for (const file of await walk(resolve(root, "src/pages"))) {
+    if (!/\.(astro|ts)$/.test(file)) continue;
+    const source = await readFile(file, "utf8");
+    assert.ok(
+      !/from\s+["'][^"']*config\.json/.test(source),
+      `${relative(root, file)} 直接 import 了 config.json`
+    );
+  }
+});
+
+/**
+ * 品牌名与 locale 是「模板必须能整体替换」的两类字面量。写回组件意味着新仓库
+ * 克隆后仍叫 Magpie，而这不会有任何类型错误——只能靠源码断言兜住。
+ * 白名单：本测试自身；以及不参与运行时的样式注释（只扫 astro/ts）。
+ */
+const IDENTITY_WHITELIST = new Set<string>();
+
+test("src 内不出现站点身份字面量（品牌名 / locale）", async () => {
+  for (const file of await walk(resolve(root, "src"))) {
+    if (!/\.(astro|ts)$/.test(file) || IDENTITY_WHITELIST.has(file)) continue;
+    const source = await readFile(file, "utf8");
+    const rel = relative(root, file);
+
+    /* 引号/反引号后紧跟品牌名的形态：注释里的普通叙述不算，字符串里的算 */
+    assert.ok(!/["'`][^"'`\n]*magpie/i.test(source), `${rel} 出现品牌名硬编码`);
+    assert.ok(
+      !/["'`]zh-CN["'`]/.test(source),
+      `${rel} 出现 locale 硬编码（应从 config.json 派生）`
     );
   }
 });

@@ -1,13 +1,17 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
-import meta from "./data/meta.json";
-import { siteUrl } from "./scripts/lib/site.ts";
+import { normalizeConfig } from "./scripts/lib/config-schema.ts";
+import config from "./config.json";
 import sitePostprocess from "./src/integrations/site-postprocess.ts";
 
+/* 配置在构建入口先归一化一次：这里只取 canonical/og 需要的站点地址。 */
+const site = normalizeConfig(config).site.site;
+
 export default defineConfig({
-  /* canonical 与 og 用 data/meta.json 推导（siteUrl 优先 meta.site）；页面内资源走相对路径 */
-  site: siteUrl(meta),
-  /* 相对 base：一次构建同时兼容 github.io/magpie/ 子路径与自定义域名根路径。
+  /* canonical 与 og 用 config.json 推导（site.site 优先，否则按 repo 推导 Pages 地址）；
+     页面内资源走相对路径 */
+  site: site || undefined,
+  /* 相对 base：一次构建同时兼容 `<owner>.github.io/<repo>/` 子路径与自定义域名根路径。
      Astro 会注入 '/./_astro/…'，由 site-postprocess 相对化；该方案只对产物根目录的页面成立，
      新增子目录页面会被 site-postprocess 直接拒绝（见 base 的官方约束）。 */
   base: "./",

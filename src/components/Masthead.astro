@@ -1,4 +1,7 @@
 ---
+import { SITE } from "../lib/config.ts";
+import { t } from "../lib/i18n.ts";
+
 interface Props {
   description: string;
   count: number;
@@ -9,24 +12,24 @@ interface Props {
 const { description, count, sections, updated } = Astro.props;
 
 const updatedLabel = updated
-  ? new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium", timeZone: "UTC" }).format(
+  ? new Intl.DateTimeFormat(SITE.locale, { dateStyle: "medium", timeZone: "UTC" }).format(
       new Date(`${updated}T00:00:00Z`)
     )
   : null;
 
 /* 首屏的信任信号：类目数 + 最后更新，都来自数据而不是手写文案 */
-const eyebrowBase = `${sections} 个分类`;
+const eyebrow = t("count.sections", { count: sections });
 ---
 
-<section class="relative overflow-hidden border-b border-line" aria-label="站点简介">
+<section class="relative overflow-hidden border-b border-line" aria-label={t("masthead.label")}>
   <div class="hero-field" aria-hidden="true"></div>
   <div class="page-wrap relative z-10 grid grid-cols-1 gap-y-4 pt-16 pb-16 max-phone:pt-8 max-phone:pb-10 landscape-short:gap-2 landscape-short:py-3.5">
     <p class="m-0 inline-flex items-center gap-2 font-mono text-meta uppercase tracking-[0.12em] text-ink-2 before:size-(--size-dot) before:rounded-full before:bg-accent before:shadow-[0_0_0_3px_var(--color-accent-soft)] landscape-short:hidden">
-      {eyebrowBase}
+      {eyebrow}
       {/* 更新时间包一层 <time>：datetime 留给机器，展示文案交给 Intl */}
       {updatedLabel && (
         <span class="max-narrow:hidden">
-          {" · 更新于 "}
+          {t("updated.prefix")}
           <time datetime={updated}>{updatedLabel}</time>
         </span>
       )}
@@ -35,7 +38,10 @@ const eyebrowBase = `${sections} 个分类`;
       class="m-0 max-w-[18em] text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-balance landscape-short:text-[1.375rem] max-phone:text-[clamp(1.4375rem,8vw-3px,2rem)]"
       id="page-title"
     >
-      {count} 个 AI 工具<span class="text-ink-3">，人工精选。</span>
+      {t("hero.title", { count })}
+      {/* 后半句用品牌色区分层级，而不是再压一档明度（会比 eyebrow 还浅）；
+          打印时 print.css 已把 --color-accent 压成 #000 */}
+      <span class="text-accent">{t("hero.titleMuted")}</span>
     </h1>
     <p class="m-0 max-w-[42em] text-lead text-ink-2 text-pretty">{description}</p>
   </div>

@@ -2,6 +2,7 @@
 import Head from "../components/Head.astro";
 import { themeBootScript } from "../lib/theme-boot.ts";
 import { PRODUCTION_CSP } from "../lib/csp.ts";
+import { BRAND, SITE } from "../lib/config.ts";
 import "../styles/global.css";
 
 interface Props {
@@ -21,14 +22,14 @@ const boot = themeBootScript();
 const csp = import.meta.env.PROD ? PRODUCTION_CSP : null;
 ---
 
-<html lang="zh-CN">
+<html lang={SITE.locale}>
   <Head
     title={title}
     description={description}
     canonical={canonical}
     siteName={siteName}
     csp={csp}
-    iconHref="assets/favicon.svg"
+    iconHref={BRAND.favicon}
     jsonLd={jsonLd}
   >
     <script is:inline set:html={boot} />

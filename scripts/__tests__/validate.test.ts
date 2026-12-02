@@ -2,22 +2,21 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
-import { loadProject } from "../lib/io.ts";
-import { displayWidth, normalizeUrl, validateData } from "../lib/schema.ts";
-import type { Project } from "../lib/types.ts";
+import realConfig from "../../config.json" with { type: "json" };
+import { normalizeConfig } from "../lib/config-schema.ts";
+import { normalizeUrl } from "../lib/format.ts";
+import { loadSite } from "../lib/io.ts";
+import { displayWidth, validateData } from "../lib/schema.ts";
+import type { SiteData } from "../lib/types.ts";
 
 const root = resolve(import.meta.dirname, "../..");
 
-function fixture(overrides: Partial<Project> = {}): Project {
+/** 合法配置：与仓库真实的 config.json 同源，避免测试与线上配置漂移。 */
+const baseConfig = normalizeConfig(realConfig);
+
+function fixture(overrides: Partial<SiteData> = {}): SiteData {
   return {
-    meta: {
-      title: "Magpie",
-      tagline: "一句话。",
-      description: "开篇说明。",
-      repo: "ai-magpie/magpie",
-      license: "MIT",
-      contributing: "欢迎提交 PR。"
-    },
+    config: baseConfig,
     index: { sections: ["tools"] },
     files: new Map([["tools", "data/sections/tools.json"]]),
     sections: new Map([
@@ -89,6 +88,14 @@ test("描述过长给出警告而非错误", () => {
   assert.match(report.warnings.join("\n"), /描述超过 160 字符/);
 });
 
+test("阈值来自 config.limits：调小后同一条描述改为报错以外的警告", () => {
+  const project = fixture({
+    config: normalizeConfig({ ...realConfig, limits: { itemName: 1, itemDescription: 2 } })
+  });
+
+  assert.match(validateData(project).warnings.join("\n"), /描述超过 2 字符/);
+});
+
 test("空 items 给出警告", () => {
   const project = fixture();
   project.sections.get("tools")!.items = [];
@@ -97,11 +104,14 @@ test("空 items 给出警告", () => {
   assert.match(report.warnings.join("\n"), /没有工具/);
 });
 
-test("meta.site 非法时报错", () => {
-  const project = fixture();
-  project.meta.site = "http://example.com";
+test("配置错误与内容错误合并进同一份报告", () => {
+  const project = fixture({
+    config: normalizeConfig({ ...realConfig, site: { ...realConfig.site, repo: "magpie" } })
+  });
 
-  assert.match(validateData(project).errors.join("\n"), /"site"/);
+  const report = validateData(project);
+  assert.match(report.errors.join("\n"), /owner\/name/);
+  assert.deepEqual(report.warnings, []);
 });
 
 test("normalizeUrl 忽略末尾斜杠", () => {
@@ -109,7 +119,7 @@ test("normalizeUrl 忽略末尾斜杠", () => {
 });
 
 test("仓库真实数据通过校验", async () => {
-  const report = validateData(await loadProject(root));
+  const report = validateData(await loadSite(root));
 
   assert.deepEqual(report.errors, []);
   /* 0 警告也是被守护的纪律：警告只提示不失败，放任就会慢慢堆积 */
@@ -117,32 +127,19 @@ test("仓库真实数据通过校验", async () => {
 });
 
 test("files 是仓库相对 POSIX 路径，且加载不依赖 cwd", async () => {
-  const project = await loadProject(root);
-  assert.equal(project.files.get("llm"), "data/sections/llm.json");
+  const project = await loadSite(root);
+  /* 取第一个真实分类：派生仓库可能清空过示例数据，不能钉死某个 id */
+  const first = project.index.sections[0]!;
+  assert.equal(project.files.get(first), `data/sections/${first}.json`);
 
   /* 调用方传的是绝对 root：相对路径必须拼回 root 再读，不能隐式交给 cwd 解析。 */
   const cwd = process.cwd();
   process.chdir(tmpdir());
   try {
-    assert.ok((await loadProject(root)).sections.has("llm"));
+    assert.ok((await loadSite(root)).sections.has(first));
   } finally {
     process.chdir(cwd);
   }
-});
-
-test("updated 必须是真实存在的日期", () => {
-  const project = fixture();
-  project.meta.updated = "2026-02-30";
-  assert.match(validateData(project).errors.join("\n"), /YYYY-MM-DD/);
-});
-
-test("未知 meta 字段给出警告而非错误", () => {
-  const project = fixture();
-  (project.meta as unknown as Record<string, unknown>).taglineTypo = "x";
-
-  const report = validateData(project);
-  assert.deepEqual(report.errors, []);
-  assert.match(report.warnings.join("\n"), /未被识别的字段 "taglineTypo"/);
 });
 
 test("displayWidth：全角记 1、半角约 0.5", () => {

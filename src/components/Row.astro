@@ -7,6 +7,7 @@ import {
   labelOf,
   siteOf
 } from "../../scripts/lib/site.ts";
+import { t } from "../lib/i18n.ts";
 
 interface Item {
   name: string;
@@ -23,7 +24,7 @@ const { item, sectionTitle } = Astro.props;
 
 const host = hostOf(item.url);
 const site = siteOf(item.url);
-const hint = host && host !== site ? `，${host}` : "";
+const withHost = host !== "" && host !== site;
 const hue = hueOf(item.name);
 const siteLabel = labelOf(item.url);
 const siteTitle = fullSiteLabel(item.url);
@@ -63,6 +64,6 @@ const siteTitle = fullSiteLabel(item.url);
     >
       <path d="M4.5 11.5 11.5 4.5M6.2 4.5h5.3v5.3" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
-    <span class="sr-only">（在新标签页打开{hint}）</span>
+    <span class="sr-only">{withHost ? t("row.newTabHost", { host }) : t("row.newTab")}</span>
   </a>
 </li>

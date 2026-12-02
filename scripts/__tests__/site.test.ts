@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import realConfig from "../../config.json" with { type: "json" };
+import { normalizeConfig } from "../lib/config-schema.ts";
 import {
   escapeHtml,
   fullSiteLabel,
@@ -18,6 +20,8 @@ import {
    产物级断言依赖 `npm run site` 的产物：dist 不存在时跳过，避免单独跑 `npm test`
    时拿到 ENOENT 这种假失败（check:all 里由 site 步骤保证顺序）。 */
 const distDir = resolve(import.meta.dirname, "../../dist");
+/* 产物断言全部从配置派生：派生仓库改名/换语言/清空示例数据后仍然成立。 */
+const config = normalizeConfig(realConfig);
 
 async function hasDist(): Promise<boolean> {
   try {
@@ -103,11 +107,13 @@ test("产物：主页面结构与安全基线", { skip: skipWithoutDist }, async
   const html = await readFile(join(distDir, "index.html"), "utf8");
 
   assert.ok(/^<!doctype html>/i.test(html));
-  assert.match(html, /<title>[^<]*·\s*Magpie<\/title>/);
+  assert.ok(html.includes(`· ${config.site.name}</title>`), "title 应以站点名结尾");
   assert.ok(html.includes('rel="canonical"'));
-  assert.ok((html.match(/class="row-link"/g) ?? []).length > 100);
+  assert.ok((html.match(/class="row-link"/g) ?? []).length > 0, "至少渲染出一条条目");
   assert.ok(html.includes("data-search="));
-  assert.ok(html.includes("（在新标签页打开"));
+  /* 用文案前缀而不是整句：换语言后配置跟着变，断言仍然有效 */
+  const newTabHint = config.messages["row.newTab"]?.slice(0, 4) ?? "";
+  assert.ok(newTabHint !== "" && html.includes(newTabHint), "缺少「新标签页打开」的读屏提示");
   /* CSP 基线：无内联样式、无内联脚本、无第三方资源 */
   assert.doesNotMatch(html, /\sstyle="/);
   assert.doesNotMatch(html, /<style[\s>]/);
@@ -119,7 +125,7 @@ test("产物：404 保持单文件且无外链样式", { skip: skipWithoutDist }
 
   /* 只断言结构，不锁死文案：404 的说明文字会随文案迭代调整。 */
   assert.match(html, /<h1[^>]*>\s*404\s*<\/h1>/);
-  assert.ok(html.includes("回到首页"));
+  assert.ok(html.includes(config.messages["notfound.home"] ?? "回到首页"));
   assert.ok(html.includes("<style>"));
   assert.ok(!html.includes('rel="stylesheet"'));
 });

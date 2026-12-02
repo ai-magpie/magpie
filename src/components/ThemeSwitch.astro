@@ -1,12 +1,13 @@
 ---
 /** 主题按钮：跟随系统 → 浅色 → 深色；44px 热区用 ::after 扩 */
+import { t } from "../lib/i18n.ts";
 ---
 
 <button
   class="icon-btn size-8 max-phone:size-9 rounded-btn border-transparent bg-transparent max-phone:border-line max-phone:bg-surface transition-colors duration-[120ms] ease-out-cjk hover:border-line-2 hover:bg-hover hover:text-ink after:absolute after:-inset-[7px] max-phone:after:-inset-2 after:rounded-lg"
   data-theme-toggle
   type="button"
-  aria-label="切换主题（当前：跟随系统）"
+  aria-label={t("nav.toggleTheme", { mode: t("theme.system") })}
 >
   <svg
     class="size-(--size-icon)"

@@ -1,5 +1,6 @@
 ---
 import LogoMark from "./LogoMark.astro";
+import { t } from "../lib/i18n.ts";
 
 /**
  * 品牌入口：class 补布局，logoClass 控尺寸（静态类名才能被 Tailwind 扫到）；
@@ -23,7 +24,7 @@ const { name, href, class: className, logoClass = "size-(--size-logo)" } = Astro
     className
   ]}
   href={href}
-  aria-label={`${name} 首页`}
+  aria-label={t("nav.home", { name })}
 >
   <LogoMark class={logoClass} />
   <span translate="no">{name}</span>
