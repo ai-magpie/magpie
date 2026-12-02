@@ -79,6 +79,8 @@ export function renderReadme({ config, index, sections }: RenderInput): string {
   const stats = [t("readme.stats", { count: total })];
   if (site.updated) stats.push(t("readme.updated", { date: site.updated }));
   blocks.push(stats.join(" · "));
+  /* 模板仓库才提示用法：init 之后这条自动消失，派生仓库的 README 不该带它 */
+  if (site.template) blocks.push(t("readme.templateHint"));
 
   const toc = [`## ${t("readme.toc")}`, ""];
   if (entries.length === 0) {

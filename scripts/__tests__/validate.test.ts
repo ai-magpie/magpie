@@ -128,13 +128,15 @@ test("仓库真实数据通过校验", async () => {
 
 test("files 是仓库相对 POSIX 路径，且加载不依赖 cwd", async () => {
   const project = await loadSite(root);
-  assert.equal(project.files.get("llm"), "data/sections/llm.json");
+  /* 取第一个真实分类：派生仓库可能清空过示例数据，不能钉死某个 id */
+  const first = project.index.sections[0]!;
+  assert.equal(project.files.get(first), `data/sections/${first}.json`);
 
   /* 调用方传的是绝对 root：相对路径必须拼回 root 再读，不能隐式交给 cwd 解析。 */
   const cwd = process.cwd();
   process.chdir(tmpdir());
   try {
-    assert.ok((await loadSite(root)).sections.has("llm"));
+    assert.ok((await loadSite(root)).sections.has(first));
   } finally {
     process.chdir(cwd);
   }

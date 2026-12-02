@@ -47,6 +47,7 @@ const SITE_FIELDS: readonly string[] = [
   "license",
   "author",
   "contributing",
+  "template",
   "updated"
 ];
 const BRAND_FIELDS: readonly string[] = ["accent", "background", "favicon"];
@@ -130,6 +131,7 @@ export function normalizeConfig(raw: unknown): Config {
       license: keep(rawSite.license, DEFAULT_LICENSE),
       author: keep(rawSite.author, str(repo).split("/")[0] ?? ""),
       contributing: keep(rawSite.contributing, ""),
+      template: rawSite.template === undefined ? false : (rawSite.template as boolean),
       ...(updated === "" ? {} : { updated })
     } satisfies SiteConfig,
     brand: {
@@ -224,6 +226,9 @@ export function validateConfig(raw: unknown): Report {
     }
     if (site.author !== undefined && !isText(site.author)) {
       errors.push('config.json 的 "site.author" 必须是非空字符串');
+    }
+    if (site.template !== undefined && typeof site.template !== "boolean") {
+      errors.push('config.json 的 "site.template" 必须是布尔值');
     }
     if (site.seoDescription !== undefined && !isText(site.seoDescription)) {
       errors.push('config.json 的 "site.seoDescription" 必须是非空字符串');

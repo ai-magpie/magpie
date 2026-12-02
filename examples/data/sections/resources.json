@@ -1,0 +1,12 @@
+{
+  "id": "resources",
+  "title": "资源",
+  "description": "第二个示例分类；不需要就删掉，并同步改 sections.json。",
+  "items": [
+    {
+      "name": "示例文档",
+      "url": "https://example.net/",
+      "description": "分类顺序由 data/sections.json 决定，与文件名无关。"
+    }
+  ]
+}

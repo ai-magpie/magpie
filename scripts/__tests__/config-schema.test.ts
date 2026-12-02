@@ -128,6 +128,13 @@ test("messages 不能为空，值必须是非空字符串", () => {
   assert.match(bad.errors.join("\n"), /messages\.c\.d/);
 });
 
+test("template 必须是布尔值，缺省为 false", () => {
+  assert.equal(normalizeConfig(minimal).site.template, false);
+
+  const config = normalizeConfig({ ...minimal, site: { ...minimal.site, template: "yes" } });
+  assert.match(validateConfig(config).errors.join("\n"), /template/);
+});
+
 test("updated 必须是真实存在的日期", () => {
   const config = normalizeConfig({ ...minimal, site: { ...minimal.site, updated: "2026-02-30" } });
 

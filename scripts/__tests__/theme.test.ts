@@ -179,14 +179,15 @@ test("循环顺序：跟随系统 → 浅色 → 深色 → 跟随系统", () =>
   assert.equal(nextMode("unknown"), "system");
 });
 
-test("三种模式：跟随系统 / 浅色 / 深色", () => {
+test("三种模式：跟随系统 / 浅色 / 深色（文案来自 config.json）", () => {
   assert.deepEqual(
     MODES.map((mode) => mode.id),
     ["system", "light", "dark"]
   );
+  const messages = normalizeConfig(realConfig).messages;
   assert.deepEqual(
     MODES.map((mode) => mode.label),
-    ["跟随系统", "浅色", "深色"]
+    [messages["theme.system"], messages["theme.light"], messages["theme.dark"]]
   );
 });
 

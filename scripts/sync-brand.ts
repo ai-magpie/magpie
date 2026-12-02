@@ -56,4 +56,7 @@ for (const [relative, next] of outputs) {
   console.log(`✓ 已生成 ${relative}。`);
 }
 
-if (checkOnly && stale > 0) process.exit(1);
+if (checkOnly) {
+  if (stale > 0) process.exit(1);
+  console.log("✓ 品牌产物与 config.json 一致。");
+}

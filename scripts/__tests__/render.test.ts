@@ -30,7 +30,7 @@ test("渲染生成标记、目录、分类与工具", () => {
   const md = renderReadme(input());
 
   assert.ok(md.startsWith("<!-- 本文件由 scripts/build.ts"));
-  assert.match(md, /^# Magpie$/m);
+  assert.ok(md.includes(`# ${baseConfig.site.name}`), "README 标题应取 site.name");
   assert.match(md, /- \[工具\]\(#工具\)/);
   assert.ok(md.includes("- [A \\[beta\\]](https://example.com/a%28b%29) — 示例工具。"));
   /* 维护信号：收录总数来自数据本身 */

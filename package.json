@@ -20,6 +20,7 @@
   "packageManager": "npm@11.20.0",
   "scripts": {
     "dev": "node scripts/sync-brand.ts && astro dev",
+    "init": "node scripts/init.ts",
     "build": "node scripts/build.ts",
     "site": "node scripts/validate.ts && node scripts/sync-brand.ts && astro build",
     "preview": "npm run site && node scripts/serve.ts",

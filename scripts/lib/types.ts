@@ -46,6 +46,8 @@ export interface SiteConfig {
   /** 版权人：LICENSE 与 README 的 © 用它。 */
   author: string;
   contributing: string;
+  /** 是否仍在「模板」状态：README 会多一行使用指引，init 之后置为 false。 */
+  template: boolean;
   /** YYYY-MM-DD，供 sitemap 的 lastmod 与页脚年份使用。 */
   updated?: string;
 }
