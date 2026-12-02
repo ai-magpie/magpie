@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { loadProject } from "./lib/io.ts";
+import { loadSite } from "./lib/io.ts";
 import { validateOrExit } from "./lib/schema.ts";
 import { renderReadme } from "./lib/render.ts";
 
@@ -9,7 +9,7 @@ const root = resolve(import.meta.dirname, "..");
 const readmePath = join(root, "README.md");
 const checkOnly = process.argv.includes("--check");
 
-const project = await loadProject(root);
+const project = await loadSite(root);
 validateOrExit(project, "README");
 
 const next = renderReadme(project);

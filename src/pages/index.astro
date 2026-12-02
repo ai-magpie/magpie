@@ -6,39 +6,40 @@ import Rail from "../components/Rail.astro";
 import SectionCard from "../components/SectionCard.astro";
 import Footer from "../components/Footer.astro";
 import BackTop from "../components/BackTop.astro";
+import { links, SITE } from "../lib/config.ts";
 import { loadSite } from "../lib/data.ts";
+import { t } from "../lib/i18n.ts";
 import { orderedSections } from "../../scripts/lib/order.ts";
-import { siteUrl } from "../../scripts/lib/site.ts";
 
 /* 空态推荐分类数量：2 列网格放 3 行，再多会与「回到首页」按钮争夺首屏。 */
 const EMPTY_SUGGESTIONS = 6;
 
 const project = loadSite();
+const site = SITE;
 const entries = orderedSections({ index: project.index, sections: project.sections });
 const total = entries.reduce(
   (sum, section) => sum + (Array.isArray(section.items) ? section.items.length : 0),
   0
 );
-const canonical = siteUrl(project.meta);
-const meta = project.meta;
-const seoDescription = meta.seoDescription ?? meta.description;
-const repoUrl = `https://github.com/${meta.repo}`;
-/* 打印稿上的日期用和首屏一致的中文格式，而不是数据里的 ISO 字符串。 */
-const updatedLabel = meta.updated
-  ? new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium", timeZone: "UTC" }).format(
-      new Date(`${meta.updated}T00:00:00Z`)
+const canonical = site.site;
+const seoDescription = site.seoDescription;
+const repoUrl = links.repo;
+/* 打印稿上的日期用和首屏一致的语言格式，而不是数据里的 ISO 字符串。 */
+const updatedLabel = site.updated
+  ? new Intl.DateTimeFormat(site.locale, { dateStyle: "medium", timeZone: "UTC" }).format(
+      new Date(`${site.updated}T00:00:00Z`)
     )
   : null;
 /* 版权年取数据更新年：渲染层不读时钟，产物不随构建时间变化（见 architecture.test.ts） */
-const updatedYear = meta.updated ? Number(meta.updated.slice(0, 4)) : undefined;
+const updatedYear = site.updated ? Number(site.updated.slice(0, 4)) : undefined;
 
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: meta.title,
+  name: site.name,
   url: canonical,
   description: seoDescription,
-  inLanguage: "zh-CN",
+  inLanguage: site.locale,
   mainEntity: {
     "@type": "ItemList",
     numberOfItems: entries.length,
@@ -53,25 +54,25 @@ const jsonLd = JSON.stringify({
 ---
 
 <Base
-  title={`AI 工具清单：${total} 个，人工挑的 · ${meta.title}`}
+  title={t("page.title", { count: total, name: site.name })}
   description={seoDescription}
   canonical={canonical}
-  siteName={meta.title}
+  siteName={site.name}
   jsonLd={jsonLd}
 >
   <a
     class="absolute top-2 left-4 z-[60] rounded-card border border-field-line bg-surface px-3.5 py-2 text-note opacity-0 pointer-events-none [clip-path:inset(50%)] focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:[clip-path:none] focus-ring"
     href="#main"
   >
-    跳到内容
+    {t("nav.skip")}
   </a>
 
-  <Header siteName={meta.title} count={total} />
+  <Header siteName={site.name} count={total} />
   <Masthead
-    description={meta.description}
+    description={site.description}
     count={total}
     sections={entries.length}
-    updated={meta.updated}
+    updated={site.updated}
   />
 
   <div
@@ -91,10 +92,11 @@ const jsonLd = JSON.stringify({
       <p class="sr-only" data-sr-status role="status" aria-live="polite" aria-atomic="true"></p>
       <div class="mx-auto w-full max-w-[34rem] px-5 pt-8 pb-12" data-empty-state hidden>
         <div class="rounded-card border border-line bg-surface px-5 pt-6 pb-5 text-center shadow-(--shadow-card)">
+          {/* 整句由 search.ts 写入：句子里含被搜索词的位置，拼两半会在换语言时崩 */}
           <p class="m-0 text-lead font-semibold text-ink">
-            没有找到「<span class="wrap-anywhere" data-empty-query></span>」
+            <span class="wrap-anywhere" data-empty-query></span>
           </p>
-          <p class="m-0 mt-1.5 text-note text-ink-3">换个关键词，或从这些分类开始：</p>
+          <p class="m-0 mt-1.5 text-note text-ink-3">{t("empty.hint")}</p>
 
           {/* 建议做成 chip：整块可点，不再挂箭头（两列 justify-between 的箭头会排成错位四列）。 */}
           <div class="mt-4 flex flex-wrap justify-center gap-2">
@@ -112,7 +114,7 @@ const jsonLd = JSON.stringify({
               data-empty-clear
               type="button"
             >
-              清空搜索
+              {t("empty.clear")}
             </button>
           </div>
         </div>
@@ -124,16 +126,22 @@ const jsonLd = JSON.stringify({
   </div>
 
   <Footer
-    siteName={meta.title}
+    siteName={site.name}
     repoUrl={repoUrl}
-    repo={meta.repo}
-    license={meta.license}
+    repo={site.repo}
+    license={site.license}
+    branch={site.branch}
     year={updatedYear}
   />
   <BackTop />
   <p class="hidden print:block page-wrap pt-6 font-mono text-[9pt] text-ink-2">
-    {meta.title} · https://github.com/{meta.repo}
-    {updatedLabel && <> · 更新于 {updatedLabel}</>}
+    {t("page.printFooter", { name: site.name, repoUrl })}
+    {updatedLabel && (
+      <>
+        {t("updated.prefix")}
+        {updatedLabel}
+      </>
+    )}
   </p>
 
   <script>

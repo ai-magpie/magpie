@@ -1,6 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
-import type { Meta, Project, Section, SectionIndex } from "./types.ts";
+import { normalizeConfig } from "./config-schema.ts";
+import type { Config, Section, SectionIndex, SiteData } from "./types.ts";
 import { isRecord } from "./guards.ts";
 
 /**
@@ -18,24 +19,27 @@ export async function readJson(file: string): Promise<unknown> {
   }
 }
 
+/** 顶层必须是对象：后面所有字段访问都以此为前提。 */
+async function readObject(file: string): Promise<Record<string, unknown>> {
+  const value = await readJson(file);
+  if (!isRecord(value)) throw new Error(`${file}: 顶层必须是 JSON 对象`);
+  return value;
+}
+
 /**
- * 加载 data/ 下的全部数据。只负责读取，不做完整校验。
+ * 加载一个站点的全部数据：`config.json` + `data/`。只负责读取与归一化，
+ * 不做完整校验（validateData 才是规则源）。
  *
- * `as Meta` 之类的断言曾把形状正确性完全押给 validateData；现在用 isRecord 做
- * 最小形状收窄（对象才消费），保证即使新入口忘了先校验，也不会拿 null/数组
- * 去取属性。字段级正确性仍由 validateData 担当守卫。
+ * 配置在这里就归一化：渲染端要的是补全默认值、可推导地址的结果；而校验看到
+ * 的仍是同一份对象（归一化会保留未知字段），所以拼写错误不会被吞掉。
  */
-export async function loadProject(root: string): Promise<Project> {
+export async function loadSite(root: string): Promise<SiteData> {
+  const configFile = join(root, "config.json");
+  const rawConfig = await readObject(configFile);
+  const config: Config = normalizeConfig(rawConfig);
+
   const dataDir = join(root, "data");
-
-  const read = async (file: string): Promise<Record<string, unknown>> => {
-    const value = await readJson(file);
-    if (!isRecord(value)) throw new Error(`${file}: 顶层必须是 JSON 对象`);
-    return value;
-  };
-
-  const meta = (await read(join(dataDir, "meta.json"))) as unknown as Meta;
-  const index = (await read(join(dataDir, "sections.json"))) as unknown as SectionIndex;
+  const index = (await readObject(join(dataDir, "sections.json"))) as unknown as SectionIndex;
 
   const sectionDir = join(dataDir, "sections");
   let names: string[];
@@ -48,7 +52,7 @@ export async function loadProject(root: string): Promise<Project> {
 
   /* files 的值与站点侧（src/lib/data.ts）统一为仓库相对 POSIX 路径：
      两端都消费这个字段时不必再猜「绝对还是相对」。读取时用 root 拼回绝对路径，
-     否则 loadProject 会隐式依赖 cwd（调用方传的是绝对 root）。 */
+     否则 loadSite 会隐式依赖 cwd（调用方传的是绝对 root）。 */
   const files = new Map(
     names
       .filter((name) => name.endsWith(".json"))
@@ -63,8 +67,8 @@ export async function loadProject(root: string): Promise<Project> {
   for (const id of order) {
     if (typeof id !== "string") continue;
     const file = files.get(id);
-    if (file) sections.set(id, (await read(join(root, file))) as unknown as Section);
+    if (file) sections.set(id, (await readObject(join(root, file))) as unknown as Section);
   }
 
-  return { meta, index, files, sections };
+  return { config, index, files, sections };
 }

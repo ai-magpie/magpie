@@ -1,8 +1,12 @@
+---
+import { t } from "../lib/i18n.ts";
+---
+
 <button
   class="icon-btn fixed right-5 bottom-5 z-30 size-(--size-backtop) rounded-full border-line-2 bg-surface/88 backdrop-blur-sm [-webkit-backdrop-filter:blur(8px)] no-transparency:bg-surface no-transparency:[-webkit-backdrop-filter:none] no-transparency:backdrop-blur-none cursor-pointer backtop-veil hover:border-accent hover:text-accent after:absolute after:-inset-[4px] after:rounded-full print:hidden max-phone:right-[max(14px,env(safe-area-inset-right))] max-phone:bottom-[calc(14px+env(safe-area-inset-bottom))]"
   data-backtop
   type="button"
-  aria-label="回到顶部"
+  aria-label={t("nav.backToTop")}
 >
   <svg
     class="size-(--size-icon)"

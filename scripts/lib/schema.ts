@@ -1,65 +1,30 @@
 /**
  * 数据校验。纯函数，不碰文件系统，便于单测。
  *
- * 输入是磁盘上读来的 JSON，所以参数类型是 `unknown` 而不是 `Project`：
+ * 输入是磁盘上读来的 JSON，所以参数类型是 `unknown` 而不是 `SiteData`：
  * 校验器的职责正是审问不可信的形状，先断言成合法类型再检查就失去意义了。
+ *
+ * 配置校验不在这里重写：`validateData` 把 `config` 交给 config-schema.ts，
+ * 再把两份报告合并成一份，调用方仍然只有一个入口、一份输出格式。
  */
 
+import { limitsOf, validateConfig } from "./config-schema.ts";
+import { normalizeUrl } from "./format.ts";
 import { isRecord, isText } from "./guards.ts";
-import type { Project, Report } from "./types.ts";
+import type { Report, SiteData } from "./types.ts";
 
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
-const META_FIELDS: readonly string[] = [
-  "title",
-  "tagline",
-  "description",
-  "repo",
-  "license",
-  "contributing"
-];
 const SECTION_FIELDS: readonly string[] = ["id", "title", "description", "intro", "items"];
 const ITEM_FIELDS: readonly string[] = ["name", "url", "description"];
-const META_ALLOWED = new Set<string>([...META_FIELDS, "site", "updated", "seoDescription"]);
-const MAX_ITEM_NAME = 60;
-const MAX_ITEM_DESCRIPTION = 160;
-/* 分类描述的显示宽度上限：卡片头在页面上按单行排布，55 是桌面/手机
-   全视口单行的经验阈值（本日无头浏览器实测：50 宽单行、56 宽在 640px 折行）。 */
-const MAX_SECTION_DISPLAY = 55;
 
 /** 校验入口的输入：字段可能缺失或形状错误，files/sections 由加载器保证存在。
  *  用只读 Map：校验器不修改数据，也让 Map<string, Section> 这类具体类型可直接传入。 */
 export interface ValidationInput {
-  meta?: unknown;
+  /** 归一化后的配置（含未知字段，供拼写检查）；缺省时跳过配置校验。 */
+  config?: unknown;
   index?: unknown;
   files: ReadonlyMap<string, string>;
   sections: ReadonlyMap<string, unknown>;
-}
-
-/**
- * 归一化 URL，用于判重：忽略协议大小写、末尾斜杠与 fragment。
- * 只接受可解析的 https 链接。
- *
- * 返回 null 的两种原因（不可解析 / 非 https）由调用方统一表述为
- * 「必须是可解析的 https 链接」；若要区分提示，可让本函数返回带原因的结果。
- */
-export function normalizeUrl(raw: string): string | null {
-  let url: URL;
-  try {
-    url = new URL(raw);
-  } catch {
-    return null;
-  }
-  if (url.protocol !== "https:" || url.username || url.password) return null;
-
-  const path = url.pathname.replace(/\/+$/, "") || "/";
-  return `${url.protocol}//${url.host.toLowerCase()}${path}${url.search}`;
-}
-
-/** YYYY-MM-DD 且真实存在（排除 2026-02-30 这类日期）。
- *  导出给 sitemap 的 lastmod 兜底复用：同一条规则只写一次，避免两处漂移。 */
-export function isRealDate(value: string): boolean {
-  const date = new Date(`${value}T00:00:00Z`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
 /**
@@ -76,33 +41,12 @@ export function displayWidth(text: string): number {
   return width;
 }
 
-export function validateData({ meta, index, files, sections }: ValidationInput): Report {
-  const errors: string[] = [];
-  const warnings: string[] = [];
-
-  if (!isRecord(meta)) {
-    errors.push("data/meta.json 必须是一个 JSON 对象");
-  } else {
-    for (const field of META_FIELDS) {
-      if (!isText(meta[field])) errors.push(`data/meta.json 缺少非空字段 "${field}"`);
-    }
-    if (meta.site !== undefined && (!isText(meta.site) || !normalizeUrl(meta.site))) {
-      errors.push('data/meta.json 的 "site" 必须是可解析的 https 链接');
-    }
-    if (meta.seoDescription !== undefined && !isText(meta.seoDescription)) {
-      errors.push('data/meta.json 的 "seoDescription" 必须是非空字符串');
-    }
-    if (meta.updated !== undefined) {
-      const updated = meta.updated;
-      const valid = isText(updated) && /^\d{4}-\d{2}-\d{2}$/.test(updated) && isRealDate(updated);
-      if (!valid) errors.push('data/meta.json 的 "updated" 必须是真实存在的 YYYY-MM-DD 日期');
-    }
-    for (const key of Object.keys(meta)) {
-      if (!META_ALLOWED.has(key)) {
-        warnings.push(`data/meta.json 含未被识别的字段 "${key}"，将被忽略`);
-      }
-    }
-  }
+export function validateData({ config, index, files, sections }: ValidationInput): Report {
+  /* 配置与内容共用一份报告：调用方（build / validate / 页面）只需处理一种输出。 */
+  const configReport = validateConfig(config);
+  const errors: string[] = [...configReport.errors];
+  const warnings: string[] = [...configReport.warnings];
+  const limits = limitsOf(config);
 
   if (!isRecord(index) || !Array.isArray(index.sections)) {
     errors.push('data/sections.json 必须包含 "sections" 数组');
@@ -165,9 +109,9 @@ export function validateData({ meta, index, files, sections }: ValidationInput):
       errors.push(`${at} 缺少非空字段 "description"`);
     } else {
       const width = displayWidth(section.description);
-      if (width > MAX_SECTION_DISPLAY) {
+      if (width > limits.sectionDescription) {
         warnings.push(
-          `${at} 的分类描述显示宽度约 ${Math.round(width)}，超过 ${MAX_SECTION_DISPLAY}（卡片头按单行排布，超宽会折行）`
+          `${at} 的分类描述显示宽度约 ${Math.round(width)}，超过 ${limits.sectionDescription}（卡片头按单行排布，超宽会折行）`
         );
       }
     }
@@ -201,11 +145,11 @@ export function validateData({ meta, index, files, sections }: ValidationInput):
           warnings.push(`${where} 含未被识别的字段 "${key}"，将被忽略`);
         }
       }
-      if (isText(item.name) && item.name.length > MAX_ITEM_NAME) {
-        warnings.push(`${where} 名称超过 ${MAX_ITEM_NAME} 字符`);
+      if (isText(item.name) && item.name.length > limits.itemName) {
+        warnings.push(`${where} 名称超过 ${limits.itemName} 字符`);
       }
-      if (isText(item.description) && item.description.length > MAX_ITEM_DESCRIPTION) {
-        warnings.push(`${where} 描述超过 ${MAX_ITEM_DESCRIPTION} 字符`);
+      if (isText(item.description) && item.description.length > limits.itemDescription) {
+        warnings.push(`${where} 描述超过 ${limits.itemDescription} 字符`);
       }
       if (!isText(item.url)) return;
 
@@ -229,7 +173,7 @@ export function validateData({ meta, index, files, sections }: ValidationInput):
  * 校验并打印报告；有错误时打印并以非零码退出进程。
  * 供各入口脚本（build）复用，保证提示一致。
  */
-export function validateOrExit(project: Project, what: string): void {
+export function validateOrExit(project: SiteData, what: string): void {
   const report = validateData(project);
 
   if (report.errors.length > 0) {

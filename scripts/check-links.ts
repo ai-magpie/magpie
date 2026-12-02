@@ -2,7 +2,7 @@
 import { setDefaultResultOrder } from "node:dns";
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { loadProject } from "./lib/io.ts";
+import { loadSite } from "./lib/io.ts";
 import { classifyStatus, collectUrls, isKnownRestricted, type LinkKind } from "./lib/links.ts";
 import { formatReport, validateData } from "./lib/schema.ts";
 
@@ -27,8 +27,6 @@ const TIMEOUT_MS = clamp(
   60_000,
   15_000
 );
-const USER_AGENT =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 MagpieLinkCheck/1.0";
 
 /** 单个外链的检查结果；known 在收集完以后按已知受限清单回填。 */
 interface LinkResult {
@@ -71,7 +69,11 @@ async function loadKnownHosts(): Promise<Map<string, string>> {
   return hosts;
 }
 
-const project = await loadProject(root);
+const project = await loadSite(root);
+
+/* UA 尾巴带站点 slug：外链方的日志里能分清是哪个清单在巡检，不必每换一个站改源码。 */
+const USER_AGENT = `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 ${project.config.site.slug}LinkCheck/1.0`;
+
 const report = validateData(project);
 
 if (report.errors.length > 0) {

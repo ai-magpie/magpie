@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import { resolve } from "node:path";
-import { loadProject } from "./lib/io.ts";
+import { loadSite } from "./lib/io.ts";
 import { formatReport, validateData } from "./lib/schema.ts";
 
 const root = resolve(import.meta.dirname, "..");
-const project = await loadProject(root);
+const project = await loadSite(root);
 const report = validateData(project);
 
 if (report.errors.length > 0 || report.warnings.length > 0) {

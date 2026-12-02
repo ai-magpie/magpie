@@ -1,3 +1,4 @@
+import { SITE } from "../lib/config.ts";
 import { $ } from "./dom.ts";
 
 /**
@@ -8,7 +9,7 @@ import { $ } from "./dom.ts";
 export function initLayout(): void {
   const hdr = $<HTMLElement>("[data-hdr]");
   if (!hdr) {
-    console.warn("[magpie] 缺少 [data-hdr]，头部高度将使用 CSS 默认值");
+    console.warn(`[${SITE.slug}] 缺少 [data-hdr]，头部高度将使用 CSS 默认值`);
     return;
   }
 

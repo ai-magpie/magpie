@@ -1,4 +1,6 @@
-/* Magpie · 设计 token（唯一数值来源）；机制见 base / utilities / components。 */
+/* 设计 token（唯一数值来源）；机制见 base / utilities / components。
+   身份色 --color-bg / --color-accent 仍在本文件：P1 会改为由 config.json 的 brand 生成，
+   当前 --color-bg 与 THEMES.metaColor 由 theme.test.ts 钉住一致。 */
 
 @theme {
   --font-sans:

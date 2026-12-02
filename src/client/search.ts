@@ -1,3 +1,5 @@
+import { SITE } from "../lib/config.ts";
+import { t } from "../lib/i18n.ts";
 import { siteCatalog } from "./catalog.ts";
 import { $, $$, rafThrottle, scrollPadding, setState } from "./dom.ts";
 import { scrollWindowTo } from "./scroll.ts";
@@ -36,7 +38,7 @@ export interface SearchOptions {
 export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOptions = {}): void {
   const input = $<HTMLInputElement>("[data-search-input]");
   if (!input) {
-    console.warn("[magpie] 缺少 [data-search-input]，搜索未启用");
+    console.warn(`[${SITE.slug}] 缺少 [data-search-input]，搜索未启用`);
     return;
   }
 
@@ -197,7 +199,7 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
       if (badge) badge.textContent = filtering ? String(count) : (badge.dataset.all ?? "");
       /* 可见徽章 aria-hidden（窄屏还会 display:none）：读屏读的是这份 sr-only 计数，必须同步。 */
       const sr = railSr.get(link);
-      if (sr) sr.textContent = ` ${count} 个工具`;
+      if (sr) sr.textContent = ` ${t("count.tools", { count })}`;
     }
   };
 
@@ -208,12 +210,13 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
     shownSections: number;
   }): void => {
     const { raw, filtering, shownRows, shownSections } = params;
-    onInfo(raw ? `匹配 ${shownRows} 个工具 · ${shownSections} 个分类` : "");
+    onInfo(raw ? t("search.match", { rows: shownRows, sections: shownSections }) : "");
 
     if (empty) empty.hidden = !(filtering && shownRows === 0);
     setState(wrap, "empty", filtering && shownSections === 0);
-    if (filtering && shownRows === 0 && emptyQuery && emptyQuery.textContent !== raw) {
-      emptyQuery.textContent = raw;
+    if (filtering && shownRows === 0 && emptyQuery) {
+      const message = t("empty.query", { query: raw });
+      if (emptyQuery.textContent !== message) emptyQuery.textContent = message;
     }
   };
 
@@ -223,8 +226,9 @@ export function initSearch({ onInfo = () => {}, onApplied = () => {} }: SearchOp
     announceTimer = setTimeout(() => {
       if (!status) return;
       status.textContent = raw
-        ? `匹配 ${shownRows} 个工具，${shownSections} 个分类${shownRows ? "" : "，按 Esc 清空搜索"}`
-        : `显示全部 ${rowState.length} 个工具`;
+        ? t("search.announce", { rows: shownRows, sections: shownSections }) +
+          (shownRows ? "" : t("search.announceHint"))
+        : t("search.announceAll", { rows: rowState.length });
     }, 320);
   };
 

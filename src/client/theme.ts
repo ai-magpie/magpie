@@ -6,6 +6,7 @@ import {
   themeById,
   type ThemeMode
 } from "../lib/theme.ts";
+import { t } from "../lib/i18n.ts";
 
 function writeStored(value: string | null): void {
   try {
@@ -48,7 +49,7 @@ export function initTheme(): void {
     const theme = themeById(effective());
     if (theme.metaColor) for (const meta of metas) meta.content = theme.metaColor;
     const current = mode();
-    if (toggle) toggle.setAttribute("aria-label", `切换主题（当前：${labelOf(current)}）`);
+    if (toggle) toggle.setAttribute("aria-label", t("nav.toggleTheme", { mode: labelOf(current) }));
     for (const icon of icons) {
       icon.classList.toggle("hidden", icon.dataset.themeIcon !== current);
     }
@@ -68,7 +69,7 @@ export function initTheme(): void {
     else root.dataset.theme = value;
     writeStored(value === "system" ? null : value);
     apply();
-    if (live) live.textContent = `主题：${labelOf(mode())}`;
+    if (live) live.textContent = t("theme.announce", { mode: labelOf(mode()) });
   };
 
   toggle?.addEventListener("click", () => {
