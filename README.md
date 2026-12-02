@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 176 个工具 · 数据更新 2026-11-29
+收录 177 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -262,6 +262,7 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 - [Gamma](https://gamma.app/) — 用提示词生成演示文稿、文档与网页，支持模板与品牌样式。
 - [Canva](https://www.canva.com/) — 在线设计平台，内置文生图、抠图与版式生成等 AI 能力。
 - [Manus](https://manus.im/) — 通用 Agent 产品，可分解任务并调用工具完成多步工作。
+- [Orkas](https://orkas.ai/?lang=zh) — 开源、本地优先的桌面 AI 工作台，可协调多个智能体，把项目资料整理成调研简报、文档等交付物。
 - [Genspark](https://www.genspark.ai/) — 通用 Agent 与搜索产品，可生成报告、幻灯片与网页。
 - [Granola](https://www.granola.ai/) — 面向会议的 AI 笔记工具，结合本地音频与手写笔记生成纪要。
 - [Otter](https://otter.ai/) — 会议转写与纪要工具，支持实时字幕与行动项提取。

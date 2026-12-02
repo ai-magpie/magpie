@@ -29,6 +29,11 @@
       "description": "通用 Agent 产品，可分解任务并调用工具完成多步工作。"
     },
     {
+      "name": "Orkas",
+      "url": "https://orkas.ai/?lang=zh",
+      "description": "开源、本地优先的桌面 AI 工作台，可协调多个智能体，把项目资料整理成调研简报、文档等交付物。"
+    },
+    {
       "name": "Genspark",
       "url": "https://www.genspark.ai/",
       "description": "通用 Agent 与搜索产品，可生成报告、幻灯片与网页。"
