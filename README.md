@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 197 个工具 · 数据更新 2026-11-29
+收录 205 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -36,31 +36,39 @@
 
 语言与多模态基座模型家族，按厂商收录官方入口，不追具体版本号。
 
-- [OpenAI GPT](https://platform.openai.com/docs/models) — 覆盖通用对话、推理与多模态的模型家族，API 与 ChatGPT 同源。
-- [Anthropic Claude](https://docs.anthropic.com/en/docs/about-claude/models/overview) — 长上下文与工具调用见长，在编程和长程 Agent 任务中使用广泛。
+- [OpenAI GPT](https://openai.com/) — 覆盖通用对话、推理与多模态的模型家族，API 与 ChatGPT 同源。
+- [Anthropic Claude](https://www.anthropic.com/claude) — 长上下文与工具调用见长，在编程和长程 Agent 任务中使用广泛。
 - [Google Gemini](https://deepmind.google/models/gemini/) — 原生多模态模型家族，支持超长上下文与图像、音频、视频输入。
 - [Meta Llama](https://www.llama.com/models/) — 开源权重模型家族，社区微调与本地部署生态丰富。
-- [xAI Grok](https://docs.x.ai/developers/models) — 强调实时信息与推理的模型家族，提供 API 与消费级产品。
+- [xAI Grok](https://x.ai/) — 强调实时信息与推理的模型家族，提供 API 与消费级产品。
 - [Amazon Nova](https://aws.amazon.com/ai/generative-ai/nova/) — AWS 自研的模型家族，覆盖文本、图像与视频，分档提供从轻量到前沿的能力。
 - [Microsoft Phi](https://azure.microsoft.com/en-us/products/phi) — 微软的小参数模型家族，主打推理能力与端侧、边缘部署，多数开源权重。
 - [NVIDIA Nemotron](https://developer.nvidia.com/nemotron) — 英伟达的开放模型家族，围绕推理与合成数据训练，可在 NIM 上直接部署。
-- [Cohere Command](https://docs.cohere.com/docs/models) — 面向企业的模型家族，主打私有化部署、检索增强与多语言，兼顾嵌入与重排。
+- [Cohere Command](https://cohere.com/) — 面向企业的模型家族，主打私有化部署、检索增强与多语言，兼顾嵌入与重排。
 - [Ai2 OLMo](https://allenai.org/olmo) — 完全开放的模型家族，权重、训练数据与代码一并公开，面向可复现的研究。
-- [Mistral](https://docs.mistral.ai/models/) — 欧洲厂商，提供开源权重与商用模型，覆盖文本、代码与多模态。
+- [Mistral](https://mistral.ai/) — 欧洲厂商，提供开源权重与商用模型，覆盖文本、代码与多模态。
 - [Aleph Alpha](https://aleph-alpha.com/) — 德国厂商，主打主权 AI 与可审计的本地化部署，服务欧洲公共部门与企业。
 - [TII Falcon](https://falconllm.tii.ae/) — 阿联酋 TII 的开放权重家族，覆盖语言与多模态，是中东地区的代表模型。
-- [DeepSeek](https://api-docs.deepseek.com/) — 开源权重模型，分 Pro 与 Flash 两档，长上下文与代码能力突出。
+- [DeepSeek](https://www.deepseek.com/) — 开源权重模型，分 Pro 与 Flash 两档，长上下文与代码能力突出。
 - [阿里 Qwen](https://qwen.ai/) — 多尺寸开源权重家族，兼有闭源旗舰，中英文与代码场景覆盖广。
-- [Moonshot Kimi](https://platform.moonshot.ai/docs) — 长上下文与 Agent 能力见长，提供 API 与办公场景产品。
-- [Z.ai GLM](https://docs.z.ai/) — 智谱的 GLM 家族，以开源权重和 Agent 场景为主，提供 API 服务。
-- [MiniMax](https://platform.minimax.cn/docs/guides/models-intro) — 文本、语音与视频多模态模型，提供面向开发者的 API。
 - [ByteDance Seed](https://seed.bytedance.com/) — 字节跳动的模型品牌，豆包系列覆盖文本、图像与视频生成。
 - [腾讯 Hunyuan](https://hunyuan.tencent.com/) — 腾讯自研模型家族，覆盖文本、多模态与 3D 生成，同时支撑元宝等自有产品。
 - [百度 ERNIE](https://ernie.baidu.com/) — 百度自研模型家族，中文理解与搜索增强见长，芯片到应用全栈自研。
-- [阶跃星辰 Step](https://platform.stepfun.com/docs) — 阶跃星辰的模型家族，语言、视觉与语音多模态并重，端侧与 Agent 场景见长。
-- [小米 MiMo](https://github.com/XiaomiMiMo) — 小米的开源权重模型家族，主打推理能力，模型与训练方法公开。
+- [华为 Pangu](https://www.huaweicloud.com/product/pangu.html) — 华为云的自研模型家族，主打行业落地，覆盖矿山、气象、制造等场景。
+- [Z.ai GLM](https://z.ai/) — 智谱的 GLM 家族，以开源权重和 Agent 场景为主，提供 API 服务。
+- [Moonshot Kimi](https://www.kimi.com/) — 长上下文与 Agent 能力见长，提供 API 与办公场景产品。
+- [MiniMax](https://www.minimaxi.com/) — 文本、语音与视频多模态模型，提供面向开发者的 API。
+- [阶跃星辰 Step](https://www.stepfun.com/) — 阶跃星辰的模型家族，语言、视觉与语音多模态并重，端侧与 Agent 场景见长。
+- [小米 MiMo](https://mimo.xiaomi.com/) — 小米的开源权重模型家族，主打推理能力，模型与训练方法公开。
+- [商汤 SenseNova](https://www.sensetime.com/cn) — 商汤的日日新模型家族，语言与多模态并重，面向政企与行业场景。
+- [讯飞星火 Spark](https://xinghuo.xfyun.cn/) — 科大讯飞的自研模型家族，语音与中文理解见长，教育与医疗落地多。
+- [百川 Baichuan](https://www.baichuan-ai.com/) — 百川智能的模型家族，开源权重与医疗垂类并重，以中文场景为主。
+- [零一万物 Yi](https://www.lingyiwanwu.com/) — 零一万物的大模型家族，开源权重与中文能力见长，转向企业场景。
+- [美团 LongCat](https://longcat.chat/) — 美团的开放权重模型家族，以 MoE 架构主打推理效率，面向 Agent 场景。
+- [面壁 MiniCPM](https://www.modelbest.cn/) — 面壁智能的端侧小模型家族，主打低算力设备上的多模态能力。
+- [上海 AI Lab InternLM](https://internlm.intern-ai.org.cn/) — 上海人工智能实验室的开源家族，书生系列覆盖语言与多模态，学术生态活跃。
 - [Naver HyperCLOVA X](https://clova.ai/hyperclova) — 韩国 Naver 的模型家族，韩语与本地文化理解见长，提供企业级 API。
-- [LG EXAONE](https://docs.exaone.ai) — LG AI 研究院的模型家族，韩英双语并重，开源权重与 API 平台并行。
+- [LG EXAONE](https://www.lgresearch.ai/) — LG AI 研究院的模型家族，韩英双语并重，开源权重与 API 平台并行。
 - [NTT tsuzumi](https://www.rd.ntt/e/research/LLM_tsuzumi.html) — 日本 NTT 的轻量模型家族，主打日语能力与低算力、本地化部署。
 - [Sarvam](https://www.sarvam.ai/) — 印度全栈 AI 平台，覆盖印度多语言语音与文本模型，主打本地化。
 
@@ -242,21 +250,21 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 
 ## AI 搜索
 
-带引用的 AI 搜索引擎，以及面向 Agent 的搜索与抓取 API。
+收录 AI 搜索引擎，以及面向 Agent 的搜索与抓取 API。
 
-- [Perplexity](https://www.perplexity.ai/) — 带引用的 AI 搜索引擎，自建索引，提供消费级产品与 Agent API（Sonar 的后继）。
-- [Google AI Mode](https://www.google.com/) — Google 内置的 AI 搜索模式，Gemini 驱动，生成带引用的综合答案。
-- [秘塔 AI 搜索](https://metaso.cn/) — 自研 MetaLLM 的国产 AI 搜索，学术与文库检索见长，自动生成大纲与脑图。
-- [天工 AI 搜索](https://www.tiangong.cn/) — 昆仑万维出品的国产 AI 搜索，国内最早一批，无广告、结果溯源。
-- [纳米AI](https://www.n.cn/) — 360 出品的超级搜索智能体，聚合 16 家模型，从搜索直达报告、PPT 等交付物。
-- [Kagi](https://kagi.com/) — 订阅制付费无广告搜索引擎，无跟踪，结果可个性化定制，提供 API。
-- [Exa](https://exa.ai/) — 面向 AI 的语义搜索 API，按含义而非关键词检索，返回可直接使用的页面正文。
-- [Tavily](https://tavily.com/) — 为 Agent 设计的搜索 API，返回整合好的带引用结果，LangChain 生态常用。
-- [Brave Search API](https://brave.com/search/api/) — 独立索引的搜索 API，适合替代通用搜索引擎接口。
-- [SerpAPI](https://serpapi.com/) — 把 Google/Bing 等搜索结果页转为结构化 JSON 的 API。
-- [Jina AI](https://jina.ai/) — 网页读取、搜索与向量化 API，常用于 RAG 数据准备。
-- [Firecrawl](https://www.firecrawl.dev/) — 抓取网页并转换为干净 Markdown 的 API，适合喂给 LLM。
-- [Context7](https://context7.com/) — 为编程助手提供最新版本文档与代码示例的检索服务，可经 MCP Server 接入。
+- [Perplexity](https://www.perplexity.ai/) — 带引用的 AI 搜索引擎，自建索引，消费级产品之外提供面向开发者的 Agent API。
+- [Google AI Mode](https://www.google.com/) — Google 搜索内置的对话式 AI 模式，直接生成带引用的答案，可生成图表等交互界面。
+- [秘塔 AI 搜索](https://metaso.cn/) — 自研 MetaLLM 的国产 AI 搜索，无广告，学术与文库检索见长，结果可转为大纲与脑图。
+- [天工 AI 搜索](https://www.tiangong.cn/) — 昆仑万维出品的国产 AI 搜索（2023 年国内首发），无广告、信源可追溯，后扩展为超级 AI 助手。
+- [纳米AI](https://www.n.cn/) — 360 出品的超级搜索智能体，聚合 16 家模型与 MCP 工具，从搜索直达报告、PPT 等交付物。
+- [Kagi](https://kagi.com/) — 订阅制无广告无跟踪的搜索引擎，结果可深度个性化定制（屏蔽/加权站点），提供 API。
+- [Exa](https://exa.ai/) — 为 AI 而建的语义搜索 API，按含义而非关键词检索，单次调用返回正文与关键片段。
+- [Tavily](https://tavily.com/) — 为 Agent 设计的搜索 API，返回整合好的带引用结果，LangChain 生态最常用，附 CLI 与 MCP。
+- [Brave Search API](https://brave.com/search/api/) — 独立索引（不依赖 Google/Bing）的搜索 API，企业可选零数据保留，隐私合规见长。
+- [SerpAPI](https://serpapi.com/) — 实时抓取 Google/Bing 等搜索结果页并转为结构化 JSON 的 API，覆盖 SERP 各类模块。
+- [Jina AI](https://jina.ai/) — 一个密钥打通网页读取（URL 转 Markdown）、搜索、向量与重排的 API，RAG 数据准备常用。
+- [Firecrawl](https://www.firecrawl.dev/) — 网页抓取与转换 API，真实浏览器渲染，JS 重、登录墙页面也能输出干净 Markdown 或结构化数据。
+- [Context7](https://context7.com/) — Upstash 开源的编程文档检索服务，按库与版本返回最新文档和代码示例，MCP/CLI 可接入。
 
 ## 知识库与 RAG
 

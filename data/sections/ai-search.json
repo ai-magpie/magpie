@@ -1,72 +1,72 @@
 {
   "id": "ai-search",
   "title": "AI 搜索",
-  "description": "带引用的 AI 搜索引擎，以及面向 Agent 的搜索与抓取 API。",
+  "description": "收录 AI 搜索引擎，以及面向 Agent 的搜索与抓取 API。",
   "items": [
     {
       "name": "Perplexity",
       "url": "https://www.perplexity.ai/",
-      "description": "带引用的 AI 搜索引擎，自建索引，提供消费级产品与 Agent API（Sonar 的后继）。"
+      "description": "带引用的 AI 搜索引擎，自建索引，消费级产品之外提供面向开发者的 Agent API。"
     },
     {
       "name": "Google AI Mode",
       "url": "https://www.google.com/",
-      "description": "Google 内置的 AI 搜索模式，Gemini 驱动，生成带引用的综合答案。"
+      "description": "Google 搜索内置的对话式 AI 模式，直接生成带引用的答案，可生成图表等交互界面。"
     },
     {
       "name": "秘塔 AI 搜索",
       "url": "https://metaso.cn/",
-      "description": "自研 MetaLLM 的国产 AI 搜索，学术与文库检索见长，自动生成大纲与脑图。"
+      "description": "自研 MetaLLM 的国产 AI 搜索，无广告，学术与文库检索见长，结果可转为大纲与脑图。"
     },
     {
       "name": "天工 AI 搜索",
       "url": "https://www.tiangong.cn/",
-      "description": "昆仑万维出品的国产 AI 搜索，国内最早一批，无广告、结果溯源。"
+      "description": "昆仑万维出品的国产 AI 搜索（2023 年国内首发），无广告、信源可追溯，后扩展为超级 AI 助手。"
     },
     {
       "name": "纳米AI",
       "url": "https://www.n.cn/",
-      "description": "360 出品的超级搜索智能体，聚合 16 家模型，从搜索直达报告、PPT 等交付物。"
+      "description": "360 出品的超级搜索智能体，聚合 16 家模型与 MCP 工具，从搜索直达报告、PPT 等交付物。"
     },
     {
       "name": "Kagi",
       "url": "https://kagi.com/",
-      "description": "订阅制付费无广告搜索引擎，无跟踪，结果可个性化定制，提供 API。"
+      "description": "订阅制无广告无跟踪的搜索引擎，结果可深度个性化定制（屏蔽/加权站点），提供 API。"
     },
     {
       "name": "Exa",
       "url": "https://exa.ai/",
-      "description": "面向 AI 的语义搜索 API，按含义而非关键词检索，返回可直接使用的页面正文。"
+      "description": "为 AI 而建的语义搜索 API，按含义而非关键词检索，单次调用返回正文与关键片段。"
     },
     {
       "name": "Tavily",
       "url": "https://tavily.com/",
-      "description": "为 Agent 设计的搜索 API，返回整合好的带引用结果，LangChain 生态常用。"
+      "description": "为 Agent 设计的搜索 API，返回整合好的带引用结果，LangChain 生态最常用，附 CLI 与 MCP。"
     },
     {
       "name": "Brave Search API",
       "url": "https://brave.com/search/api/",
-      "description": "独立索引的搜索 API，适合替代通用搜索引擎接口。"
+      "description": "独立索引（不依赖 Google/Bing）的搜索 API，企业可选零数据保留，隐私合规见长。"
     },
     {
       "name": "SerpAPI",
       "url": "https://serpapi.com/",
-      "description": "把 Google/Bing 等搜索结果页转为结构化 JSON 的 API。"
+      "description": "实时抓取 Google/Bing 等搜索结果页并转为结构化 JSON 的 API，覆盖 SERP 各类模块。"
     },
     {
       "name": "Jina AI",
       "url": "https://jina.ai/",
-      "description": "网页读取、搜索与向量化 API，常用于 RAG 数据准备。"
+      "description": "一个密钥打通网页读取（URL 转 Markdown）、搜索、向量与重排的 API，RAG 数据准备常用。"
     },
     {
       "name": "Firecrawl",
       "url": "https://www.firecrawl.dev/",
-      "description": "抓取网页并转换为干净 Markdown 的 API，适合喂给 LLM。"
+      "description": "网页抓取与转换 API，真实浏览器渲染，JS 重、登录墙页面也能输出干净 Markdown 或结构化数据。"
     },
     {
       "name": "Context7",
       "url": "https://context7.com/",
-      "description": "为编程助手提供最新版本文档与代码示例的检索服务，可经 MCP Server 接入。"
+      "description": "Upstash 开源的编程文档检索服务，按库与版本返回最新文档和代码示例，MCP/CLI 可接入。"
     }
   ]
 }
