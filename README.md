@@ -244,19 +244,19 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 
 带引用的 AI 搜索引擎，以及面向 Agent 的搜索与抓取 API。
 
-- [Perplexity](https://www.perplexity.ai/) — 带引用的 AI 搜索与答案引擎，提供消费级产品与 Sonar API。
+- [Perplexity](https://www.perplexity.ai/) — 带引用的 AI 搜索引擎，自建索引，提供消费级产品与 Agent API（Sonar 的后继）。
 - [Google AI Mode](https://www.google.com/) — Google 内置的 AI 搜索模式，Gemini 驱动，生成带引用的综合答案。
-- [秘塔 AI 搜索](https://metaso.cn/) — 国产无广告 AI 搜索，学术中文信源见长，可生成大纲与脑图。
-- [天工 AI 搜索](https://www.tiangong.cn/) — 昆仑万维出品的国产 AI 搜索，无广告、结果溯源。
-- [纳米 AI 搜索](https://www.n.cn/) — 360 出品的多模型聚合 AI 搜索，一次提问多个模型作答。
-- [Exa](https://exa.ai/) — 面向 AI 的语义搜索 API，支持按内容与链接检索。
-- [Tavily](https://tavily.com/) — 为 Agent 设计的搜索 API，返回可直接使用的结果摘要。
+- [秘塔 AI 搜索](https://metaso.cn/) — 自研 MetaLLM 的国产 AI 搜索，学术与文库检索见长，自动生成大纲与脑图。
+- [天工 AI 搜索](https://www.tiangong.cn/) — 昆仑万维出品的国产 AI 搜索，国内最早一批，无广告、结果溯源。
+- [纳米AI](https://www.n.cn/) — 360 出品的超级搜索智能体，聚合 16 家模型，从搜索直达报告、PPT 等交付物。
+- [Kagi](https://kagi.com/) — 订阅制付费无广告搜索引擎，无跟踪，结果可个性化定制，提供 API。
+- [Exa](https://exa.ai/) — 面向 AI 的语义搜索 API，按含义而非关键词检索，返回可直接使用的页面正文。
+- [Tavily](https://tavily.com/) — 为 Agent 设计的搜索 API，返回整合好的带引用结果，LangChain 生态常用。
 - [Brave Search API](https://brave.com/search/api/) — 独立索引的搜索 API，适合替代通用搜索引擎接口。
-- [Jina AI](https://jina.ai/) — 网页读取、搜索与向量化工具，常用于 RAG 数据准备。
-- [Firecrawl](https://www.firecrawl.dev/) — 抓取网页并转换为 Markdown 的 API，适合喂给 LLM。
-- [Kagi](https://kagi.com/) — 付费无广告搜索引擎，提供 API 与可定制结果。
-- [Context7](https://context7.com/) — 为编程助手提供最新文档与代码示例的检索服务，可经 MCP Server 接入。
-- [SerpAPI](https://serpapi.com/) — 把 Google/Bing 等搜索结果转为结构化 JSON 的 API，适合程序化抓取。
+- [SerpAPI](https://serpapi.com/) — 把 Google/Bing 等搜索结果页转为结构化 JSON 的 API。
+- [Jina AI](https://jina.ai/) — 网页读取、搜索与向量化 API，常用于 RAG 数据准备。
+- [Firecrawl](https://www.firecrawl.dev/) — 抓取网页并转换为干净 Markdown 的 API，适合喂给 LLM。
+- [Context7](https://context7.com/) — 为编程助手提供最新版本文档与代码示例的检索服务，可经 MCP Server 接入。
 
 ## 知识库与 RAG
 
