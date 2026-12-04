@@ -39,6 +39,11 @@
       "description": "通用 Agent 与搜索产品，可生成报告、幻灯片与网页。"
     },
     {
+      "name": "Perplexity",
+      "url": "https://perplexity.ai/",
+      "description": "AI 搜索与调研助手，Deep Research 覆盖办公调研场景。"
+    },
+    {
       "name": "Granola",
       "url": "https://www.granola.ai/",
       "description": "面向会议的 AI 笔记工具，结合本地音频与手写笔记生成纪要。"
@@ -47,6 +52,11 @@
       "name": "Otter",
       "url": "https://otter.ai/",
       "description": "会议转写与纪要工具，支持实时字幕与行动项提取。"
+    },
+    {
+      "name": "Fathom",
+      "url": "https://fathom.video/",
+      "description": "AI 会议记录工具，免费档慷慨，纪要与行动项提取见长。"
     },
     {
       "name": "Microsoft 365 Copilot",

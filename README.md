@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 224 个工具 · 数据更新 2026-11-29
+收录 247 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -92,16 +92,18 @@
 
 - [OpenAI Sora](https://openai.com/sora) — 面向镜头叙事与物理一致性的视频生成产品，支持原生音频与故事板。
 - [Google Veo](https://deepmind.google/models/veo/) — 原生音视频生成，强调镜头控制与画面一致性。
-- [快手 Kling](https://klingai.com/) — 支持较长时长、多模态参考与镜头控制，面向创作者。
+- [快手 Kling](https://kling.ai/) — 支持较长时长、多模态参考与镜头控制，面向创作者，中文站为 klingai.com。
 - [ByteDance Seedance](https://seed.bytedance.com/en/seedance) — 支持文、图、音、视频混合参考，强调运动与主体一致性。
 - [阿里 Wan](https://wan.video/) — 开源权重与托管服务并行，覆盖文生视频与图生视频。
 - [MiniMax Hailuo](https://hailuoai.video/) — 人物表演与镜头运动见长，提供网页端与 API。
 - [Runway](https://runwayml.com/) — 面向影视与广告的创作套件，含生成、编辑与后期工具。
 - [Luma Dream Machine](https://lumalabs.ai/dream-machine) — 快速迭代的视频生成产品，强调自然运镜与一致角色。
 - [Pika](https://pika.art/) — 轻量特效与短视频生成，适合社交媒体内容。
+- [即梦 AI](https://jimeng.jianying.com/) — 字节跳动的 AIGC 创作平台，文生视频居国内第一梯队。
+- [PixVerse](https://pixverse.ai/) — 自研视频生成模型，提供网页端与 API，为国际市场常用选择。
 - [Lightricks LTX](https://huggingface.co/Lightricks/LTX-Video) — 开源权重视频模型，产品站为 ltx.studio，支持较快生成与本地部署。
 - [腾讯 HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) — 开源权重视频生成模型，支持本地推理与二次开发。
-- [Genmo Mochi](https://github.com/genmoai/mochi) — 开源权重视频模型，适合研究与自部署实验。
+- [Genmo Mochi](https://github.com/genmoai/mochi) — 开源权重视频模型的研究预览，更新放缓，适合自部署实验。
 
 ## 图像生成模型
 
@@ -115,6 +117,7 @@
 - [Ideogram](https://ideogram.ai/) — 以文字排版和海报生成为特色的图像模型。
 - [Adobe Firefly](https://www.adobe.com/products/firefly.html) — 集成在 Adobe 创意工具中的生成模型，强调商用授权与素材工作流。
 - [Krea](https://www.krea.ai/) — 面向创作者的实时生成与放大工具，支持风格参考与局部编辑。
+- [Leonardo](https://leonardo.ai/) — 主流 AI 图像平台之一，已被 Canva 收购，擅长资产与工作流。
 - [FLUX](https://bfl.ai/) — Black Forest Labs 的图像模型家族，开源权重与托管 API 并行。
 - [Stable Diffusion](https://stability.ai/) — Stability AI 的开源权重图像模型，社区微调与工具链成熟。
 - [Qwen-Image](https://github.com/QwenLM/Qwen-Image) — 阿里通义的开源图像模型，中文文字渲染与图像编辑见长。
@@ -133,7 +136,8 @@
 - [OpenAI Audio](https://platform.openai.com/docs/guides/audio) — OpenAI 的音频接口总览，覆盖语音合成、转写与实时对话。
 - [Whisper](https://github.com/openai/whisper) — OpenAI 开源的语音识别模型，可本地部署与微调。
 - [Suno](https://suno.com/) — 文生音乐平台，可生成含人声与编曲的完整歌曲。
-- [Udio](https://www.udio.com/) — 文生音乐平台，强调编曲质量与分段续写。
+- [Udio](https://www.udio.com/) — 文生音乐平台，已与环球、华纳达成授权和解，将转型为授权曲库新平台。
+- [Riffusion](https://riffusion.com/) — 文生音乐平台，自研 FUZZ 模型为 Suno 之外的热门选择。
 - [Stable Audio](https://stableaudio.com/) — Stability AI 的音频生成模型，支持音效与音乐片段。
 - [Lyria](https://deepmind.google/models/lyria/) — Google 的音乐生成模型家族，面向配乐与音效生成。
 
@@ -163,6 +167,9 @@
 - [Groq](https://groq.com/) — 自研 LPU 推理硬件，主打低延迟的文本与语音模型服务。
 - [Cerebras](https://www.cerebras.ai/) — 晶圆级芯片推理，适合超高速生成场景。
 - [Baseten](https://www.baseten.co/) — 模型部署与推理平台，支持自定义模型与自动扩缩容。
+- [Modal](https://modal.com/) — Serverless GPU 平台，适合推理与训练的无服务器部署。
+- [SambaNova](https://sambanova.ai/) — 自研 RDU 芯片的低延迟推理服务商。
+- [NVIDIA NIM](https://www.nvidia.com/en-us/ai/) — NVIDIA 的推理微服务与 GPU 云，依托 CUDA 生态自托管模型。
 - [Replicate](https://replicate.com/) — 以社区模型为特色的托管推理，覆盖图像、视频与音频。
 - [fal.ai](https://fal.ai/) — 面向生成式媒体的推理平台，图像与视频模型接入快。
 - [DeepInfra](https://deepinfra.com/) — 按 token 计费的开源模型推理服务，价格透明。
@@ -185,10 +192,12 @@
 - [vLLM](https://github.com/vllm-project/vllm) — 高吞吐推理与服务引擎，核心是 PagedAttention。
 - [SGLang](https://github.com/sgl-project/sglang) — 面向高并发服务的推理框架，提供 RadixAttention 等优化。
 - [LM Studio](https://lmstudio.ai) — 桌面端本地模型运行器，带图形界面与本地 API。
-- [llamafile](https://github.com/Mozilla-Ocho/llamafile) — 把模型与运行时打包成单个可执行文件，双击即可本地运行。
+- [llamafile](https://github.com/mozilla-ai/llamafile) — 把模型与运行时打包成单个可执行文件，双击即可本地运行。
+- [Open WebUI](https://openwebui.com/) — 开源的本地模型 Web 界面，常与 Ollama 搭配使用。
 - [Jan](https://jan.ai/) — 开源的桌面端本地 AI 客户端，兼容 OpenAI 接口并支持离线运行。
 - [KoboldCpp](https://github.com/LostRuins/koboldcpp) — 基于 llama.cpp 的单文件推理前端，面向写作与互动场景。
-- [ExLlamaV3](https://github.com/turboderp-org/exllamav3) — 面向消费级 GPU 的快速推理引擎，前代 ExLlamaV2 生态成熟。
+- [ExLlamaV3](https://github.com/turboderp-org/exllamav3) — 面向消费级 GPU 的快速推理引擎，配套服务端为 TabbyAPI。
+- [Unsloth](https://github.com/unslothai/unsloth) — 单卡 LoRA/QLoRA 微调库，速度快、显存占用低。
 - [MLX](https://github.com/ml-explore/mlx) — Apple 为自家芯片设计的数组框架，支持本地训练与推理。
 
 ## 编程 Agent
@@ -199,13 +208,14 @@
 - [OpenAI Codex CLI](https://github.com/openai/codex) — OpenAI 的开源终端编码代理，支持沙箱执行与审批。
 - [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) — DeepSeek 的 Agent harness，支持 Skills、MCP、子 Agent 与插件。
 - [Aider](https://aider.chat) — 在终端里与 LLM 结对编程，自动生成并提交 Git 变更。
-- [OpenHands](https://github.com/All-Hands-AI/OpenHands) — 开源自主编程 Agent，可在沙箱中执行多步开发任务。
-- [Goose](https://github.com/block/goose) — Block 开源的本地 Agent，支持扩展与多模型接入。
+- [OpenHands](https://github.com/OpenHands/OpenHands) — 开源自主编程 Agent，可在沙箱中执行多步开发任务。
+- [Devin](https://devin.ai/) — Cognition 的云端自主软件工程师 Agent，多 Agent 产品线代表。
+- [Goose](https://github.com/aaif-goose/goose) — 开源本地 Agent，现由 AAIF（Linux 基金会）托管，支持扩展与多模型。
 - [opencode](https://github.com/sst/opencode) — 开源的终端编程 Agent，提供 TUI 与多模型切换。
 - [Gemini CLI](https://github.com/google-gemini/gemini-cli) — Google 的终端 Agent，可调用 Gemini 并执行本地操作。
 - [Qwen Code](https://github.com/QwenLM/qwen-code) — 阿里开源的终端编程 Agent，适配 Qwen 系列模型。
 - [Cline](https://cline.bot) — VS Code 内的自主编程 Agent，可规划并执行多步任务。
-- [Amp](https://ampcode.com/) — Sourcegraph 推出的编程 Agent，强调代码库级理解。
+- [Amp](https://ampcode.com/) — 独立公司 Amp 的编程 Agent（源自 Sourcegraph），强调代码库级理解。
 - [Crush](https://github.com/charmbracelet/crush) — Charm 的终端编程 Agent，界面与交互体验见长。
 
 ## AI 编辑器
@@ -213,8 +223,9 @@
 把 AI 内置到编辑器与 IDE 的产品，强调补全、对话与跨文件编辑。
 
 - [Cursor](https://cursor.com) — AI 优先的代码编辑器，支持跨文件编辑与 Agent 模式。
-- [Windsurf](https://windsurf.com/) — 内置 Agent 的编辑器，强调上下文感知与多步任务。
 - [GitHub Copilot](https://github.com/features/copilot) — GitHub 的 AI 编程助手，覆盖补全、对话与代码审查。
+- [Devin Desktop](https://devin.ai/desktop) — Cognition 的 Agent 优先 IDE，前身为 Windsurf，以多 Agent 管理为核心。
+- [Google Antigravity](https://antigravity.google/) — Google 的 Agent 优先 IDE，基于 Gemini，内置浏览器控制与多 Agent 管理。
 - [Continue](https://continue.dev) — 开源 IDE 编程助手，可接入自有模型或本地模型。
 - [Zed](https://zed.dev/) — 高性能协作编辑器，内置 AI 补全与 Agent 面板。
 - [Trae](https://www.trae.ai/) — 字节跳动的 AI IDE，提供中文场景与 Agent 模式。
@@ -227,7 +238,8 @@
 
 - [LangGraph](https://github.com/langchain-ai/langgraph) — 以图结构编排有状态 Agent，支持持久化与人工介入。
 - [CrewAI](https://github.com/crewAIInc/crewAI) — 面向多 Agent 协作的框架，用角色与任务描述工作流。
-- [AutoGen](https://github.com/microsoft/autogen) — 微软的多 Agent 对话框架，用于构建可协作的智能体系统。
+- [AutoGen](https://github.com/microsoft/autogen) — 微软的多 Agent 对话框架，仓库已归档，官方继任为 Microsoft Agent Framework。
+- [AG2](https://github.com/ag2ai/ag2) — AutoGen 原作者团队主导的社区延续版，持续活跃迭代。
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/) — 微软的 Agent 开发框架，覆盖 .NET 与 Python，支持多 Agent 工作流。
 - [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) — 轻量多 Agent 框架，提供任务交接、护栏与追踪。
 - [Google ADK](https://github.com/google/adk-python) — Google 的 Agent 开发套件，支持工具、多 Agent 与部署。
@@ -236,6 +248,7 @@
 - [smolagents](https://github.com/huggingface/smolagents) — Hugging Face 的轻量框架，以代码执行作为 Agent 动作。
 - [LlamaIndex](https://github.com/run-llama/llama_index) — 面向私有数据的 LLM 应用框架，按 Agent 能力（工具调用、记忆）收录；检索内核详见知识库分类。
 - [Mastra](https://mastra.ai/) — TypeScript 优先的 Agent 框架，内置工作流、记忆与评测。
+- [Vercel AI SDK](https://ai-sdk.dev/) — TypeScript 生态的 AI 应用 SDK，统一多模型、工具与结构化输出。
 - [DSPy](https://dspy.ai/) — 用声明式程序优化提示与流程，按「可评测 Agent 管线」口径收录；提示词优化本身属学习方法。
 
 ## Agent Skills
@@ -256,14 +269,15 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 
 - [MCP 官方文档](https://modelcontextprotocol.io/) — 协议规范、SDK 与接入指南的入口。
 - [MCP Registry](https://registry.modelcontextprotocol.io/) — 官方 Server 注册表，可按命名空间检索与发布。
-- [Smithery](https://smithery.ai/) — MCP Server 目录与托管服务，支持一键接入客户端。
+- [Smithery](https://www.smithery.ai/) — MCP Server 目录，现由 Arcade.dev 运营，托管接入服务已关停。
+- [PulseMCP](https://www.pulsemcp.com/) — 万级规模的 MCP Server 目录，官方 Registry 共建方之一。
 - [mcp.so](https://mcp.so/) — 社区维护的 MCP Server 索引，按场景与客户端筛选。
 - [Glama MCP](https://glama.ai/mcp/servers) — 可检索并对比 MCP Server 的目录，提供接入信息。
 - [awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) — 社区精选 Server 列表，按语言与用途分类。
-- [FastMCP](https://github.com/jlowin/fastmcp) — 用 Python 快速编写 MCP Server 的框架。
+- [FastMCP](https://github.com/PrefectHQ/fastmcp) — 用 Python 快速编写 MCP Server 的框架，现由 Prefect 维护。
 - [MCP Inspector](https://github.com/modelcontextprotocol/inspector) — 调试 MCP Server 的官方工具，可查看工具与消息。
 - [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) — 官方 TypeScript SDK，用于实现 Server 与 Client。
-- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) — 官方 Python SDK，与社区项目 FastMCP 2.x 同源，用于实现 Server 与 Client。
+- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) — 官方 Python SDK，内置 fastmcp 包；社区独立版 FastMCP 现由 Prefect 维护。
 
 ## AI 搜索与爬虫
 
@@ -291,13 +305,16 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 
 - [Dify](https://dify.ai/) — 开源的低代码 Agent 与 RAG 平台，支持可视化工作流。
 - [RAGFlow](https://ragflow.io/) — 开源的 RAG 引擎，擅长复杂文档解析与检索。
-- [FastGPT](https://fastgpt.io/) — 轻量的知识库与 Agent 平台，部署简单、接口兼容 OpenAI。
+- [FastGPT](https://fastgpt.in/) — 轻量的知识库与 Agent 平台，部署简单、接口兼容 OpenAI。
+- [LangChain](https://www.langchain.com/) — 最广泛使用的 LLM 应用编排框架，RAG 链路生态成熟。
+- [LlamaIndex](https://www.llamaindex.ai/) — 面向私有数据的检索框架，内置大量数据连接器。
 - [Haystack](https://haystack.deepset.ai/) — deepset 的 RAG 编排框架，支持检索、生成与评测。
 - [GraphRAG](https://github.com/microsoft/graphrag) — 微软的图谱增强检索方案，适合全局性问题的知识组织。
 - [R2R](https://github.com/SciPhi-AI/R2R) — 开源的 RAG 引擎与 API，支持多模态文档与 Agent 检索。
 - [Qdrant](https://github.com/qdrant/qdrant) — 开源向量数据库，支持过滤、混合检索与分布式部署。
 - [Milvus](https://github.com/milvus-io/milvus) — 云原生分布式向量数据库，适合十亿级向量检索。
 - [pgvector](https://github.com/pgvector/pgvector) — Postgres 的向量检索扩展，复用现有数据库栈即可上手。
+- [Chroma](https://github.com/chroma-core/chroma) — 轻量开源嵌入数据库，适合原型与本地检索。
 - [Unstructured](https://unstructured.io/) — 文档解析与切分工具，把 PDF、HTML 等转成结构化数据。
 
 ## 办公与通用 Agent
@@ -311,8 +328,10 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 - [Manus](https://manus.im/) — 通用 Agent 产品，可分解任务并调用工具完成多步工作。
 - [Orkas](https://orkas.ai/?lang=zh) — 开源、本地优先的桌面 AI 工作台，可协调多个智能体，把项目资料整理成调研简报、文档等交付物。
 - [Genspark](https://www.genspark.ai/) — 通用 Agent 与搜索产品，可生成报告、幻灯片与网页。
+- [Perplexity](https://perplexity.ai/) — AI 搜索与调研助手，Deep Research 覆盖办公调研场景。
 - [Granola](https://www.granola.ai/) — 面向会议的 AI 笔记工具，结合本地音频与手写笔记生成纪要。
 - [Otter](https://otter.ai/) — 会议转写与纪要工具，支持实时字幕与行动项提取。
+- [Fathom](https://fathom.video/) — AI 会议记录工具，免费档慷慨，纪要与行动项提取见长。
 - [Microsoft 365 Copilot](https://www.microsoft.com/en-us/microsoft-365/copilot) — Office 应用与 Teams 中的 AI 助手，覆盖文档、邮件与会议。
 - [Google Workspace Gemini](https://workspace.google.com/solutions/ai/) — Gmail、Docs、Meet 等 Workspace 应用中的 Gemini 助手。
 
@@ -324,8 +343,11 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 - [Hugging Face Learn](https://huggingface.co/learn) — Hugging Face 的免费课程与教程，覆盖 NLP、Agent 与模型部署。
 - [fast.ai](https://www.fast.ai/) — 面向实践者的免费深度学习课程，强调自顶向下学习。
 - [Karpathy Zero to Hero](https://karpathy.ai/zero-to-hero.html) — 从零实现语言模型的系列课程，适合理解 LLM 原理。
+- [3Blue1Brown 神经网络](https://www.3blue1brown.com/topic/neural-networks) — 神经网络与 Transformer 的可视化视频，理解原理的最佳入门。
 - [arXiv cs.CL](https://arxiv.org/list/cs.CL/recent) — 计算语言学子分类的预印本列表，是追踪模型与 Agent 进展的最快来源。
 - [simonwillison.net](https://simonwillison.net/) — Simon Willison 的博客，LLM 应用与工具链的一手实践笔记，信噪比极高。
+- [Ahead of AI](https://magazine.sebastianraschka.com/) — Sebastian Raschka 的通讯，LLM 研究与实践结合，含从零构建课程。
+- [Interconnects](https://www.interconnects.ai/) — Nathan Lambert 的通讯，RLHF 与后训练方向最具影响力的研究解读。
 - [Latent Space](https://www.latent.space/) — 面向 AI 工程师的播客与通讯，关注工程实践与产品落地。
 
 ## 模型目录与榜单
@@ -334,11 +356,12 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 
 - [LMArena](https://lmarena.ai/) — 基于人类对战投票的模型排名，偏主观体验。
 - [Artificial Analysis](https://artificialanalysis.ai/) — 对比模型质量、速度与价格，适合选型。
+- [LiveBench](https://livebench.ai/) — 持续更新题目的抗污染榜单，被广泛用于选型参考。
 - [models.dev](https://models.dev/) — 开源的模型与提供商元数据库，含上下文、价格与能力标记。
 - [Hugging Face Models](https://huggingface.co/models) — 开源模型仓库，可查权重、许可与下载量。
 - [Ollama Library](https://ollama.com/library) — 可直接 ollama run 的模型清单，适合本地试跑。
 - [OpenCompass](https://github.com/open-compass/OpenCompass) — 上海 AI Lab 的开源评测体系，覆盖语言与多模态基准。
-- [HELM](https://crfm.stanford.edu/helm/) — 斯坦福 CRFM 的全景式模型评测，强调透明与可复现。
+- [HELM](https://crfm.stanford.edu/helm/) — 斯坦福 CRFM 的全景式模型评测，强调透明与可复现，现处维护模式。
 - [SWE-bench](https://www.swebench.com/) — 真实仓库 Issue 的编程评测，衡量 Agent 修 bug 能力。
 
 ## 贡献

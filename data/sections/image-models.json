@@ -44,6 +44,11 @@
       "description": "面向创作者的实时生成与放大工具，支持风格参考与局部编辑。"
     },
     {
+      "name": "Leonardo",
+      "url": "https://leonardo.ai/",
+      "description": "主流 AI 图像平台之一，已被 Canva 收购，擅长资产与工作流。"
+    },
+    {
       "name": "FLUX",
       "url": "https://bfl.ai/",
       "description": "Black Forest Labs 的图像模型家族，开源权重与托管 API 并行。"

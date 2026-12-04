@@ -30,8 +30,13 @@
     },
     {
       "name": "llamafile",
-      "url": "https://github.com/Mozilla-Ocho/llamafile",
+      "url": "https://github.com/mozilla-ai/llamafile",
       "description": "把模型与运行时打包成单个可执行文件，双击即可本地运行。"
+    },
+    {
+      "name": "Open WebUI",
+      "url": "https://openwebui.com/",
+      "description": "开源的本地模型 Web 界面，常与 Ollama 搭配使用。"
     },
     {
       "name": "Jan",
@@ -46,7 +51,12 @@
     {
       "name": "ExLlamaV3",
       "url": "https://github.com/turboderp-org/exllamav3",
-      "description": "面向消费级 GPU 的快速推理引擎，前代 ExLlamaV2 生态成熟。"
+      "description": "面向消费级 GPU 的快速推理引擎，配套服务端为 TabbyAPI。"
+    },
+    {
+      "name": "Unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "description": "单卡 LoRA/QLoRA 微调库，速度快、显存占用低。"
     },
     {
       "name": "MLX",

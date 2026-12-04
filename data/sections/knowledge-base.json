@@ -15,8 +15,18 @@
     },
     {
       "name": "FastGPT",
-      "url": "https://fastgpt.io/",
+      "url": "https://fastgpt.in/",
       "description": "轻量的知识库与 Agent 平台，部署简单、接口兼容 OpenAI。"
+    },
+    {
+      "name": "LangChain",
+      "url": "https://www.langchain.com/",
+      "description": "最广泛使用的 LLM 应用编排框架，RAG 链路生态成熟。"
+    },
+    {
+      "name": "LlamaIndex",
+      "url": "https://www.llamaindex.ai/",
+      "description": "面向私有数据的检索框架，内置大量数据连接器。"
     },
     {
       "name": "Haystack",
@@ -47,6 +57,11 @@
       "name": "pgvector",
       "url": "https://github.com/pgvector/pgvector",
       "description": "Postgres 的向量检索扩展，复用现有数据库栈即可上手。"
+    },
+    {
+      "name": "Chroma",
+      "url": "https://github.com/chroma-core/chroma",
+      "description": "轻量开源嵌入数据库，适合原型与本地检索。"
     },
     {
       "name": "Unstructured",

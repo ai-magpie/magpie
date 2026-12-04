@@ -24,6 +24,11 @@
       "description": "从零实现语言模型的系列课程，适合理解 LLM 原理。"
     },
     {
+      "name": "3Blue1Brown 神经网络",
+      "url": "https://www.3blue1brown.com/topic/neural-networks",
+      "description": "神经网络与 Transformer 的可视化视频，理解原理的最佳入门。"
+    },
+    {
       "name": "arXiv cs.CL",
       "url": "https://arxiv.org/list/cs.CL/recent",
       "description": "计算语言学子分类的预印本列表，是追踪模型与 Agent 进展的最快来源。"
@@ -32,6 +37,16 @@
       "name": "simonwillison.net",
       "url": "https://simonwillison.net/",
       "description": "Simon Willison 的博客，LLM 应用与工具链的一手实践笔记，信噪比极高。"
+    },
+    {
+      "name": "Ahead of AI",
+      "url": "https://magazine.sebastianraschka.com/",
+      "description": "Sebastian Raschka 的通讯，LLM 研究与实践结合，含从零构建课程。"
+    },
+    {
+      "name": "Interconnects",
+      "url": "https://www.interconnects.ai/",
+      "description": "Nathan Lambert 的通讯，RLHF 与后训练方向最具影响力的研究解读。"
     },
     {
       "name": "Latent Space",
