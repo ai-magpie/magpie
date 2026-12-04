@@ -1,7 +1,7 @@
 {
   "id": "ai-search",
-  "title": "AI 搜索",
-  "description": "带引用的 AI 搜索引擎与面向 Agent 的搜索/抓取 API；只收搜索为本体的产品，模型附带的联网能力见大模型分类。",
+  "title": "AI 搜索与爬虫",
+  "description": "带引用的 AI 搜索引擎，与网页搜索、抓取、转换的工具及 API；模型自带联网见大模型分类。",
   "items": [
     {
       "name": "Perplexity",
@@ -19,14 +19,14 @@
       "description": "自研 MetaLLM 的国产 AI 搜索，无广告，学术与文库检索见长，结果可转为大纲与脑图。"
     },
     {
-      "name": "天工 AI 搜索",
-      "url": "https://www.tiangong.cn/",
-      "description": "昆仑万维出品的国产 AI 搜索（2023 年国内首发），无广告、信源可追溯，搜索之外兼具写作等助手能力。"
+      "name": "Skywork 超级智能体",
+      "url": "https://skywork.ai/",
+      "description": "昆仑万维的超级智能体（前身为天工 AI 搜索），从 AI 搜索进化为文档、表格、PPT 一体化创作平台。"
     },
     {
-      "name": "纳米AI",
-      "url": "https://www.n.cn/",
-      "description": "360 出品的超级搜索智能体，聚合 16 家模型与 MCP 工具，从搜索直达报告、PPT 等交付物。"
+      "name": "纳米Work",
+      "url": "https://work.n.cn/",
+      "description": "360 的企业智能体工作平台，多智能体引擎直连多家模型，脱胎于纳米AI，已不以搜索为主打。"
     },
     {
       "name": "Kagi",
@@ -44,8 +44,8 @@
       "description": "为 Agent 设计的搜索 API，返回整合好的带引用结果，LangChain 生态最常用，附 CLI 与 MCP。"
     },
     {
-      "name": "Brave Search API",
-      "url": "https://brave.com/search/api/",
+      "name": "Brave",
+      "url": "https://brave.com/",
       "description": "独立索引（不依赖 Google/Bing）的搜索 API，企业可选零数据保留，隐私合规见长。"
     },
     {
@@ -67,6 +67,21 @@
       "name": "Context7",
       "url": "https://context7.com/",
       "description": "Upstash 开源的编程文档检索服务，按库与版本返回最新文档和代码示例，MCP/CLI 可接入。"
+    },
+    {
+      "name": "Crawl4AI",
+      "url": "https://crawl4ai.com/",
+      "description": "开源的 LLM 友好爬虫，为 AI 管道输出干净 Markdown 与结构化数据，免费自托管。"
+    },
+    {
+      "name": "ScrapeGraphAI",
+      "url": "https://scrapegraphai.com/",
+      "description": "开源的 LLM 驱动抓取框架，用自然语言描述即可输出结构化数据。"
+    },
+    {
+      "name": "browser-use",
+      "url": "https://browser-use.com/",
+      "description": "开源的 LLM 浏览器操作库，让 Agent 像人一样浏览、点击、填表完成抓取任务。"
     }
   ]
 }
