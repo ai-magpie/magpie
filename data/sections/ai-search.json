@@ -6,7 +6,42 @@
     {
       "name": "Perplexity",
       "url": "https://www.perplexity.ai/",
-      "description": "带引用的 AI 搜索与答案引擎，提供消费级产品与 API。"
+      "description": "带引用的 AI 搜索与答案引擎，提供消费级产品与 Sonar API。"
+    },
+    {
+      "name": "Google AI Mode",
+      "url": "https://www.google.com/",
+      "description": "Google 内置的 AI 搜索模式，Gemini 驱动，生成带引用的综合答案。"
+    },
+    {
+      "name": "ChatGPT Search",
+      "url": "https://chatgpt.com/",
+      "description": "OpenAI 内置的联网搜索，答案附来源链接，与对话一体。"
+    },
+    {
+      "name": "Microsoft Copilot",
+      "url": "https://copilot.microsoft.com/",
+      "description": "微软的 AI 助手与搜索，Bing 索引加 OpenAI 模型，深度集成 Windows。"
+    },
+    {
+      "name": "Grok",
+      "url": "https://grok.com/",
+      "description": "xAI 的 AI 搜索与助手，强实时与社交信息，支持 DeepSearch。"
+    },
+    {
+      "name": "秘塔 AI 搜索",
+      "url": "https://metaso.cn/",
+      "description": "国产无广告 AI 搜索，学术中文信源见长，可生成大纲与脑图。"
+    },
+    {
+      "name": "天工 AI 搜索",
+      "url": "https://www.tiangong.cn/",
+      "description": "昆仑万维出品的国产 AI 搜索，无广告、结果溯源。"
+    },
+    {
+      "name": "纳米 AI 搜索",
+      "url": "https://www.n.cn/",
+      "description": "360 出品的多模型聚合 AI 搜索，一次提问多个模型作答。"
     },
     {
       "name": "Exa",
@@ -42,6 +77,16 @@
       "name": "Context7",
       "url": "https://context7.com/",
       "description": "为编程助手提供最新文档与代码示例的检索服务，可经 MCP Server 接入。"
+    },
+    {
+      "name": "SerpAPI",
+      "url": "https://serpapi.com/",
+      "description": "把 Google/Bing 等搜索结果转为结构化 JSON 的 API，适合程序化抓取。"
+    },
+    {
+      "name": "DeepSeek Search API",
+      "url": "https://www.deepseek.com/",
+      "description": "DeepSeek 的联网搜索能力，对话产品免费，模型 API 独立开放。"
     }
   ]
 }

@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 177 个工具 · 数据更新 2026-11-29
+收录 186 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -229,7 +229,14 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 
 面向 AI 的搜索与抓取 API，以及带引用的答案引擎；MCP 型检索与付费门槛见各自描述。
 
-- [Perplexity](https://www.perplexity.ai/) — 带引用的 AI 搜索与答案引擎，提供消费级产品与 API。
+- [Perplexity](https://www.perplexity.ai/) — 带引用的 AI 搜索与答案引擎，提供消费级产品与 Sonar API。
+- [Google AI Mode](https://www.google.com/) — Google 内置的 AI 搜索模式，Gemini 驱动，生成带引用的综合答案。
+- [ChatGPT Search](https://chatgpt.com/) — OpenAI 内置的联网搜索，答案附来源链接，与对话一体。
+- [Microsoft Copilot](https://copilot.microsoft.com/) — 微软的 AI 助手与搜索，Bing 索引加 OpenAI 模型，深度集成 Windows。
+- [Grok](https://grok.com/) — xAI 的 AI 搜索与助手，强实时与社交信息，支持 DeepSearch。
+- [秘塔 AI 搜索](https://metaso.cn/) — 国产无广告 AI 搜索，学术中文信源见长，可生成大纲与脑图。
+- [天工 AI 搜索](https://www.tiangong.cn/) — 昆仑万维出品的国产 AI 搜索，无广告、结果溯源。
+- [纳米 AI 搜索](https://www.n.cn/) — 360 出品的多模型聚合 AI 搜索，一次提问多个模型作答。
 - [Exa](https://exa.ai/) — 面向 AI 的语义搜索 API，支持按内容与链接检索。
 - [Tavily](https://tavily.com/) — 为 Agent 设计的搜索 API，返回可直接使用的结果摘要。
 - [Brave Search API](https://brave.com/search/api/) — 独立索引的搜索 API，适合替代通用搜索引擎接口。
@@ -237,6 +244,8 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 - [Firecrawl](https://www.firecrawl.dev/) — 抓取网页并转换为 Markdown 的 API，适合喂给 LLM。
 - [Kagi](https://kagi.com/) — 付费无广告搜索引擎，提供 API 与可定制结果。
 - [Context7](https://context7.com/) — 为编程助手提供最新文档与代码示例的检索服务，可经 MCP Server 接入。
+- [SerpAPI](https://serpapi.com/) — 把 Google/Bing 等搜索结果转为结构化 JSON 的 API，适合程序化抓取。
+- [DeepSeek Search API](https://www.deepseek.com/) — DeepSeek 的联网搜索能力，对话产品免费，模型 API 独立开放。
 
 ## 知识库与 RAG
 
