@@ -1,7 +1,7 @@
 {
   "id": "ai-search",
   "title": "AI 搜索",
-  "description": "收录 AI 搜索引擎，以及面向 Agent 的搜索与抓取 API。",
+  "description": "带引用的 AI 搜索引擎与面向 Agent 的搜索/抓取 API；只收搜索为本体的产品，模型附带的联网能力见大模型分类。",
   "items": [
     {
       "name": "Perplexity",
@@ -21,7 +21,7 @@
     {
       "name": "天工 AI 搜索",
       "url": "https://www.tiangong.cn/",
-      "description": "昆仑万维出品的国产 AI 搜索（2023 年国内首发），无广告、信源可追溯，后扩展为超级 AI 助手。"
+      "description": "昆仑万维出品的国产 AI 搜索（2023 年国内首发），无广告、信源可追溯，搜索之外兼具写作等助手能力。"
     },
     {
       "name": "纳米AI",

@@ -250,12 +250,12 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 
 ## AI 搜索
 
-收录 AI 搜索引擎，以及面向 Agent 的搜索与抓取 API。
+带引用的 AI 搜索引擎与面向 Agent 的搜索/抓取 API；只收搜索为本体的产品，模型附带的联网能力见大模型分类。
 
 - [Perplexity](https://www.perplexity.ai/) — 带引用的 AI 搜索引擎，自建索引，消费级产品之外提供面向开发者的 Agent API。
 - [Google AI Mode](https://www.google.com/) — Google 搜索内置的对话式 AI 模式，直接生成带引用的答案，可生成图表等交互界面。
 - [秘塔 AI 搜索](https://metaso.cn/) — 自研 MetaLLM 的国产 AI 搜索，无广告，学术与文库检索见长，结果可转为大纲与脑图。
-- [天工 AI 搜索](https://www.tiangong.cn/) — 昆仑万维出品的国产 AI 搜索（2023 年国内首发），无广告、信源可追溯，后扩展为超级 AI 助手。
+- [天工 AI 搜索](https://www.tiangong.cn/) — 昆仑万维出品的国产 AI 搜索（2023 年国内首发），无广告、信源可追溯，搜索之外兼具写作等助手能力。
 - [纳米AI](https://www.n.cn/) — 360 出品的超级搜索智能体，聚合 16 家模型与 MCP 工具，从搜索直达报告、PPT 等交付物。
 - [Kagi](https://kagi.com/) — 订阅制无广告无跟踪的搜索引擎，结果可深度个性化定制（屏蔽/加权站点），提供 API。
 - [Exa](https://exa.ai/) — 为 AI 而建的语义搜索 API，按含义而非关键词检索，单次调用返回正文与关键片段。
