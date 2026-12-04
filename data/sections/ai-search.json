@@ -19,14 +19,9 @@
       "description": "自研 MetaLLM 的国产 AI 搜索，无广告，学术与文库检索见长，结果可转为大纲与脑图。"
     },
     {
-      "name": "Skywork 超级智能体",
-      "url": "https://skywork.ai/",
-      "description": "昆仑万维的超级智能体（前身为天工 AI 搜索），从 AI 搜索进化为文档、表格、PPT 一体化创作平台。"
-    },
-    {
-      "name": "纳米Work",
-      "url": "https://work.n.cn/",
-      "description": "360 的企业智能体工作平台，多智能体引擎直连多家模型，脱胎于纳米AI，已不以搜索为主打。"
+      "name": "天工超级智能体",
+      "url": "https://www.tiangong.cn/",
+      "description": "昆仑万维的 AI 办公智能体（前身为天工 AI 搜索），国内版 tiangong.cn、海外版 skywork.ai，交付文档、PPT、表格等成品。"
     },
     {
       "name": "Kagi",
@@ -79,7 +74,7 @@
       "description": "开源的 LLM 驱动抓取框架，用自然语言描述即可输出结构化数据。"
     },
     {
-      "name": "browser-use",
+      "name": "Browser Use",
       "url": "https://browser-use.com/",
       "description": "开源的 LLM 浏览器操作库，让 Agent 像人一样浏览、点击、填表完成抓取任务。"
     }

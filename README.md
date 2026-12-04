@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 208 个工具 · 数据更新 2026-11-29
+收录 207 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -255,8 +255,7 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 - [Perplexity](https://www.perplexity.ai/) — 带引用的 AI 搜索引擎，自建索引，消费级产品之外提供面向开发者的 Agent API。
 - [Google AI Mode](https://www.google.com/) — Google 搜索内置的对话式 AI 模式，直接生成带引用的答案，可生成图表等交互界面。
 - [秘塔 AI 搜索](https://metaso.cn/) — 自研 MetaLLM 的国产 AI 搜索，无广告，学术与文库检索见长，结果可转为大纲与脑图。
-- [Skywork 超级智能体](https://skywork.ai/) — 昆仑万维的超级智能体（前身为天工 AI 搜索），从 AI 搜索进化为文档、表格、PPT 一体化创作平台。
-- [纳米Work](https://work.n.cn/) — 360 的企业智能体工作平台，多智能体引擎直连多家模型，脱胎于纳米AI，已不以搜索为主打。
+- [天工超级智能体](https://www.tiangong.cn/) — 昆仑万维的 AI 办公智能体（前身为天工 AI 搜索），国内版 tiangong.cn、海外版 skywork.ai，交付文档、PPT、表格等成品。
 - [Kagi](https://kagi.com/) — 订阅制无广告无跟踪的搜索引擎，结果可深度个性化定制（屏蔽/加权站点），提供 API。
 - [Exa](https://exa.ai/) — 为 AI 而建的语义搜索 API，按含义而非关键词检索，单次调用返回正文与关键片段。
 - [Tavily](https://tavily.com/) — 为 Agent 设计的搜索 API，返回整合好的带引用结果，LangChain 生态最常用，附 CLI 与 MCP。
@@ -267,7 +266,7 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 - [Context7](https://context7.com/) — Upstash 开源的编程文档检索服务，按库与版本返回最新文档和代码示例，MCP/CLI 可接入。
 - [Crawl4AI](https://crawl4ai.com/) — 开源的 LLM 友好爬虫，为 AI 管道输出干净 Markdown 与结构化数据，免费自托管。
 - [ScrapeGraphAI](https://scrapegraphai.com/) — 开源的 LLM 驱动抓取框架，用自然语言描述即可输出结构化数据。
-- [browser-use](https://browser-use.com/) — 开源的 LLM 浏览器操作库，让 Agent 像人一样浏览、点击、填表完成抓取任务。
+- [Browser Use](https://browser-use.com/) — 开源的 LLM 浏览器操作库，让 Agent 像人一样浏览、点击、填表完成抓取任务。
 
 ## 知识库与 RAG
 
