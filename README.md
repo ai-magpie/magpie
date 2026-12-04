@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 186 个工具 · 数据更新 2026-11-29
+收录 197 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -40,14 +40,29 @@
 - [Anthropic Claude](https://docs.anthropic.com/en/docs/about-claude/models/overview) — 长上下文与工具调用见长，在编程和长程 Agent 任务中使用广泛。
 - [Google Gemini](https://deepmind.google/models/gemini/) — 原生多模态模型家族，支持超长上下文与图像、音频、视频输入。
 - [Meta Llama](https://www.llama.com/models/) — 开源权重模型家族，社区微调与本地部署生态丰富。
+- [xAI Grok](https://docs.x.ai/developers/models) — 强调实时信息与推理的模型家族，提供 API 与消费级产品。
+- [Amazon Nova](https://aws.amazon.com/ai/generative-ai/nova/) — AWS 自研的模型家族，覆盖文本、图像与视频，分档提供从轻量到前沿的能力。
+- [Microsoft Phi](https://azure.microsoft.com/en-us/products/phi) — 微软的小参数模型家族，主打推理能力与端侧、边缘部署，多数开源权重。
+- [NVIDIA Nemotron](https://developer.nvidia.com/nemotron) — 英伟达的开放模型家族，围绕推理与合成数据训练，可在 NIM 上直接部署。
+- [Cohere Command](https://docs.cohere.com/docs/models) — 面向企业的模型家族，主打私有化部署、检索增强与多语言，兼顾嵌入与重排。
+- [Ai2 OLMo](https://allenai.org/olmo) — 完全开放的模型家族，权重、训练数据与代码一并公开，面向可复现的研究。
 - [Mistral](https://docs.mistral.ai/models/) — 欧洲厂商，提供开源权重与商用模型，覆盖文本、代码与多模态。
+- [Aleph Alpha](https://aleph-alpha.com/) — 德国厂商，主打主权 AI 与可审计的本地化部署，服务欧洲公共部门与企业。
+- [TII Falcon](https://falconllm.tii.ae/) — 阿联酋 TII 的开放权重家族，覆盖语言与多模态，是中东地区的代表模型。
 - [DeepSeek](https://api-docs.deepseek.com/) — 开源权重模型，分 Pro 与 Flash 两档，长上下文与代码能力突出。
 - [阿里 Qwen](https://qwen.ai/) — 多尺寸开源权重家族，兼有闭源旗舰，中英文与代码场景覆盖广。
 - [Moonshot Kimi](https://platform.moonshot.ai/docs) — 长上下文与 Agent 能力见长，提供 API 与办公场景产品。
 - [Z.ai GLM](https://docs.z.ai/) — 智谱的 GLM 家族，以开源权重和 Agent 场景为主，提供 API 服务。
 - [MiniMax](https://platform.minimax.cn/docs/guides/models-intro) — 文本、语音与视频多模态模型，提供面向开发者的 API。
-- [xAI Grok](https://docs.x.ai/developers/models) — 强调实时信息与推理的模型家族，提供 API 与消费级产品。
 - [ByteDance Seed](https://seed.bytedance.com/) — 字节跳动的模型品牌，豆包系列覆盖文本、图像与视频生成。
+- [腾讯 Hunyuan](https://hunyuan.tencent.com/) — 腾讯自研模型家族，覆盖文本、多模态与 3D 生成，同时支撑元宝等自有产品。
+- [百度 ERNIE](https://ernie.baidu.com/) — 百度自研模型家族，中文理解与搜索增强见长，芯片到应用全栈自研。
+- [阶跃星辰 Step](https://platform.stepfun.com/docs) — 阶跃星辰的模型家族，语言、视觉与语音多模态并重，端侧与 Agent 场景见长。
+- [小米 MiMo](https://github.com/XiaomiMiMo) — 小米的开源权重模型家族，主打推理能力，模型与训练方法公开。
+- [Naver HyperCLOVA X](https://clova.ai/hyperclova) — 韩国 Naver 的模型家族，韩语与本地文化理解见长，提供企业级 API。
+- [LG EXAONE](https://docs.exaone.ai) — LG AI 研究院的模型家族，韩英双语并重，开源权重与 API 平台并行。
+- [NTT tsuzumi](https://www.rd.ntt/e/research/LLM_tsuzumi.html) — 日本 NTT 的轻量模型家族，主打日语能力与低算力、本地化部署。
+- [Sarvam](https://www.sarvam.ai/) — 印度全栈 AI 平台，覆盖印度多语言语音与文本模型，主打本地化。
 
 ## 视频生成模型
 
@@ -227,13 +242,10 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 
 ## AI 搜索
 
-面向 AI 的搜索与抓取 API，以及带引用的答案引擎；MCP 型检索与付费门槛见各自描述。
+带引用的 AI 搜索引擎，以及面向 Agent 的搜索与抓取 API。
 
 - [Perplexity](https://www.perplexity.ai/) — 带引用的 AI 搜索与答案引擎，提供消费级产品与 Sonar API。
 - [Google AI Mode](https://www.google.com/) — Google 内置的 AI 搜索模式，Gemini 驱动，生成带引用的综合答案。
-- [ChatGPT Search](https://chatgpt.com/) — OpenAI 内置的联网搜索，答案附来源链接，与对话一体。
-- [Microsoft Copilot](https://copilot.microsoft.com/) — 微软的 AI 助手与搜索，Bing 索引加 OpenAI 模型，深度集成 Windows。
-- [Grok](https://grok.com/) — xAI 的 AI 搜索与助手，强实时与社交信息，支持 DeepSearch。
 - [秘塔 AI 搜索](https://metaso.cn/) — 国产无广告 AI 搜索，学术中文信源见长，可生成大纲与脑图。
 - [天工 AI 搜索](https://www.tiangong.cn/) — 昆仑万维出品的国产 AI 搜索，无广告、结果溯源。
 - [纳米 AI 搜索](https://www.n.cn/) — 360 出品的多模型聚合 AI 搜索，一次提问多个模型作答。
@@ -245,7 +257,6 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 - [Kagi](https://kagi.com/) — 付费无广告搜索引擎，提供 API 与可定制结果。
 - [Context7](https://context7.com/) — 为编程助手提供最新文档与代码示例的检索服务，可经 MCP Server 接入。
 - [SerpAPI](https://serpapi.com/) — 把 Google/Bing 等搜索结果转为结构化 JSON 的 API，适合程序化抓取。
-- [DeepSeek Search API](https://www.deepseek.com/) — DeepSeek 的联网搜索能力，对话产品免费，模型 API 独立开放。
 
 ## 知识库与 RAG
 
