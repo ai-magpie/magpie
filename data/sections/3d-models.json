@@ -4,44 +4,44 @@
   "description": "从文本或图片生成 3D 资产，以及数字人视频两类工具；3D 侧含开源权重方案。",
   "items": [
     {
+      "name": "Tripo AI",
+      "url": "https://www.tripo3d.ai/",
+      "description": "文本/图片/草图转 3D 的在线生成器，同类产品中流量领先，面向游戏与电商。"
+    },
+    {
       "name": "Meshy",
       "url": "https://www.meshy.ai/",
-      "description": "文本/图片生成 3D 模型，覆盖游戏资产与 3D 打印。"
+      "description": "文本/图片生成 3D 资产的老牌平台，覆盖游戏资产与 3D 打印，工作流完整（建模、纹理、绑骨）。"
     },
     {
       "name": "Hyper3D Rodin",
       "url": "https://hyper3d.ai/",
-      "description": "高质量 3D 资产生成，支持文本与图片输入。"
+      "description": "以几何细节见长的 3D 生成服务，支持文本与多图输入，提供精细网格与材质控制。"
     },
     {
       "name": "腾讯 Hunyuan3D",
       "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1",
-      "description": "腾讯的开源 3D 生成模型，支持纹理与几何生成。"
+      "description": "腾讯的开源 3D 生成模型（几何+纹理），可本地部署，另有在线产品版。"
     },
     {
-      "name": "TRELLIS",
+      "name": "TRELLIS 2",
       "url": "https://github.com/microsoft/TRELLIS.2",
-      "description": "微软的开源 3D 生成模型，从图片重建带纹理的资产。"
-    },
-    {
-      "name": "Tripo",
-      "url": "https://www.tripo3d.ai/",
-      "description": "面向游戏与电商的 3D 资产生成，支持文本与图片输入。"
+      "description": "微软研究院的开源图生 3D 模型（4B 参数），输出 PBR 贴图资产，可生成 1536³ 高分辨率。"
     },
     {
       "name": "Stable Fast 3D",
       "url": "https://github.com/Stability-AI/stable-fast-3d",
-      "description": "Stability AI 的开源图生 3D 模型，强调生成速度。"
+      "description": "Stability AI 的开源图生 3D 模型，强调生成速度（已被更强的 SPAR3D 接棒）。"
     },
     {
       "name": "HeyGen",
       "url": "https://www.heygen.com/",
-      "description": "数字人视频平台，支持形象克隆、口型同步与多语言配音。"
+      "description": "数字人视频平台，形象克隆、口型同步与多语言配音见长，可端到端自动成片。"
     },
     {
       "name": "Synthesia",
       "url": "https://www.synthesia.io/",
-      "description": "企业级数字人视频平台，主打培训与营销场景。"
+      "description": "企业级数字人视频平台，主打培训与营销场景，企业合规体系完善。"
     }
   ]
 }

@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 207 个工具 · 数据更新 2026-11-29
+收录 221 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -39,37 +39,51 @@
 - [OpenAI GPT](https://openai.com/) — 覆盖通用对话、推理与多模态的模型家族，API 与 ChatGPT 同源。
 - [Anthropic Claude](https://www.anthropic.com/claude) — 长上下文与工具调用见长，在编程和长程 Agent 任务中使用广泛。
 - [Google Gemini](https://deepmind.google/models/gemini/) — 原生多模态模型家族，支持超长上下文与图像、音频、视频输入。
-- [Meta Llama](https://www.llama.com/models/) — 开源权重模型家族，社区微调与本地部署生态丰富。
+- [Meta Muse](https://ai.meta.com/muse/) — Meta 超级智能实验室的新一代模型家族，覆盖多模态与长上下文，兼有开放权重版本。
 - [xAI Grok](https://x.ai/) — 强调实时信息与推理的模型家族，提供 API 与消费级产品。
+- [DeepSeek](https://www.deepseek.com/) — 开源权重模型，分 Pro 与 Flash 两档，长上下文与代码能力突出。
+- [阿里 Qwen](https://qwen.ai/) — 多尺寸开源权重家族，兼有闭源旗舰，中英文与代码场景覆盖广。
+- [千问](https://www.qianwen.com/) — 阿里 Qwen 的国内网页版入口，对话、文档与联网搜索一体。
+- [Mistral](https://mistral.ai/) — 欧洲厂商，提供开源权重与商用模型，覆盖文本、代码与多模态。
+- [ByteDance Seed](https://seed.bytedance.com/) — 字节跳动的模型品牌，豆包系列覆盖文本、图像与视频生成。
+- [豆包](https://www.doubao.com/) — 字节的 AI 助手网页版，豆包大模型的 C 端入口，覆盖对话与创作。
+- [腾讯 Hunyuan](https://hunyuan.tencent.com/) — 腾讯自研模型家族，覆盖文本、多模态与 3D 生成，同时支撑元宝等自有产品。
+- [腾讯元宝](https://yuanbao.tencent.com/) — 腾讯的 AI 助手网页版，覆盖对话、搜索与文档处理。
+- [Z.ai GLM](https://z.ai/) — 智谱的 GLM 家族，以开源权重和 Agent 场景为主，提供 API 服务。
+- [智谱 BigModel](https://www.bigmodel.cn/) — 智谱的开放平台，提供 GLM 系列 API、在线体验与开发工具。
+- [百度 ERNIE](https://ernie.baidu.com/) — 百度自研模型家族，中文理解与搜索增强见长，芯片到应用全栈自研。
+- [文心助手](https://yiyan.baidu.com/) — 百度的网页版 AI 助手，文心大模型的 C 端入口，偏办公与学习场景。
+- [Moonshot Kimi](https://www.kimi.com/) — 长上下文与 Agent 能力见长，旗舰开源权重，提供 API 与办公产品。
+- [MiniMax](https://www.minimaxi.com/) — 文本、语音与视频多模态模型，提供面向开发者的 API。
+- [阶跃星辰 Step](https://www.stepfun.com/) — 阶跃星辰的模型家族，语言、视觉与语音多模态并重，端侧与 Agent 场景见长。
+- [小米 MiMo](https://mimo.xiaomi.com/) — 小米的开源全模态模型家族，Pro 与 Flash 两档，推理能力突出。
+- [华为 Pangu](https://www.huaweicloud.com/product/pangu.html) — 华为的盘古家族，openPangu 2.0 开源并深度适配昇腾，主打行业落地。
 - [Amazon Nova](https://aws.amazon.com/ai/generative-ai/nova/) — AWS 自研的模型家族，覆盖文本、图像与视频，分档提供从轻量到前沿的能力。
 - [Microsoft Phi](https://azure.microsoft.com/en-us/products/phi) — 微软的小参数模型家族，主打推理能力与端侧、边缘部署，多数开源权重。
 - [NVIDIA Nemotron](https://developer.nvidia.com/nemotron) — 英伟达的开放模型家族，围绕推理与合成数据训练，可在 NIM 上直接部署。
 - [Cohere Command](https://cohere.com/) — 面向企业的模型家族，主打私有化部署、检索增强与多语言，兼顾嵌入与重排。
-- [Ai2 OLMo](https://allenai.org/olmo) — 完全开放的模型家族，权重、训练数据与代码一并公开，面向可复现的研究。
-- [Mistral](https://mistral.ai/) — 欧洲厂商，提供开源权重与商用模型，覆盖文本、代码与多模态。
-- [Aleph Alpha](https://aleph-alpha.com/) — 德国厂商，主打主权 AI 与可审计的本地化部署，服务欧洲公共部门与企业。
-- [TII Falcon](https://falconllm.tii.ae/) — 阿联酋 TII 的开放权重家族，覆盖语言与多模态，是中东地区的代表模型。
-- [DeepSeek](https://www.deepseek.com/) — 开源权重模型，分 Pro 与 Flash 两档，长上下文与代码能力突出。
-- [阿里 Qwen](https://qwen.ai/) — 多尺寸开源权重家族，兼有闭源旗舰，中英文与代码场景覆盖广。
-- [ByteDance Seed](https://seed.bytedance.com/) — 字节跳动的模型品牌，豆包系列覆盖文本、图像与视频生成。
-- [腾讯 Hunyuan](https://hunyuan.tencent.com/) — 腾讯自研模型家族，覆盖文本、多模态与 3D 生成，同时支撑元宝等自有产品。
-- [百度 ERNIE](https://ernie.baidu.com/) — 百度自研模型家族，中文理解与搜索增强见长，芯片到应用全栈自研。
-- [华为 Pangu](https://www.huaweicloud.com/product/pangu.html) — 华为云的自研模型家族，主打行业落地，覆盖矿山、气象、制造等场景。
-- [Z.ai GLM](https://z.ai/) — 智谱的 GLM 家族，以开源权重和 Agent 场景为主，提供 API 服务。
-- [Moonshot Kimi](https://www.kimi.com/) — 长上下文与 Agent 能力见长，提供 API 与办公场景产品。
-- [MiniMax](https://www.minimaxi.com/) — 文本、语音与视频多模态模型，提供面向开发者的 API。
-- [阶跃星辰 Step](https://www.stepfun.com/) — 阶跃星辰的模型家族，语言、视觉与语音多模态并重，端侧与 Agent 场景见长。
-- [小米 MiMo](https://mimo.xiaomi.com/) — 小米的开源权重模型家族，主打推理能力，模型与训练方法公开。
-- [商汤 SenseNova](https://www.sensetime.com/cn) — 商汤的日日新模型家族，语言与多模态并重，面向政企与行业场景。
-- [讯飞星火 Spark](https://xinghuo.xfyun.cn/) — 科大讯飞的自研模型家族，语音与中文理解见长，教育与医疗落地多。
-- [百川 Baichuan](https://www.baichuan-ai.com/) — 百川智能的模型家族，开源权重与医疗垂类并重，以中文场景为主。
-- [零一万物 Yi](https://www.lingyiwanwu.com/) — 零一万物的大模型家族，开源权重与中文能力见长，转向企业场景。
+- [Aleph Alpha](https://aleph-alpha.com/) — 德国主权 AI 厂商，强调可审计的本地化部署，2026 年与 Cohere 合并。
+- [商汤 SenseNova](https://www.sensetime.com/cn) — 商汤的日日新家族，原生多模态，面向政企与行业场景，强调长程任务交付。
+- [讯飞星火 Spark](https://xinghuo.xfyun.cn/) — 科大讯飞的自研模型家族，语音与中文理解见长，端云一体、国产算力训练。
+- [百川 Baichuan](https://www.baichuan-ai.com/) — 专注医疗的大模型公司，Baichuan-M 系列主打低幻觉与循证问答。
 - [美团 LongCat](https://longcat.chat/) — 美团的开放权重模型家族，以 MoE 架构主打推理效率，面向 Agent 场景。
 - [面壁 MiniCPM](https://www.modelbest.cn/) — 面壁智能的端侧小模型家族，主打低算力设备上的多模态能力。
+- [蚂蚁百灵 Ling](https://developer.ant-ling.com/) — 蚂蚁集团的开源模型家族，Ling 与 Ring 双线，MoE 架构主打推理效率。
+- [零一万物 Yi](https://www.lingyiwanwu.com/) — 以大模型起家，转向企业 AI 落地与行业模型交付，提供配套平台。
 - [上海 AI Lab InternLM](https://internlm.intern-ai.org.cn/) — 上海人工智能实验室的开源家族，书生系列覆盖语言与多模态，学术生态活跃。
+- [Ai2 OLMo](https://allenai.org/olmo) — 完全开放的模型家族，权重、训练数据与代码一并公开，面向可复现的研究。
+- [Thinking Machines Inkling](https://thinkingmachines.ai/) — 新晋前沿实验室，Inkling 系列面向通用推理与 Agent 任务，强调可定制。
+- [Liquid AI](https://www.liquid.ai/) — 端侧优先的模型家族，LFM 系列面向设备本地推理与低功耗部署。
+- [Reka](https://www.reka.ai/) — 多模态模型家族，覆盖文本、视觉与边缘部署，主打小体积高效率。
+- [IBM Granite](https://www.ibm.com/granite) — IBM 的企业级开放模型家族，覆盖语言、代码与时间序列，强调合规。
+- [Writer Palmyra](https://writer.com/) — Writer 的企业模型家族，Palmyra 系列面向内容生成与企业工作流。
+- [AI21 Jamba](https://www.ai21.com/) — 混合 SSM-Transformer 架构，Jamba 系列主打长上下文与推理效率。
+- [TII Falcon](https://falconllm.tii.ae/) — 阿联酋 TII 的开放权重家族，覆盖语言与多模态，是中东地区的代表模型。
 - [Naver HyperCLOVA X](https://clova.ai/hyperclova) — 韩国 Naver 的模型家族，韩语与本地文化理解见长，提供企业级 API。
 - [LG EXAONE](https://www.lgresearch.ai/) — LG AI 研究院的模型家族，韩英双语并重，开源权重与 API 平台并行。
+- [Upstage Solar](https://www.upstage.ai/) — 韩国 Upstage 的模型家族，Solar 系列面向企业文档与韩语场景。
 - [NTT tsuzumi](https://www.rd.ntt/e/research/LLM_tsuzumi.html) — 日本 NTT 的轻量模型家族，主打日语能力与低算力、本地化部署。
+- [Sakana AI](https://sakana.ai/) — 日本 Sakana AI 的模型家族，Fugu 系列主打多模型编排与推理。
 - [Sarvam](https://www.sarvam.ai/) — 印度全栈 AI 平台，覆盖印度多语言语音与文本模型，主打本地化。
 
 ## 视频生成模型
@@ -127,14 +141,14 @@
 
 从文本或图片生成 3D 资产，以及数字人视频两类工具；3D 侧含开源权重方案。
 
-- [Meshy](https://www.meshy.ai/) — 文本/图片生成 3D 模型，覆盖游戏资产与 3D 打印。
-- [Hyper3D Rodin](https://hyper3d.ai/) — 高质量 3D 资产生成，支持文本与图片输入。
-- [腾讯 Hunyuan3D](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1) — 腾讯的开源 3D 生成模型，支持纹理与几何生成。
-- [TRELLIS](https://github.com/microsoft/TRELLIS.2) — 微软的开源 3D 生成模型，从图片重建带纹理的资产。
-- [Tripo](https://www.tripo3d.ai/) — 面向游戏与电商的 3D 资产生成，支持文本与图片输入。
-- [Stable Fast 3D](https://github.com/Stability-AI/stable-fast-3d) — Stability AI 的开源图生 3D 模型，强调生成速度。
-- [HeyGen](https://www.heygen.com/) — 数字人视频平台，支持形象克隆、口型同步与多语言配音。
-- [Synthesia](https://www.synthesia.io/) — 企业级数字人视频平台，主打培训与营销场景。
+- [Tripo AI](https://www.tripo3d.ai/) — 文本/图片/草图转 3D 的在线生成器，同类产品中流量领先，面向游戏与电商。
+- [Meshy](https://www.meshy.ai/) — 文本/图片生成 3D 资产的老牌平台，覆盖游戏资产与 3D 打印，工作流完整（建模、纹理、绑骨）。
+- [Hyper3D Rodin](https://hyper3d.ai/) — 以几何细节见长的 3D 生成服务，支持文本与多图输入，提供精细网格与材质控制。
+- [腾讯 Hunyuan3D](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1) — 腾讯的开源 3D 生成模型（几何+纹理），可本地部署，另有在线产品版。
+- [TRELLIS 2](https://github.com/microsoft/TRELLIS.2) — 微软研究院的开源图生 3D 模型（4B 参数），输出 PBR 贴图资产，可生成 1536³ 高分辨率。
+- [Stable Fast 3D](https://github.com/Stability-AI/stable-fast-3d) — Stability AI 的开源图生 3D 模型，强调生成速度（已被更强的 SPAR3D 接棒）。
+- [HeyGen](https://www.heygen.com/) — 数字人视频平台，形象克隆、口型同步与多语言配音见长，可端到端自动成片。
+- [Synthesia](https://www.synthesia.io/) — 企业级数字人视频平台，主打培训与营销场景，企业合规体系完善。
 
 ## 模型平台
 
