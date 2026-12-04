@@ -42,6 +42,21 @@
       "name": "Synthesia",
       "url": "https://www.synthesia.io/",
       "description": "企业级数字人视频平台，主打培训与营销场景，企业合规体系完善。"
+    },
+    {
+      "name": "Sparc3D",
+      "url": "https://sparc3d.github.io/",
+      "description": "腾讯 Hunyuan 团队的 3D 生成模型，点云与网格双表征，细节与完整性兼顾。"
+    },
+    {
+      "name": "CSM",
+      "url": "https://csm.ai/",
+      "description": "Common Sense Machines 的 3D 生成平台，文本/图片转 3D，横评常客。"
+    },
+    {
+      "name": "D-ID",
+      "url": "https://www.d-id.com/",
+      "description": "数字人视频平台，照片开口说话的早期代表，主打营销与客服场景。"
     }
   ]
 }

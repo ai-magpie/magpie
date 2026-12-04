@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 221 个工具 · 数据更新 2026-11-29
+收录 224 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -149,6 +149,9 @@
 - [Stable Fast 3D](https://github.com/Stability-AI/stable-fast-3d) — Stability AI 的开源图生 3D 模型，强调生成速度（已被更强的 SPAR3D 接棒）。
 - [HeyGen](https://www.heygen.com/) — 数字人视频平台，形象克隆、口型同步与多语言配音见长，可端到端自动成片。
 - [Synthesia](https://www.synthesia.io/) — 企业级数字人视频平台，主打培训与营销场景，企业合规体系完善。
+- [Sparc3D](https://sparc3d.github.io/) — 腾讯 Hunyuan 团队的 3D 生成模型，点云与网格双表征，细节与完整性兼顾。
+- [CSM](https://csm.ai/) — Common Sense Machines 的 3D 生成平台，文本/图片转 3D，横评常客。
+- [D-ID](https://www.d-id.com/) — 数字人视频平台，照片开口说话的早期代表，主打营销与客服场景。
 
 ## 模型平台
 
