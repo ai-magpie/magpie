@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 177 个工具 · 数据更新 2026-11-29
+收录 178 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -62,6 +62,7 @@
 - [Runway](https://runwayml.com/) — 面向影视与广告的创作套件，含生成、编辑与后期工具。
 - [Luma Dream Machine](https://lumalabs.ai/dream-machine) — 快速迭代的视频生成产品，强调自然运镜与一致角色。
 - [Pika](https://pika.art/) — 轻量特效与短视频生成，适合社交媒体内容。
+- [Magic Hour](https://magichour.ai/) — 浏览器端 AI 视频、图像与音频创作及编辑平台，支持图生视频、对口型与换脸，并提供 API 与 SDK。
 - [Lightricks LTX](https://huggingface.co/Lightricks/LTX-Video) — 开源权重视频模型，产品站为 ltx.studio，支持较快生成与本地部署。
 - [腾讯 HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) — 开源权重视频生成模型，支持本地推理与二次开发。
 - [Genmo Mochi](https://github.com/genmoai/mochi) — 开源权重视频模型，适合研究与自部署实验。

@@ -49,6 +49,11 @@
       "description": "轻量特效与短视频生成，适合社交媒体内容。"
     },
     {
+      "name": "Magic Hour",
+      "url": "https://magichour.ai/",
+      "description": "浏览器端 AI 视频、图像与音频创作及编辑平台，支持图生视频、对口型与换脸，并提供 API 与 SDK。"
+    },
+    {
       "name": "Lightricks LTX",
       "url": "https://huggingface.co/Lightricks/LTX-Video",
       "description": "开源权重视频模型，产品站为 ltx.studio，支持较快生成与本地部署。"
