@@ -15,8 +15,8 @@
     },
     {
       "name": "快手 Kling",
-      "url": "https://klingai.com/",
-      "description": "支持较长时长、多模态参考与镜头控制，面向创作者。"
+      "url": "https://kling.ai/",
+      "description": "支持较长时长、多模态参考与镜头控制，面向创作者，中文站为 klingai.com。"
     },
     {
       "name": "ByteDance Seedance",
@@ -49,6 +49,26 @@
       "description": "轻量特效与短视频生成，适合社交媒体内容。"
     },
     {
+      "name": "即梦 AI",
+      "url": "https://jimeng.jianying.com/",
+      "description": "字节跳动的 AIGC 创作平台，文生视频居国内第一梯队。"
+    },
+    {
+      "name": "PixVerse",
+      "url": "https://pixverse.ai/",
+      "description": "自研视频生成模型，提供网页端与 API，为国际市场常用选择。"
+    },
+    {
+      "name": "SpokesX",
+      "url": "https://www.spokesx.com/",
+      "description": "面向品牌与小团队的 AI 口播及短视频制作工作台，支持可复用虚拟演员、生成前积分报价与人工审阅，附免登录视频规划工具集。"
+    },
+    {
+      "name": "Magic Hour",
+      "url": "https://magichour.ai/",
+      "description": "浏览器端 AI 视频、图像与音频创作及编辑平台，支持图生视频、对口型与换脸，并提供 API 与 SDK。"
+    },
+    {
       "name": "Lightricks LTX",
       "url": "https://huggingface.co/Lightricks/LTX-Video",
       "description": "开源权重视频模型，产品站为 ltx.studio，支持较快生成与本地部署。"
@@ -61,7 +81,7 @@
     {
       "name": "Genmo Mochi",
       "url": "https://github.com/genmoai/mochi",
-      "description": "开源权重视频模型，适合研究与自部署实验。"
+      "description": "开源权重视频模型的研究预览，更新放缓，适合自部署实验。"
     }
   ]
 }

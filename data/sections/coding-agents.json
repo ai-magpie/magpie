@@ -25,13 +25,18 @@
     },
     {
       "name": "OpenHands",
-      "url": "https://github.com/All-Hands-AI/OpenHands",
+      "url": "https://github.com/OpenHands/OpenHands",
       "description": "开源自主编程 Agent，可在沙箱中执行多步开发任务。"
     },
     {
+      "name": "Devin",
+      "url": "https://devin.ai/",
+      "description": "Cognition 的云端自主软件工程师 Agent，多 Agent 产品线代表。"
+    },
+    {
       "name": "Goose",
-      "url": "https://github.com/block/goose",
-      "description": "Block 开源的本地 Agent，支持扩展与多模型接入。"
+      "url": "https://github.com/aaif-goose/goose",
+      "description": "开源本地 Agent，现由 AAIF（Linux 基金会）托管，支持扩展与多模型。"
     },
     {
       "name": "opencode",
@@ -56,7 +61,7 @@
     {
       "name": "Amp",
       "url": "https://ampcode.com/",
-      "description": "Sourcegraph 推出的编程 Agent，强调代码库级理解。"
+      "description": "独立公司 Amp 的编程 Agent（源自 Sourcegraph），强调代码库级理解。"
     },
     {
       "name": "Crush",

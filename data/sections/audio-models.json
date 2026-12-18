@@ -51,7 +51,12 @@
     {
       "name": "Udio",
       "url": "https://www.udio.com/",
-      "description": "文生音乐平台，强调编曲质量与分段续写。"
+      "description": "文生音乐平台，已与环球、华纳达成授权和解，将转型为授权曲库新平台。"
+    },
+    {
+      "name": "Riffusion",
+      "url": "https://riffusion.com/",
+      "description": "文生音乐平台，自研 FUZZ 模型为 Suno 之外的热门选择。"
     },
     {
       "name": "Stable Audio",

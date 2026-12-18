@@ -14,6 +14,11 @@
       "description": "对比模型质量、速度与价格，适合选型。"
     },
     {
+      "name": "LiveBench",
+      "url": "https://livebench.ai/",
+      "description": "持续更新题目的抗污染榜单，被广泛用于选型参考。"
+    },
+    {
       "name": "models.dev",
       "url": "https://models.dev/",
       "description": "开源的模型与提供商元数据库，含上下文、价格与能力标记。"
@@ -36,7 +41,7 @@
     {
       "name": "HELM",
       "url": "https://crfm.stanford.edu/helm/",
-      "description": "斯坦福 CRFM 的全景式模型评测，强调透明与可复现。"
+      "description": "斯坦福 CRFM 的全景式模型评测，强调透明与可复现，现处维护模式。"
     },
     {
       "name": "SWE-bench",

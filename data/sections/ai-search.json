@@ -1,47 +1,82 @@
 {
   "id": "ai-search",
-  "title": "AI 搜索",
-  "description": "面向 AI 的搜索与抓取 API，以及带引用的答案引擎；MCP 型检索与付费门槛见各自描述。",
+  "title": "AI 搜索与爬虫",
+  "description": "带引用的 AI 搜索引擎，与网页搜索、抓取、转换的工具及 API；模型自带联网见大模型分类。",
   "items": [
     {
       "name": "Perplexity",
       "url": "https://www.perplexity.ai/",
-      "description": "带引用的 AI 搜索与答案引擎，提供消费级产品与 API。"
+      "description": "带引用的 AI 搜索引擎，自建索引，消费级产品之外提供面向开发者的 Agent API。"
     },
     {
-      "name": "Exa",
-      "url": "https://exa.ai/",
-      "description": "面向 AI 的语义搜索 API，支持按内容与链接检索。"
+      "name": "Google AI Mode",
+      "url": "https://www.google.com/",
+      "description": "Google 搜索内置的对话式 AI 模式，直接生成带引用的答案，可生成图表等交互界面。"
     },
     {
-      "name": "Tavily",
-      "url": "https://tavily.com/",
-      "description": "为 Agent 设计的搜索 API，返回可直接使用的结果摘要。"
+      "name": "秘塔 AI 搜索",
+      "url": "https://metaso.cn/",
+      "description": "自研 MetaLLM 的国产 AI 搜索，无广告，学术与文库检索见长，结果可转为大纲与脑图。"
     },
     {
-      "name": "Brave Search API",
-      "url": "https://brave.com/search/api/",
-      "description": "独立索引的搜索 API，适合替代通用搜索引擎接口。"
-    },
-    {
-      "name": "Jina AI",
-      "url": "https://jina.ai/",
-      "description": "网页读取、搜索与向量化工具，常用于 RAG 数据准备。"
-    },
-    {
-      "name": "Firecrawl",
-      "url": "https://www.firecrawl.dev/",
-      "description": "抓取网页并转换为 Markdown 的 API，适合喂给 LLM。"
+      "name": "天工超级智能体",
+      "url": "https://www.tiangong.cn/",
+      "description": "昆仑万维的 AI 办公智能体（前身为天工 AI 搜索），国内版 tiangong.cn、海外版 skywork.ai，交付文档、PPT、表格等成品。"
     },
     {
       "name": "Kagi",
       "url": "https://kagi.com/",
-      "description": "付费无广告搜索引擎，提供 API 与可定制结果。"
+      "description": "订阅制无广告无跟踪的搜索引擎，结果可深度个性化定制（屏蔽/加权站点），提供 API。"
+    },
+    {
+      "name": "Exa",
+      "url": "https://exa.ai/",
+      "description": "为 AI 而建的语义搜索 API，按含义而非关键词检索，单次调用返回正文与关键片段。"
+    },
+    {
+      "name": "Tavily",
+      "url": "https://tavily.com/",
+      "description": "为 Agent 设计的搜索 API，返回整合好的带引用结果，LangChain 生态最常用，附 CLI 与 MCP。"
+    },
+    {
+      "name": "Brave",
+      "url": "https://brave.com/",
+      "description": "独立索引（不依赖 Google/Bing）的搜索 API，企业可选零数据保留，隐私合规见长。"
+    },
+    {
+      "name": "SerpAPI",
+      "url": "https://serpapi.com/",
+      "description": "实时抓取 Google/Bing 等搜索结果页并转为结构化 JSON 的 API，覆盖 SERP 各类模块。"
+    },
+    {
+      "name": "Jina AI",
+      "url": "https://jina.ai/",
+      "description": "一个密钥打通网页读取（URL 转 Markdown）、搜索、向量与重排的 API，RAG 数据准备常用。"
+    },
+    {
+      "name": "Firecrawl",
+      "url": "https://www.firecrawl.dev/",
+      "description": "网页抓取与转换 API，真实浏览器渲染，JS 重、登录墙页面也能输出干净 Markdown 或结构化数据。"
     },
     {
       "name": "Context7",
       "url": "https://context7.com/",
-      "description": "为编程助手提供最新文档与代码示例的检索服务，可经 MCP Server 接入。"
+      "description": "Upstash 开源的编程文档检索服务，按库与版本返回最新文档和代码示例，MCP/CLI 可接入。"
+    },
+    {
+      "name": "Crawl4AI",
+      "url": "https://crawl4ai.com/",
+      "description": "开源的 LLM 友好爬虫，为 AI 管道输出干净 Markdown 与结构化数据，免费自托管。"
+    },
+    {
+      "name": "ScrapeGraphAI",
+      "url": "https://scrapegraphai.com/",
+      "description": "开源的 LLM 驱动抓取框架，用自然语言描述即可输出结构化数据。"
+    },
+    {
+      "name": "Browser Use",
+      "url": "https://browser-use.com/",
+      "description": "开源的 LLM 浏览器操作库，让 Agent 像人一样浏览、点击、填表完成抓取任务。"
     }
   ]
 }

@@ -20,6 +20,18 @@
     {
       "host": "www.adobe.com",
       "reason": "部分页面反爬返回 403"
+    },
+    {
+      "host": "allenai.org",
+      "reason": "OLMo 页面反爬返回 403"
+    },
+    {
+      "host": "writer.com",
+      "reason": "官网对自动化请求返回 403"
+    },
+    {
+      "host": "www.ai21.com",
+      "reason": "官网 Cloudflare 挑战页返回 403"
     }
   ]
 }

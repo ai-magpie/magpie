@@ -9,14 +9,19 @@
       "description": "AI 优先的代码编辑器，支持跨文件编辑与 Agent 模式。"
     },
     {
-      "name": "Windsurf",
-      "url": "https://windsurf.com/",
-      "description": "内置 Agent 的编辑器，强调上下文感知与多步任务。"
-    },
-    {
       "name": "GitHub Copilot",
       "url": "https://github.com/features/copilot",
       "description": "GitHub 的 AI 编程助手，覆盖补全、对话与代码审查。"
+    },
+    {
+      "name": "Devin Desktop",
+      "url": "https://devin.ai/desktop",
+      "description": "Cognition 的 Agent 优先 IDE，前身为 Windsurf，以多 Agent 管理为核心。"
+    },
+    {
+      "name": "Google Antigravity",
+      "url": "https://antigravity.google/",
+      "description": "Google 的 Agent 优先 IDE，基于 Gemini，内置浏览器控制与多 Agent 管理。"
     },
     {
       "name": "Continue",

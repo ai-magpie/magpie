@@ -34,6 +34,21 @@
       "description": "模型部署与推理平台，支持自定义模型与自动扩缩容。"
     },
     {
+      "name": "Modal",
+      "url": "https://modal.com/",
+      "description": "Serverless GPU 平台，适合推理与训练的无服务器部署。"
+    },
+    {
+      "name": "SambaNova",
+      "url": "https://sambanova.ai/",
+      "description": "自研 RDU 芯片的低延迟推理服务商。"
+    },
+    {
+      "name": "NVIDIA NIM",
+      "url": "https://www.nvidia.com/en-us/ai/",
+      "description": "NVIDIA 的推理微服务与 GPU 云，依托 CUDA 生态自托管模型。"
+    },
+    {
       "name": "Replicate",
       "url": "https://replicate.com/",
       "description": "以社区模型为特色的托管推理，覆盖图像、视频与音频。"

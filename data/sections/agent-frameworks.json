@@ -16,7 +16,12 @@
     {
       "name": "AutoGen",
       "url": "https://github.com/microsoft/autogen",
-      "description": "微软的多 Agent 对话框架，用于构建可协作的智能体系统。"
+      "description": "微软的多 Agent 对话框架，仓库已归档，官方继任为 Microsoft Agent Framework。"
+    },
+    {
+      "name": "AG2",
+      "url": "https://github.com/ag2ai/ag2",
+      "description": "AutoGen 原作者团队主导的社区延续版，持续活跃迭代。"
     },
     {
       "name": "Microsoft Agent Framework",
@@ -57,6 +62,11 @@
       "name": "Mastra",
       "url": "https://mastra.ai/",
       "description": "TypeScript 优先的 Agent 框架，内置工作流、记忆与评测。"
+    },
+    {
+      "name": "Vercel AI SDK",
+      "url": "https://ai-sdk.dev/",
+      "description": "TypeScript 生态的 AI 应用 SDK，统一多模型、工具与结构化输出。"
     },
     {
       "name": "DSPy",

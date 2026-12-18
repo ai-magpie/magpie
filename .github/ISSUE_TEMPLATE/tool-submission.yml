@@ -47,7 +47,7 @@ body:
         - "Agent 开发框架（agent-frameworks）"
         - "Agent Skills（skills）"
         - "MCP 生态（mcp）"
-        - "AI 搜索（ai-search）"
+        - "AI 搜索与爬虫（ai-search）"
         - "知识库与 RAG（knowledge-base）"
         - "办公与通用 Agent（productivity）"
         - "学习资源（learning）"

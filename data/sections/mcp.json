@@ -15,8 +15,13 @@
     },
     {
       "name": "Smithery",
-      "url": "https://smithery.ai/",
-      "description": "MCP Server 目录与托管服务，支持一键接入客户端。"
+      "url": "https://www.smithery.ai/",
+      "description": "MCP Server 目录，现由 Arcade.dev 运营，托管接入服务已关停。"
+    },
+    {
+      "name": "PulseMCP",
+      "url": "https://www.pulsemcp.com/",
+      "description": "万级规模的 MCP Server 目录，官方 Registry 共建方之一。"
     },
     {
       "name": "mcp.so",
@@ -35,8 +40,8 @@
     },
     {
       "name": "FastMCP",
-      "url": "https://github.com/jlowin/fastmcp",
-      "description": "用 Python 快速编写 MCP Server 的框架。"
+      "url": "https://github.com/PrefectHQ/fastmcp",
+      "description": "用 Python 快速编写 MCP Server 的框架，现由 Prefect 维护。"
     },
     {
       "name": "MCP Inspector",
@@ -51,7 +56,7 @@
     {
       "name": "MCP Python SDK",
       "url": "https://github.com/modelcontextprotocol/python-sdk",
-      "description": "官方 Python SDK，与社区项目 FastMCP 2.x 同源，用于实现 Server 与 Client。"
+      "description": "官方 Python SDK，内置 fastmcp 包；社区独立版 FastMCP 现由 Prefect 维护。"
     }
   ]
 }
