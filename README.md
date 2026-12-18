@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 247 个工具 · 数据更新 2026-11-29
+收录 248 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -101,6 +101,7 @@
 - [Pika](https://pika.art/) — 轻量特效与短视频生成，适合社交媒体内容。
 - [即梦 AI](https://jimeng.jianying.com/) — 字节跳动的 AIGC 创作平台，文生视频居国内第一梯队。
 - [PixVerse](https://pixverse.ai/) — 自研视频生成模型，提供网页端与 API，为国际市场常用选择。
+- [SpokesX](https://www.spokesx.com/) — 面向品牌与小团队的 AI 口播及短视频制作工作台，支持可复用虚拟演员、生成前积分报价与人工审阅，附免登录视频规划工具集。
 - [Lightricks LTX](https://huggingface.co/Lightricks/LTX-Video) — 开源权重视频模型，产品站为 ltx.studio，支持较快生成与本地部署。
 - [腾讯 HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) — 开源权重视频生成模型，支持本地推理与二次开发。
 - [Genmo Mochi](https://github.com/genmoai/mochi) — 开源权重视频模型的研究预览，更新放缓，适合自部署实验。
