@@ -49,6 +49,11 @@
       "description": "主流 AI 图像平台之一，已被 Canva 收购，擅长资产与工作流。"
     },
     {
+      "name": "Beautyface",
+      "url": "https://beautyface.app/",
+      "description": "浏览器端的 AI 写真与人像编辑工具：上传自拍生成影棚布光的职业头像，可换背景、换装、修饰肤质与重新打光。"
+    },
+    {
       "name": "FLUX",
       "url": "https://bfl.ai/",
       "description": "Black Forest Labs 的图像模型家族，开源权重与托管 API 并行。"
