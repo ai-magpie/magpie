@@ -259,7 +259,7 @@
 
 ## Agent Skills
 
-把可复用能力封装成 SKILL.md 的规范、注册表与合集；不逐个收录技能包。
+把可复用能力封装成 SKILL.md 的规范、注册表与合集；代表性技能可收，不逐个收录技能包。
 
 - [Agent Skills 规范](https://agentskills.io/specification) — SKILL.md 的字段、目录结构与加载规则，跨工具通用的能力封装格式。
 - [anthropics/skills](https://github.com/anthropics/skills) — Anthropic 官方技能示例与 skill-creator，可作为编写模板。

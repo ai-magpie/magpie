@@ -1,7 +1,7 @@
 {
   "id": "skills",
   "title": "Agent Skills",
-  "description": "把可复用能力封装成 SKILL.md 的规范、注册表与合集；不逐个收录技能包。",
+  "description": "把可复用能力封装成 SKILL.md 的规范、注册表与合集；代表性技能可收，不逐个收录技能包。",
   "items": [
     {
       "name": "Agent Skills 规范",
