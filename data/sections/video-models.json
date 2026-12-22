@@ -69,6 +69,11 @@
       "description": "浏览器端 AI 视频、图像与音频创作及编辑平台，支持图生视频、对口型与换脸，并提供 API 与 SDK。"
     },
     {
+      "name": "PalaPili",
+      "url": "https://palapili.com/",
+      "description": "浏览器内的多模型视觉 AI 工作台：文生图、图生视频与精修工具共用一张无限画布，画面可无限延展、分支并排比较。"
+    },
+    {
       "name": "Lightricks LTX",
       "url": "https://huggingface.co/Lightricks/LTX-Video",
       "description": "开源权重视频模型，产品站为 ltx.studio，支持较快生成与本地部署。"
