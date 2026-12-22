@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 252 个工具 · 数据更新 2026-11-29
+收录 254 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -104,6 +104,7 @@
 - [SpokesX](https://www.spokesx.com/) — 面向品牌与小团队的 AI 口播及短视频制作工作台，支持可复用虚拟演员、生成前积分报价与人工审阅，附免登录视频规划工具集。
 - [Magic Hour](https://magichour.ai/) — 浏览器端 AI 视频、图像与音频创作及编辑平台，支持图生视频、对口型与换脸，并提供 API 与 SDK。
 - [PalaPili](https://palapili.com/) — 浏览器内的多模型视觉 AI 工作台：文生图、图生视频与精修工具共用一张无限画布，画面可无限延展、分支并排比较。
+- [Shuffle](https://www.textshuffle.com/) — 用产品或项目照片制作短视频并自动生成配文，用户确认后，Shuffle 可立即或定时将内容发布到 Instagram、TikTok 和 YouTube。
 - [Lightricks LTX](https://huggingface.co/Lightricks/LTX-Video) — 开源权重视频模型，产品站为 ltx.studio，支持较快生成与本地部署。
 - [腾讯 HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) — 开源权重视频生成模型，支持本地推理与二次开发。
 - [Genmo Mochi](https://github.com/genmoai/mochi) — 开源权重视频模型的研究预览，更新放缓，适合自部署实验。
@@ -258,7 +259,7 @@
 
 ## Agent Skills
 
-把可复用能力封装成 SKILL.md 的规范、注册表与合集；不逐个收录技能包。
+把可复用能力封装成 SKILL.md 的规范、注册表与合集；代表性技能可收，不逐个收录技能包。
 
 - [Agent Skills 规范](https://agentskills.io/specification) — SKILL.md 的字段、目录结构与加载规则，跨工具通用的能力封装格式。
 - [anthropics/skills](https://github.com/anthropics/skills) — Anthropic 官方技能示例与 skill-creator，可作为编写模板。
@@ -266,6 +267,7 @@
 - [skills.sh](https://skills.sh/) — Vercel 维护的技能注册表与安装 CLI，可浏览和分发技能。
 - [awesome-claude-skills](https://github.com/Chat2AnyLLM/awesome-claude-skills) — 社区维护的技能索引，按来源仓库汇总可发现的 SKILL.md。
 - [obra/superpowers](https://github.com/obra/superpowers) — 面向工程流程的技能合集，覆盖规划、调试与协作。
+- [Akii Schema Markup](https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/tree/main/skills/schema-markup) — 用 Claude Code 检查单个网页已有的结构化数据，并生成或审核符合页面内容的 JSON-LD 建议。
 - [DSH Skills](https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/docs/subsystems/skills.zh.md) — DSH 的技能子系统文档，说明技能发现、加载与调用方式。
 
 ## MCP 生态

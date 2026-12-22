@@ -1,7 +1,7 @@
 {
   "id": "skills",
   "title": "Agent Skills",
-  "description": "把可复用能力封装成 SKILL.md 的规范、注册表与合集；不逐个收录技能包。",
+  "description": "把可复用能力封装成 SKILL.md 的规范、注册表与合集；代表性技能可收，不逐个收录技能包。",
   "items": [
     {
       "name": "Agent Skills 规范",
@@ -32,6 +32,11 @@
       "name": "obra/superpowers",
       "url": "https://github.com/obra/superpowers",
       "description": "面向工程流程的技能合集，覆盖规划、调试与协作。"
+    },
+    {
+      "name": "Akii Schema Markup",
+      "url": "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/tree/main/skills/schema-markup",
+      "description": "用 Claude Code 检查单个网页已有的结构化数据，并生成或审核符合页面内容的 JSON-LD 建议。"
     },
     {
       "name": "DSH Skills",

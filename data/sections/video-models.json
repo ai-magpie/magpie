@@ -74,6 +74,11 @@
       "description": "浏览器内的多模型视觉 AI 工作台：文生图、图生视频与精修工具共用一张无限画布，画面可无限延展、分支并排比较。"
     },
     {
+      "name": "Shuffle",
+      "url": "https://www.textshuffle.com/",
+      "description": "用产品或项目照片制作短视频并自动生成配文，用户确认后，Shuffle 可立即或定时将内容发布到 Instagram、TikTok 和 YouTube。"
+    },
+    {
       "name": "Lightricks LTX",
       "url": "https://huggingface.co/Lightricks/LTX-Video",
       "description": "开源权重视频模型，产品站为 ltx.studio，支持较快生成与本地部署。"
