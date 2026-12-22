@@ -107,6 +107,11 @@
       "name": "ModelScope 魔搭",
       "url": "https://modelscope.cn/",
       "description": "国内模型社区与托管平台，按在线推理平台属性归入此处；模型仓库浏览见模型目录分类。"
+    },
+    {
+      "name": "Ace Data Cloud",
+      "url": "https://platform.acedata.cloud/",
+      "description": "托管模型平台，对话提供 OpenAI 兼容接口，图像与视频生成按实际用量消耗积分。"
     }
   ]
 }

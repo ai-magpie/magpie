@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 249 个工具 · 数据更新 2026-11-29
+收录 252 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -103,6 +103,7 @@
 - [PixVerse](https://pixverse.ai/) — 自研视频生成模型，提供网页端与 API，为国际市场常用选择。
 - [SpokesX](https://www.spokesx.com/) — 面向品牌与小团队的 AI 口播及短视频制作工作台，支持可复用虚拟演员、生成前积分报价与人工审阅，附免登录视频规划工具集。
 - [Magic Hour](https://magichour.ai/) — 浏览器端 AI 视频、图像与音频创作及编辑平台，支持图生视频、对口型与换脸，并提供 API 与 SDK。
+- [PalaPili](https://palapili.com/) — 浏览器内的多模型视觉 AI 工作台：文生图、图生视频与精修工具共用一张无限画布，画面可无限延展、分支并排比较。
 - [Lightricks LTX](https://huggingface.co/Lightricks/LTX-Video) — 开源权重视频模型，产品站为 ltx.studio，支持较快生成与本地部署。
 - [腾讯 HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) — 开源权重视频生成模型，支持本地推理与二次开发。
 - [Genmo Mochi](https://github.com/genmoai/mochi) — 开源权重视频模型的研究预览，更新放缓，适合自部署实验。
@@ -120,6 +121,7 @@
 - [Adobe Firefly](https://www.adobe.com/products/firefly.html) — 集成在 Adobe 创意工具中的生成模型，强调商用授权与素材工作流。
 - [Krea](https://www.krea.ai/) — 面向创作者的实时生成与放大工具，支持风格参考与局部编辑。
 - [Leonardo](https://leonardo.ai/) — 主流 AI 图像平台之一，已被 Canva 收购，擅长资产与工作流。
+- [Beautyface](https://beautyface.app/) — 浏览器端的 AI 写真与人像编辑工具：上传自拍生成影棚布光的职业头像，可换背景、换装、修饰肤质与重新打光。
 - [FLUX](https://bfl.ai/) — Black Forest Labs 的图像模型家族，开源权重与托管 API 并行。
 - [Stable Diffusion](https://stability.ai/) — Stability AI 的开源权重图像模型，社区微调与工具链成熟。
 - [Qwen-Image](https://github.com/QwenLM/Qwen-Image) — 阿里通义的开源图像模型，中文文字渲染与图像编辑见长。
@@ -184,6 +186,7 @@
 - [火山方舟](https://www.volcengine.com/product/ark) — 字节跳动的模型服务平台，托管豆包与 Seed 系列。
 - [阿里百炼](https://www.aliyun.com/product/bailian) — 阿里云的模型与应用平台，托管通义与第三方模型。
 - [ModelScope 魔搭](https://modelscope.cn/) — 国内模型社区与托管平台，按在线推理平台属性归入此处；模型仓库浏览见模型目录分类。
+- [Ace Data Cloud](https://platform.acedata.cloud/) — 托管模型平台，对话提供 OpenAI 兼容接口，图像与视频生成按实际用量消耗积分。
 
 ## 本地模型与推理
 
