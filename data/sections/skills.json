@@ -42,6 +42,11 @@
       "name": "DSH Skills",
       "url": "https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/docs/subsystems/skills.zh.md",
       "description": "DSH 的技能子系统文档，说明技能发现、加载与调用方式。"
+    },
+    {
+      "name": "HealthVietnam",
+      "url": "https://github.com/healthvietnam/healthvietnam.com",
+      "description": "健康与临床工具合集（5 个 SKILL.md 临床/营养技能 + 免鉴权 Remote MCP），提供 60 个浏览器端 Zero-PHI 医学计算器、52 套循证健康测验与 13.4 万+ 越南医疗机构目录。"
     }
   ]
 }

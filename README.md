@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 254 个工具 · 数据更新 2026-11-29
+收录 255 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -269,6 +269,7 @@
 - [obra/superpowers](https://github.com/obra/superpowers) — 面向工程流程的技能合集，覆盖规划、调试与协作。
 - [Akii Schema Markup](https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/tree/main/skills/schema-markup) — 用 Claude Code 检查单个网页已有的结构化数据，并生成或审核符合页面内容的 JSON-LD 建议。
 - [DSH Skills](https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/docs/subsystems/skills.zh.md) — DSH 的技能子系统文档，说明技能发现、加载与调用方式。
+- [HealthVietnam](https://github.com/healthvietnam/healthvietnam.com) — 健康与临床工具合集（5 个 SKILL.md 临床/营养技能 + 免鉴权 Remote MCP），提供 60 个浏览器端 Zero-PHI 医学计算器、52 套循证健康测验与 13.4 万+ 越南医疗机构目录。
 
 ## MCP 生态
 
