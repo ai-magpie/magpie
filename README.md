@@ -370,6 +370,7 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 - [OpenCompass](https://github.com/open-compass/OpenCompass) — 上海 AI Lab 的开源评测体系，覆盖语言与多模态基准。
 - [HELM](https://crfm.stanford.edu/helm/) — 斯坦福 CRFM 的全景式模型评测，强调透明与可复现，现处维护模式。
 - [SWE-bench](https://www.swebench.com/) — 真实仓库 Issue 的编程评测，衡量 Agent 修 bug 能力。
+- [山羊胡 GoatHub 58q8](https://www.58q8.com/compare?utm_source=ai-magpie&utm_medium=referral&utm_campaign=batch1) — AI 工具选型与核验站：付费前查免费额度、水印、商用许可与国内直连，30 条工具深核验、24 个场景、16 维并排对比不打分。
 
 ## 贡献
 
