@@ -112,6 +112,11 @@
       "name": "Ace Data Cloud",
       "url": "https://platform.acedata.cloud/",
       "description": "托管模型平台，对话提供 OpenAI 兼容接口，图像与视频生成按实际用量消耗积分。"
+    },
+    {
+      "name": "SuperToken",
+      "url": "https://supertoken.id/",
+      "description": "预付费的多模型 AI API 网关，兼容 OpenAI 与 Anthropic 接口，用一个 API key 调用多家模型。"
     }
   ]
 }

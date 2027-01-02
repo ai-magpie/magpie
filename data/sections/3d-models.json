@@ -45,8 +45,8 @@
     },
     {
       "name": "Sparc3D",
-      "url": "https://sparc3d.github.io/",
-      "description": "腾讯 Hunyuan 团队的 3D 生成模型，点云与网格双表征，细节与完整性兼顾。"
+      "url": "https://github.com/lizhihao6/Sparc3D",
+      "description": "高分辨率 3D 形状建模框架，用稀疏表示与稀疏 VAE 重建细节丰富的网格，Hi3D v1.0 在其基础上构建。"
     },
     {
       "name": "CSM",
