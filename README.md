@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 257 个工具 · 数据更新 2026-11-29
+收录 259 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -31,6 +31,7 @@
 - [办公与通用 Agent](#办公与通用-agent)
 - [学习资源](#学习资源)
 - [模型目录与榜单](#模型目录与榜单)
+- [工具导航](#工具导航)
 
 ## 大模型
 
@@ -291,7 +292,7 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 
 ## AI 搜索与爬虫
 
-带引用的 AI 搜索引擎，与网页搜索、抓取、转换的工具及 API；模型自带联网见大模型分类。
+带引用的 AI 搜索引擎，与网页搜索、抓取、转换及 AI 可见度检查的工具与 API；模型自带联网见大模型分类。
 
 - [Perplexity](https://www.perplexity.ai/) — 带引用的 AI 搜索引擎，自建索引，消费级产品之外提供面向开发者的 Agent API。
 - [Google AI Mode](https://www.google.com/) — Google 搜索内置的对话式 AI 模式，直接生成带引用的答案，可生成图表等交互界面。
@@ -308,6 +309,7 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 - [Crawl4AI](https://crawl4ai.com/) — 开源的 LLM 友好爬虫，为 AI 管道输出干净 Markdown 与结构化数据，免费自托管。
 - [ScrapeGraphAI](https://scrapegraphai.com/) — 开源的 LLM 驱动抓取框架，用自然语言描述即可输出结构化数据。
 - [Browser Use](https://browser-use.com/) — 开源的 LLM 浏览器操作库，让 Agent 像人一样浏览、点击、填表完成抓取任务。
+- [CrestGeo](https://crestgeo.com) — 输入品牌名或网址，查看品牌在豆包等 AI 里的可见度，并检查网站的 robots.txt、JSON-LD、llms.txt 等技术信号。
 
 ## 知识库与 RAG
 
@@ -373,6 +375,12 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 - [OpenCompass](https://github.com/open-compass/OpenCompass) — 上海 AI Lab 的开源评测体系，覆盖语言与多模态基准。
 - [HELM](https://crfm.stanford.edu/helm/) — 斯坦福 CRFM 的全景式模型评测，强调透明与可复现，现处维护模式。
 - [SWE-bench](https://www.swebench.com/) — 真实仓库 Issue 的编程评测，衡量 Agent 修 bug 能力。
+
+## 工具导航
+
+AI 工具导航、目录与选型站，按场景、可用性与对比信息帮助发现工具。
+
+- [58q8 山羊胡导航](https://www.58q8.com/) — 按场景包整理 AI 工具的导航站，并单列国内可用已核验工具，支持多个工具字段并排对比。
 
 ## 贡献
 

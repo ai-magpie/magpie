@@ -1,0 +1,12 @@
+{
+  "id": "tool-directories",
+  "title": "工具导航",
+  "description": "AI 工具导航、目录与选型站，按场景、可用性与对比信息帮助发现工具。",
+  "items": [
+    {
+      "name": "58q8 山羊胡导航",
+      "url": "https://www.58q8.com/",
+      "description": "按场景包整理 AI 工具的导航站，并单列国内可用已核验工具，支持多个工具字段并排对比。"
+    }
+  ]
+}

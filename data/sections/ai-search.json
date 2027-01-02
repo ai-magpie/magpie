@@ -1,7 +1,7 @@
 {
   "id": "ai-search",
   "title": "AI 搜索与爬虫",
-  "description": "带引用的 AI 搜索引擎，与网页搜索、抓取、转换的工具及 API；模型自带联网见大模型分类。",
+  "description": "带引用的 AI 搜索引擎，与网页搜索、抓取、转换及 AI 可见度检查的工具与 API；模型自带联网见大模型分类。",
   "items": [
     {
       "name": "Perplexity",
@@ -77,6 +77,11 @@
       "name": "Browser Use",
       "url": "https://browser-use.com/",
       "description": "开源的 LLM 浏览器操作库，让 Agent 像人一样浏览、点击、填表完成抓取任务。"
+    },
+    {
+      "name": "CrestGeo",
+      "url": "https://crestgeo.com",
+      "description": "输入品牌名或网址，查看品牌在豆包等 AI 里的可见度，并检查网站的 robots.txt、JSON-LD、llms.txt 等技术信号。"
     }
   ]
 }
