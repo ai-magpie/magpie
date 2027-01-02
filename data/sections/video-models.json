@@ -79,6 +79,16 @@
       "description": "用产品或项目照片制作短视频并自动生成配文，用户确认后，Shuffle 可立即或定时将内容发布到 Instagram、TikTok 和 YouTube。"
     },
     {
+      "name": "魔偶 AI",
+      "url": "https://www.moouai.com/",
+      "description": "面向短剧和商品视频制作的浏览器工作台，把剧本拆分、角色参考、分镜与生成镜头组织在一张可视化画布上。"
+    },
+    {
+      "name": "LobbyClip",
+      "url": "https://www.lobbyclip.com/",
+      "description": "将两张朋友、情侣或宠物照片制作成短篇双人视频，先预览照片布局，再选择视频生成。"
+    },
+    {
       "name": "Lightricks LTX",
       "url": "https://huggingface.co/Lightricks/LTX-Video",
       "description": "开源权重视频模型，产品站为 ltx.studio，支持较快生成与本地部署。"
@@ -87,11 +97,6 @@
       "name": "腾讯 HunyuanVideo",
       "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
       "description": "开源权重视频生成模型，支持本地推理与二次开发。"
-    },
-    {
-      "name": "Genmo Mochi",
-      "url": "https://github.com/genmoai/mochi",
-      "description": "开源权重视频模型的研究预览，更新放缓，适合自部署实验。"
     }
   ]
 }

@@ -32,6 +32,10 @@
     {
       "host": "www.ai21.com",
       "reason": "官网 Cloudflare 挑战页返回 403"
+    },
+    {
+      "host": "ai.meta.com",
+      "reason": "官网对自动化请求返回 400 或重置连接"
     }
   ]
 }

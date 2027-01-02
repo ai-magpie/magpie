@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 255 个工具 · 数据更新 2026-11-29
+收录 257 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -105,9 +105,10 @@
 - [Magic Hour](https://magichour.ai/) — 浏览器端 AI 视频、图像与音频创作及编辑平台，支持图生视频、对口型与换脸，并提供 API 与 SDK。
 - [PalaPili](https://palapili.com/) — 浏览器内的多模型视觉 AI 工作台：文生图、图生视频与精修工具共用一张无限画布，画面可无限延展、分支并排比较。
 - [Shuffle](https://www.textshuffle.com/) — 用产品或项目照片制作短视频并自动生成配文，用户确认后，Shuffle 可立即或定时将内容发布到 Instagram、TikTok 和 YouTube。
+- [魔偶 AI](https://www.moouai.com/) — 面向短剧和商品视频制作的浏览器工作台，把剧本拆分、角色参考、分镜与生成镜头组织在一张可视化画布上。
+- [LobbyClip](https://www.lobbyclip.com/) — 将两张朋友、情侣或宠物照片制作成短篇双人视频，先预览照片布局，再选择视频生成。
 - [Lightricks LTX](https://huggingface.co/Lightricks/LTX-Video) — 开源权重视频模型，产品站为 ltx.studio，支持较快生成与本地部署。
 - [腾讯 HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) — 开源权重视频生成模型，支持本地推理与二次开发。
-- [Genmo Mochi](https://github.com/genmoai/mochi) — 开源权重视频模型的研究预览，更新放缓，适合自部署实验。
 
 ## 图像生成模型
 
@@ -123,6 +124,7 @@
 - [Krea](https://www.krea.ai/) — 面向创作者的实时生成与放大工具，支持风格参考与局部编辑。
 - [Leonardo](https://leonardo.ai/) — 主流 AI 图像平台之一，已被 Canva 收购，擅长资产与工作流。
 - [Beautyface](https://beautyface.app/) — 浏览器端的 AI 写真与人像编辑工具：上传自拍生成影棚布光的职业头像，可换背景、换装、修饰肤质与重新打光。
+- [OVOV AI](https://ovov.ai/) — 用文字或参考图生成和编辑图片，还可将单张图的主体与补绘的背景拆开，导出分层 PSD 或独立 PNG。
 - [FLUX](https://bfl.ai/) — Black Forest Labs 的图像模型家族，开源权重与托管 API 并行。
 - [Stable Diffusion](https://stability.ai/) — Stability AI 的开源权重图像模型，社区微调与工具链成熟。
 - [Qwen-Image](https://github.com/QwenLM/Qwen-Image) — 阿里通义的开源图像模型，中文文字渲染与图像编辑见长。
@@ -158,7 +160,7 @@
 - [Stable Fast 3D](https://github.com/Stability-AI/stable-fast-3d) — Stability AI 的开源图生 3D 模型，强调生成速度（已被更强的 SPAR3D 接棒）。
 - [HeyGen](https://www.heygen.com/) — 数字人视频平台，形象克隆、口型同步与多语言配音见长，可端到端自动成片。
 - [Synthesia](https://www.synthesia.io/) — 企业级数字人视频平台，主打培训与营销场景，企业合规体系完善。
-- [Sparc3D](https://sparc3d.github.io/) — 腾讯 Hunyuan 团队的 3D 生成模型，点云与网格双表征，细节与完整性兼顾。
+- [Sparc3D](https://github.com/lizhihao6/Sparc3D) — 高分辨率 3D 形状建模框架，用稀疏表示与稀疏 VAE 重建细节丰富的网格，Hi3D v1.0 在其基础上构建。
 - [CSM](https://csm.ai/) — Common Sense Machines 的 3D 生成平台，文本/图片转 3D，横评常客。
 - [D-ID](https://www.d-id.com/) — 数字人视频平台，照片开口说话的早期代表，主打营销与客服场景。
 
@@ -351,7 +353,7 @@ Model Context Protocol 的规范、注册表、目录与开发工具；不逐个
 - [Hugging Face Learn](https://huggingface.co/learn) — Hugging Face 的免费课程与教程，覆盖 NLP、Agent 与模型部署。
 - [fast.ai](https://www.fast.ai/) — 面向实践者的免费深度学习课程，强调自顶向下学习。
 - [Karpathy Zero to Hero](https://karpathy.ai/zero-to-hero.html) — 从零实现语言模型的系列课程，适合理解 LLM 原理。
-- [3Blue1Brown 神经网络](https://www.3blue1brown.com/topic/neural-networks) — 神经网络与 Transformer 的可视化视频，理解原理的最佳入门。
+- [3Blue1Brown 神经网络](https://www.3blue1brown.com/topics/neural-networks) — 神经网络与 Transformer 的可视化视频，理解原理的最佳入门。
 - [arXiv cs.CL](https://arxiv.org/list/cs.CL/recent) — 计算语言学子分类的预印本列表，是追踪模型与 Agent 进展的最快来源。
 - [simonwillison.net](https://simonwillison.net/) — Simon Willison 的博客，LLM 应用与工具链的一手实践笔记，信噪比极高。
 - [Ahead of AI](https://magazine.sebastianraschka.com/) — Sebastian Raschka 的通讯，LLM 研究与实践结合，含从零构建课程。
