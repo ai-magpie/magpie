@@ -8,7 +8,7 @@
 
 大模型、Agent、视频、图像、语音、Agent Skills、MCP、RAG……按场景整理；每个工具一句话说清用途；官方链接定期检查，失效会替换或移除。
 
-收录 254 个工具 · 数据更新 2026-11-29
+收录 255 个工具 · 数据更新 2026-11-29
 
 **这是可复用的模板**：点「Use this template」创建仓库后，按 [TEMPLATE.md](TEMPLATE.md) 初始化站点。
 
@@ -188,6 +188,7 @@
 - [阿里百炼](https://www.aliyun.com/product/bailian) — 阿里云的模型与应用平台，托管通义与第三方模型。
 - [ModelScope 魔搭](https://modelscope.cn/) — 国内模型社区与托管平台，按在线推理平台属性归入此处；模型仓库浏览见模型目录分类。
 - [Ace Data Cloud](https://platform.acedata.cloud/) — 托管模型平台，对话提供 OpenAI 兼容接口，图像与视频生成按实际用量消耗积分。
+- [SuperToken](https://supertoken.id/) — 预付费的多模型 AI API 网关，兼容 OpenAI 与 Anthropic 接口，用一个 API key 调用多家模型。
 
 ## 本地模型与推理
 
